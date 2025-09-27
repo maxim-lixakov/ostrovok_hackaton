@@ -7,8 +7,8 @@
 :root {
   --tg-bg: #ffffff;
   --tg-text: #0f172a;
-  --ostrovok-primary: #00BFA5;
-  --ostrovok-secondary: #2196F3;
+  --ostrovok-primary: rgb(172, 239, 129);
+  --ostrovok-secondary: rgb(25, 72, 196);
   --ostrovok-surface: #F8FAFB;
 }
 
@@ -130,19 +130,19 @@ html {
   
   /* Force brand color application */
   .bg-brand {
-    background-color: #00BFA5 !important;
+    background-color: rgb(172, 239, 129) !important;
   }
   
   .text-brand {
-    color: #00BFA5 !important;
+    color: rgb(25, 72, 196) !important;
   }
   
   .border-brand {
-    border-color: #00BFA5 !important;
+    border-color: rgb(25, 72, 196) !important;
   }
   
   .focus\:ring-brand:focus {
-    --tw-ring-color: #00BFA5 !important;
+    --tw-ring-color: rgb(25, 72, 196) !important;
   }
   
   .btn-ostrovok-outline {
@@ -186,52 +186,52 @@ html {
     @apply mt-6;
   }
   
-  /* Additional Ostrovok green color fixes */
+  /* Additional custom color fixes */
   .bg-brand\/10 {
-    background-color: rgba(0, 191, 165, 0.1) !important;
+    background-color: rgba(172, 239, 129, 0.1) !important;
   }
   
   .bg-brand\/5 {
-    background-color: rgba(0, 191, 165, 0.05) !important;
+    background-color: rgba(172, 239, 129, 0.05) !important;
   }
   
   .border-brand\/20 {
-    border-color: rgba(0, 191, 165, 0.2) !important;
+    border-color: rgba(25, 72, 196, 0.2) !important;
   }
   
-  /* Ensure buttons have the green color */
+  /* Ensure buttons have the light green background */
   button.bg-brand {
-    background-color: #00BFA5 !important;
+    background-color: rgb(172, 239, 129) !important;
   }
   
   button.bg-brand:hover {
-    background-color: #00A693 !important;
+    background-color: rgb(140, 200, 100) !important;
   }
   
-  /* Ensure text-brand is green */
+  /* Ensure text-brand is blue */
   .text-brand {
-    color: #00BFA5 !important;
+    color: rgb(25, 72, 196) !important;
   }
   
-  /* Additional fallback green colors */
+  /* Additional fallback colors */
   .bg-ostrovok-green {
-    background-color: #00BFA5 !important;
+    background-color: rgb(172, 239, 129) !important;
   }
   
-  .text-ostrovok-green {
-    color: #00BFA5 !important;
+  .text-ostrovok-blue {
+    color: rgb(25, 72, 196) !important;
   }
   
-  .border-ostrovok-green {
-    border-color: #00BFA5 !important;
+  .border-ostrovok-blue {
+    border-color: rgb(25, 72, 196) !important;
   }
   
-  /* Force green color on all brand elements */
+  /* Force colors on all brand elements */
   [class*="bg-brand"] {
-    background-color: #00BFA5 !important;
+    background-color: rgb(172, 239, 129) !important;
   }
   
   [class*="text-brand"] {
-    color: #00BFA5 !important;
+    color: rgb(25, 72, 196) !important;
   }
 }

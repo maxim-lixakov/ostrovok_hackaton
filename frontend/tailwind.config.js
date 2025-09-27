@@ -4,16 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Ostrovok color scheme
+        // Custom color scheme
         brand: {
-          DEFAULT: '#00BFA5', // Light green (Ostrovok primary)
-          dark: '#00A693',     // Darker green
-          light: '#4DD0E1',    // Lighter green
+          DEFAULT: 'rgb(172, 239, 129)', // Light green background
+          dark: 'rgb(140, 200, 100)',     // Darker green
+          light: 'rgb(200, 255, 160)',    // Lighter green
         },
         // Also define as direct colors for better compatibility
-        'ostrovok-green': '#00BFA5',
-        'ostrovok-green-dark': '#00A693',
-        'ostrovok-green-light': '#4DD0E1',
+        'ostrovok-green': 'rgb(172, 239, 129)',
+        'ostrovok-green-dark': 'rgb(140, 200, 100)',
+        'ostrovok-green-light': 'rgb(200, 255, 160)',
+        'ostrovok-blue': 'rgb(25, 72, 196)',
         primary: {
           50: '#E0F7FA',
           100: '#B2EBF2',
@@ -41,9 +42,9 @@ export default {
         surface: '#F8FAFB',
         background: '#FFFFFF',
         text: {
-          primary: '#1A1A1A',
-          secondary: '#6B7280',
-          muted: '#9CA3AF',
+          primary: 'rgb(25, 72, 196)', // Blue font color
+          secondary: 'rgb(60, 100, 200)', // Lighter blue
+          muted: 'rgb(100, 130, 220)', // Even lighter blue
         }
       },
       fontFamily: {
@@ -56,8 +57,8 @@ export default {
         '3xl': '2rem',
       },
       boxShadow: {
-        'ostrovok': '0 4px 20px rgba(0, 191, 165, 0.1)',
-        'ostrovok-lg': '0 8px 30px rgba(0, 191, 165, 0.15)',
+        'ostrovok': '0 4px 20px rgba(172, 239, 129, 0.2)',
+        'ostrovok-lg': '0 8px 30px rgba(172, 239, 129, 0.3)',
       },
       spacing: {
         '18': '4.5rem',
