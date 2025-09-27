@@ -1,0 +1,1 @@
+export function initTelegramIntegration(){const tg=(window as any).Telegram?.WebApp;if(!tg)return;try{tg.expand();const bg=tg.themeParams?.bg_color||tg.backgroundColor;const text=tg.themeParams?.text_color;if(bg)document.documentElement.style.setProperty('--tg-bg',bg);if(text)document.documentElement.style.setProperty('--tg-text',text)}catch{}}
