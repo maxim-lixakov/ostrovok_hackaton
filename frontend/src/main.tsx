@@ -7,12 +7,12 @@ if (typeof window !== 'undefined') {
   
   // Fix Safari's global issues
   if (typeof global === 'undefined') {
-    (window as any).global = window
+    (window as { global?: typeof window }).global = window
   }
   
   // Fix Safari's fetch issues
   if (!window.fetch) {
-    window.fetch = function(url: string, options?: any) {
+    window.fetch = function(url: string, options?: RequestInit) {
       return new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest()
         xhr.open(options?.method || 'GET', url)
@@ -26,7 +26,7 @@ if (typeof window !== 'undefined') {
           status: xhr.status,
           json: () => Promise.resolve(JSON.parse(xhr.responseText)),
           text: () => Promise.resolve(xhr.responseText)
-        } as any)
+        } as Response)
         xhr.onerror = () => reject(new Error('Network error'))
         xhr.send(options?.body)
       })
@@ -35,7 +35,6 @@ if (typeof window !== 'undefined') {
 }
 
 // Import React and other modules after Safari fixes
-import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
 import './styles/tailwind.css'
