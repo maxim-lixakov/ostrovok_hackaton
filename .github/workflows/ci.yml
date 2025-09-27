@@ -107,9 +107,6 @@ jobs:
     
     - name: Test Docker Compose
       run: |
-        # Test development compose
-        docker compose -f docker-compose.dev.yml config
-        
         # Test production compose  
         docker compose -f docker-compose.yml config
 

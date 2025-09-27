@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.http import JsonResponse
 from django.urls import include, path
 
 urlpatterns = [
@@ -6,5 +7,3 @@ urlpatterns = [
     path("api/", include("secret_guest_api.urls")),
     path("health/", lambda request: JsonResponse({"status": "ok"})),
 ]
-
-from django.http import JsonResponse

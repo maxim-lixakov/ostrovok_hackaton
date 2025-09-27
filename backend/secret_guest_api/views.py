@@ -5,14 +5,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
-from .serializers import (
-    ApplicationResponseSerializer,
-    EligibilityResponseSerializer,
-    HotelSerializer,
-    LoginRequestSerializer,
-    LoginResponseSerializer,
-    MeResponseSerializer,
-)
+from .serializers import LoginRequestSerializer
 
 # Hardcoded hotels
 TEST_HOTELS = [
@@ -45,9 +38,12 @@ TEST_HOTELS = [
 
 def get_user_profile_data(user):
     """Get user profile data from user's first_name and last_name fields"""
-    # Store profile data in user's first_name and last_name as JSON-like strings
+    # Store profile data in user's first_name and last_name as JSON-like
+    # strings
     # Format: "rating:4.8,bookings:25,secret:true"
-    profile_data = user.first_name or "rating:0.0,bookings:0,secret:false"
+    profile_data = (
+        user.first_name or "rating:0.0,bookings:0,secret:false"
+    )
 
     # Parse the profile data
     parts = profile_data.split(",")
@@ -73,7 +69,8 @@ def get_user_profile_data(user):
 def set_user_profile_data(user, rating, bookings, is_secret):
     """Set user profile data in user's first_name field"""
     profile_data = (
-        f"rating:{rating},bookings:{bookings},secret:{str(is_secret).lower()}"
+        f"rating:{rating},bookings:{bookings},"
+        f"secret:{str(is_secret).lower()}"
     )
     user.first_name = profile_data
     user.save()
@@ -85,7 +82,9 @@ def login(request):
     """Login endpoint with Django authentication"""
     serializer = LoginRequestSerializer(data=request.data)
     if not serializer.is_valid():
-        return Response({"error": "Invalid data"}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(
+            {"error": "Invalid data"}, status=status.HTTP_400_BAD_REQUEST
+        )
 
     email = serializer.validated_data["email"]
     password = serializer.validated_data["password"]
@@ -108,11 +107,13 @@ def login(request):
             )
         else:
             return Response(
-                {"error": "Invalid credentials"}, status=status.HTTP_401_UNAUTHORIZED
+                {"error": "Invalid credentials"},
+                status=status.HTTP_401_UNAUTHORIZED,
             )
     except User.DoesNotExist:
         return Response(
-            {"error": "User not found"}, status=status.HTTP_401_UNAUTHORIZED
+            {"error": "User not found"},
+            status=status.HTTP_401_UNAUTHORIZED,
         )
 
 
@@ -145,32 +146,39 @@ def check_eligibility(request):
 
     # Check eligibility based on criteria
     is_eligible = (
-        profile_data["ostrovok_rating"] >= 4.0 and profile_data["booking_count"] >= 5
+        profile_data["ostrovok_rating"] >= 4.0
+        and profile_data["booking_count"] >= 5
     )
 
     if is_eligible:
         return Response(
             {
                 "eligible": True,
-                "message": 'Вы подходите для участия в программе "Секретный гость"!',
+                "message": (
+                    'Вы подходите для участия в программе "Секретный гость"!'
+                ),
             }
         )
     else:
         reasons = []
         if profile_data["ostrovok_rating"] < 4.0:
             reasons.append(
-                f"Рейтинг в Островке должен быть не менее 4.0 (у вас {profile_data['ostrovok_rating']:.1f})"
+                f"Рейтинг в Островке должен быть не менее 4.0 "
+                f"(у вас {profile_data['ostrovok_rating']:.1f})"
             )
         if profile_data["booking_count"] < 5:
             reasons.append(
-                f"Количество бронирований должно быть не менее 5 (у вас {profile_data['booking_count']})"
+                f"Количество бронирований должно быть не менее 5 "
+                f"(у вас {profile_data['booking_count']})"
             )
 
         return Response(
             {
                 "eligible": False,
                 "reasons": reasons,
-                "message": "К сожалению, вы пока не подходите для участия в программе",
+                "message": (
+                    "К сожалению, вы пока не подходите для участия в программе"
+                ),
             }
         )
 
@@ -184,7 +192,10 @@ def apply_secret_guest(request):
 
     # Update user to be a secret guest
     set_user_profile_data(
-        user, profile_data["ostrovok_rating"], profile_data["booking_count"], True
+        user,
+        profile_data["ostrovok_rating"],
+        profile_data["booking_count"],
+        True,
     )
 
     return Response(
