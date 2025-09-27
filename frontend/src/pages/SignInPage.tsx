@@ -29,13 +29,6 @@ export default function SignInPage() {
     setError(null)
     setLoading(true)
     try {
-      // Хардкод админа для локальной демки
-      if (email === 'admin@ostrovok.ru' && password === 'admin') {
-        setToken('admin-dev-token')
-        nav('/', { replace: true })
-        return
-      }
-
       // Если авторизация отключена — пропускаем любого пользователя
       if (AUTH_DISABLED) {
         setDevBypassToken()
@@ -43,7 +36,7 @@ export default function SignInPage() {
         return
       }
 
-      // Обычный сценарий авторизации через Django
+      // Всегда используем реальный API для авторизации
       const { token } = await login({ email, password })
       setToken(token)
       nav('/', { replace: true })

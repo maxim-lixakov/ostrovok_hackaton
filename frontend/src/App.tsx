@@ -1,7 +1,27 @@
-import {useEffect} from 'react'
-import {BrowserRouter,Route,Routes} from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import SignInPage from './pages/SignInPage'
+import LowRatingGuestPage from './pages/LowRatingGuestPage'
+import SecretGuestPage from './pages/SecretGuestPage'
 import PrivateRoute from './routes/PrivateRoute'
-import {initTelegramIntegration} from './lib/telegram'
-export default function App(){useEffect(()=>{initTelegramIntegration()},[]);const base=import.meta.env.VITE_APP_BASE||'/';return(<BrowserRouter basename={base}><Routes><Route path="/" element={<PrivateRoute><HomePage/></PrivateRoute>}/><Route path="/signin" element={<SignInPage/>}/></Routes></BrowserRouter>)}
+import { initTelegramIntegration } from './lib/telegram'
+
+export default function App() {
+  useEffect(() => {
+    initTelegramIntegration()
+  }, [])
+
+  const base = import.meta.env.VITE_APP_BASE || '/'
+
+  return (
+    <BrowserRouter basename={base}>
+      <Routes>
+        <Route path="/" element={<PrivateRoute><HomePage /></PrivateRoute>} />
+        <Route path="/signin" element={<SignInPage />} />
+        <Route path="/low-rating-guest" element={<LowRatingGuestPage />} />
+        <Route path="/secret-guest" element={<PrivateRoute><SecretGuestPage /></PrivateRoute>} />
+      </Routes>
+    </BrowserRouter>
+  )
+}
