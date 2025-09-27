@@ -1,26 +1,9 @@
-import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
-import { applySecretGuest } from '../lib/api'
 
 export default function SecretGuestPage() {
   const navigate = useNavigate()
-  const [loading, setLoading] = useState(false)
-  const [applied, setApplied] = useState(false)
-
-  const handleApply = async () => {
-    setLoading(true)
-    try {
-      await applySecretGuest()
-      setApplied(true)
-    } catch (error) {
-      console.error('Error applying:', error)
-      alert('Ошибка при подаче заявки. Попробуйте позже.')
-    } finally {
-      setLoading(false)
-    }
-  }
 
   const handleGoBack = () => {
     navigate('/')
