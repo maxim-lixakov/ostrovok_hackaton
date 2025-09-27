@@ -14,16 +14,23 @@ export default defineConfig({
   base: process.env.VITE_APP_BASE || '/',
   build: {
     target: 'es2015',
-    polyfillDynamicImport: true,
+    minify: 'esbuild',
     rollupOptions: {
       output: {
+        format: 'es',
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom']
-        }
+        },
+        entryFileNames: 'assets/[name]-[hash].js',
+        chunkFileNames: 'assets/[name]-[hash].js',
+        assetFileNames: 'assets/[name]-[hash].[ext]'
       }
     }
   },
   define: {
     global: 'globalThis'
+  },
+  esbuild: {
+    target: 'es2015'
   }
 })
