@@ -19,7 +19,6 @@ interface VisitHistoryItem {
   visitDate: string
   visitPeriod: string
   averageRating: number
-  reviewCount: number
   status: 'completed' | 'pending' | 'in_progress'
   estimationUrl: string
 }
@@ -59,7 +58,6 @@ export default function VisitHistoryPage() {
           visitDate: "15.09.2024",
           visitPeriod: "15-17 сентября 2024",
           averageRating: 4.2,
-          reviewCount: 15,
           status: 'completed',
           estimationUrl: '/estimation/1'
         },
@@ -70,7 +68,6 @@ export default function VisitHistoryPage() {
           visitDate: "08.09.2024",
           visitPeriod: "8-10 сентября 2024",
           averageRating: 4.7,
-          reviewCount: 8,
           status: 'completed',
           estimationUrl: '/estimation/2'
         },
@@ -81,7 +78,6 @@ export default function VisitHistoryPage() {
           visitDate: "01.09.2024",
           visitPeriod: "1-3 сентября 2024",
           averageRating: 3.8,
-          reviewCount: 12,
           status: 'completed',
           estimationUrl: '/estimation/3'
         }
@@ -208,9 +204,6 @@ export default function VisitHistoryPage() {
                         </div>
                         <span className="text-sm font-medium text-text-primary">
                           {visit.averageRating}
-                        </span>
-                        <span className="text-xs text-text-secondary">
-                          ({visit.reviewCount} отзывов)
                         </span>
                       </div>
                     </div>
