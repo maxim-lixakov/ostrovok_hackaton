@@ -128,6 +128,23 @@ html {
     @apply focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2;
   }
   
+  /* Force brand color application */
+  .bg-brand {
+    background-color: #00BFA5 !important;
+  }
+  
+  .text-brand {
+    color: #00BFA5 !important;
+  }
+  
+  .border-brand {
+    border-color: #00BFA5 !important;
+  }
+  
+  .focus\:ring-brand:focus {
+    --tw-ring-color: #00BFA5 !important;
+  }
+  
   .btn-ostrovok-outline {
     @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-xl transition-all duration-200;
     @apply border-2 border-brand text-brand bg-transparent hover:bg-brand hover:text-white;
@@ -167,5 +184,54 @@ html {
   
   .space-ostrovok-lg > * + * {
     @apply mt-6;
+  }
+  
+  /* Additional Ostrovok green color fixes */
+  .bg-brand\/10 {
+    background-color: rgba(0, 191, 165, 0.1) !important;
+  }
+  
+  .bg-brand\/5 {
+    background-color: rgba(0, 191, 165, 0.05) !important;
+  }
+  
+  .border-brand\/20 {
+    border-color: rgba(0, 191, 165, 0.2) !important;
+  }
+  
+  /* Ensure buttons have the green color */
+  button.bg-brand {
+    background-color: #00BFA5 !important;
+  }
+  
+  button.bg-brand:hover {
+    background-color: #00A693 !important;
+  }
+  
+  /* Ensure text-brand is green */
+  .text-brand {
+    color: #00BFA5 !important;
+  }
+  
+  /* Additional fallback green colors */
+  .bg-ostrovok-green {
+    background-color: #00BFA5 !important;
+  }
+  
+  .text-ostrovok-green {
+    color: #00BFA5 !important;
+  }
+  
+  .border-ostrovok-green {
+    border-color: #00BFA5 !important;
+  }
+  
+  /* Force green color on all brand elements */
+  [class*="bg-brand"] {
+    background-color: #00BFA5 !important;
+  }
+  
+  [class*="text-brand"] {
+    color: #00BFA5 !important;
   }
 }

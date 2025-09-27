@@ -10,6 +10,10 @@ export default {
           dark: '#00A693',     // Darker green
           light: '#4DD0E1',    // Lighter green
         },
+        // Also define as direct colors for better compatibility
+        'ostrovok-green': '#00BFA5',
+        'ostrovok-green-dark': '#00A693',
+        'ostrovok-green-light': '#4DD0E1',
         primary: {
           50: '#E0F7FA',
           100: '#B2EBF2',
