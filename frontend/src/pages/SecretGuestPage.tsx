@@ -5,45 +5,6 @@ import { Card } from '../components/Card'
 export default function SecretGuestPage() {
   const navigate = useNavigate()
 
-  const handleGoBack = () => {
-    navigate('/')
-  }
-
-  if (applied) {
-    return (
-      <div className="app-shell bg-surface min-h-screen">
-        <div className="mx-auto w-full max-w-md px-4 py-8">
-          <div className="space-y-6">
-            <div className="text-center space-y-2">
-              <h1 className="text-3xl font-bold text-text-primary">Островок</h1>
-              <p className="text-text-secondary text-lg">Программа «Секретный гость»</p>
-            </div>
-            
-            <Card variant="elevated" className="text-center space-y-6">
-              <div className="mx-auto w-20 h-20 bg-brand/10 rounded-2xl flex items-center justify-center">
-                <svg className="w-10 h-10 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
-              </div>
-              
-              <div className="space-y-3">
-                <h2 className="text-2xl font-bold text-text-primary">
-                  Заявка подана!
-                </h2>
-                <p className="text-text-secondary leading-relaxed">
-                  Мы рассмотрим вашу заявку и свяжемся с вами в ближайшее время.
-                </p>
-              </div>
-              
-              <Button full size="lg" onClick={handleGoBack}>
-                Вернуться на главную
-              </Button>
-            </Card>
-          </div>
-        </div>
-      </div>
-    )
-  }
 
   return (
     <div className="app-shell bg-surface min-h-screen">
