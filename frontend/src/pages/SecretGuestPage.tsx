@@ -5,10 +5,6 @@ import { Card } from '../components/Card'
 export default function SecretGuestPage() {
   const navigate = useNavigate()
 
-  const handleGoBack = () => {
-    navigate('/')
-  }
-
 
   return (
     <div className="app-shell bg-surface min-h-screen">
