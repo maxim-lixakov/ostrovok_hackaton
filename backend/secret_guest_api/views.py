@@ -206,6 +206,7 @@ def hotels(request):
 
 
 @api_view(["GET"])
+@permission_classes([AllowAny])
 def health(request):
     """Health check endpoint"""
     return Response({"status": "ok"})

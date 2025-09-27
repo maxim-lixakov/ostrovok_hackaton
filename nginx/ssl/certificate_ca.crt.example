@@ -1,0 +1,8 @@
+-----BEGIN CERTIFICATE-----
+# Replace this with your actual CA (root) certificate
+# This should contain your CA certificate
+# Format: -----BEGIN CERTIFICATE----- to -----END CERTIFICATE-----
+# 
+# For Let's Encrypt certificates, this is usually the intermediate certificate
+# For commercial certificates, this is the root CA certificate
+-----END CERTIFICATE-----

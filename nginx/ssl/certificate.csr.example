@@ -1,0 +1,11 @@
+-----BEGIN CERTIFICATE REQUEST-----
+# Replace this with your actual Certificate Signing Request (CSR)
+# This should contain your CSR
+# Format: -----BEGIN CERTIFICATE REQUEST----- to -----END CERTIFICATE REQUEST-----
+# 
+# This file is for reference only and not used by nginx
+# Keep it for future certificate renewals
+# 
+# To generate a new CSR:
+# openssl req -new -key certificate.key -out certificate.csr
+-----END CERTIFICATE REQUEST-----
