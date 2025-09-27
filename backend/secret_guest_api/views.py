@@ -226,7 +226,7 @@ def profile(request):
         "phone": "+7 (999) 123-45-67",
         "dateOfBirth": "15.08.1990",
         "registrationDate": "15.03.2024",
-        "secretGuestStatus": "Активный секретный гость"
+        "secretGuestStatus": "Активный секретный гость",
     }
     return Response(profile_data)
 
@@ -243,7 +243,7 @@ def profile_promocodes(request):
             "description": "Скидка 20% на следующее бронирование",
             "discount": 20,
             "validUntil": "31.12.2024",
-            "isUsed": False
+            "isUsed": False,
         },
         {
             "id": 2,
@@ -251,7 +251,7 @@ def profile_promocodes(request):
             "description": "Приветственная скидка для новых участников",
             "discount": 15,
             "validUntil": "30.06.2024",
-            "isUsed": True
+            "isUsed": True,
         },
         {
             "id": 3,
@@ -259,7 +259,7 @@ def profile_promocodes(request):
             "description": "Бонус за качественный отзыв об отеле",
             "discount": 10,
             "validUntil": "15.05.2024",
-            "isUsed": False
-        }
+            "isUsed": False,
+        },
     ]
     return Response(promocodes_data)
