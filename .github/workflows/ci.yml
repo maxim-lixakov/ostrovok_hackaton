@@ -98,6 +98,13 @@ jobs:
         cache-from: type=gha
         cache-to: type=gha,mode=max
     
+    - name: Create dummy .env file for testing
+      run: |
+        echo "# Dummy .env file for CI testing" > .env
+        echo "VITE_API_BASE_URL=http://localhost:8000/api" >> .env
+        echo "VITE_APP_BASE=/" >> .env
+        echo "VITE_AUTH_DISABLED=true" >> .env
+    
     - name: Test Docker Compose
       run: |
         # Test development compose
