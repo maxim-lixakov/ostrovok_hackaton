@@ -238,12 +238,12 @@ html {
   /* Button styling - green only for large buttons */
   button.bg-brand {
     background-color: rgb(172, 239, 129) !important;
-    color: white !important;
+    color: rgb(25, 72, 196) !important; /* Blue text on green background */
   }
   
   button.bg-white {
     background-color: white !important;
-    color: rgb(25, 72, 196) !important;
+    color: rgb(25, 72, 196) !important; /* Blue text on white background */
     border-color: rgb(25, 72, 196) !important;
   }
   
@@ -266,6 +266,18 @@ html {
   .text-brand,
   [class*="text-brand"],
   .text-text-primary {
+    color: rgb(25, 72, 196) !important;
+  }
+  
+  /* Ensure all button text is blue */
+  button {
+    color: rgb(25, 72, 196) !important;
+  }
+  
+  button.bg-brand,
+  button.bg-white,
+  button[class*="bg-brand"],
+  button[class*="text-brand"] {
     color: rgb(25, 72, 196) !important;
   }
 }

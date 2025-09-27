@@ -17,8 +17,8 @@ export const Button: React.FC<Props> = ({
   const baseClasses = 'inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2'
   
   const variantClasses = {
-    primary: 'text-white hover:bg-brand-dark active:scale-95 shadow-ostrovok hover:shadow-ostrovok-lg focus:ring-brand',
-    outline: 'border-2 border-brand text-brand bg-transparent hover:bg-brand hover:text-white focus:ring-brand',
+    primary: 'text-brand hover:bg-brand-dark active:scale-95 shadow-ostrovok hover:shadow-ostrovok-lg focus:ring-brand',
+    outline: 'border-2 border-brand text-brand bg-transparent hover:bg-brand hover:text-brand focus:ring-brand',
     ghost: 'text-brand bg-transparent hover:bg-brand/10 focus:ring-brand'
   }
   
