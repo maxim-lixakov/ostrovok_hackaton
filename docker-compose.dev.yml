@@ -1,0 +1,12 @@
+services:
+  frontend-dev:
+    image: node:20-alpine
+    working_dir: /app
+    command: sh -lc "npm install && npm run dev -- --host --port 8080"
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    volumes:
+      - ./frontend:/app
+    restart: unless-stopped

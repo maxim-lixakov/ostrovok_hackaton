@@ -1,0 +1,5 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{--tg-bg:#ffffff;--tg-text:#0f172a}
+.app-shell{@apply min-h-screen bg-surface}
