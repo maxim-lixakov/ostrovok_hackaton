@@ -39,7 +39,9 @@ export type ApplicationResponse = {
   status?: string
 }
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api'
+// Use environment variable or detect if we're in production
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 
+  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api')
 
 function authHeader() {
   const token = localStorage.getItem('auth_token')
