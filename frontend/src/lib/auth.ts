@@ -1,6 +1,6 @@
 import { me } from './api'
 
-// @ts-ignore
+// @ts-expect-error
 const AUTH_DISABLED = (import.meta.env.VITE_AUTH_DISABLED === 'true')
 
 /**
