@@ -1,6 +1,6 @@
 import { me } from './api'
 
-// @ts-expect-error
+// @ts-expect-error - import.meta.env is not recognized by TypeScript without proper Vite types
 const AUTH_DISABLED = (import.meta.env.VITE_AUTH_DISABLED === 'true')
 
 /**

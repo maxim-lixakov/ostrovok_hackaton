@@ -6,7 +6,7 @@ import { Card } from '../components/Card'
 import { login } from '../lib/api'
 import { setDevBypassToken, setToken } from '../lib/auth'
 
-// @ts-expect-error
+// @ts-expect-error - import.meta.env is not recognized by TypeScript without proper Vite types
 const AUTH_DISABLED = (import.meta.env.VITE_AUTH_DISABLED === 'true')
 
 export default function SignInPage() {
