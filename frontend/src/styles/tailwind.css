@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,6 +7,9 @@
 :root {
   --tg-bg: #ffffff;
   --tg-text: #0f172a;
+  --ostrovok-primary: rgb(172, 239, 129);
+  --ostrovok-secondary: rgb(25, 72, 196);
+  --ostrovok-surface: #F8FAFB;
 }
 
 /* Safari-specific fixes */
@@ -95,5 +100,184 @@ html {
 @supports (-webkit-touch-callout: none) {
   .app-shell {
     min-height: -webkit-fill-available;
+  }
+}
+
+/* Ostrovok-specific styles */
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #1A1A1A;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1A1A1A;
+  }
+}
+
+@layer components {
+  /* Ostrovok button styles */
+  .btn-ostrovok {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-xl transition-all duration-200;
+    @apply bg-brand text-white hover:bg-brand-dark active:scale-95;
+    @apply shadow-ostrovok hover:shadow-ostrovok-lg;
+    @apply focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2;
+  }
+  
+  /* Force brand color application */
+  .bg-brand {
+    background-color: rgb(172, 239, 129) !important;
+  }
+  
+  .text-brand {
+    color: rgb(25, 72, 196) !important;
+  }
+  
+  .border-brand {
+    border-color: rgb(25, 72, 196) !important;
+  }
+  
+  .focus\:ring-brand:focus {
+    --tw-ring-color: rgb(25, 72, 196) !important;
+  }
+  
+  .btn-ostrovok-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-xl transition-all duration-200;
+    @apply border-2 border-brand text-brand bg-transparent hover:bg-brand hover:text-white;
+    @apply focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2;
+  }
+  
+  /* Ostrovok card styles */
+  .card-ostrovok {
+    @apply bg-white rounded-2xl shadow-ostrovok border border-gray-100;
+    @apply transition-all duration-200 hover:shadow-ostrovok-lg;
+  }
+  
+  /* Ostrovok input styles */
+  .input-ostrovok {
+    @apply w-full px-4 py-3 text-sm border border-gray-200 rounded-xl;
+    @apply focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent;
+    @apply transition-all duration-200;
+  }
+  
+  /* Ostrovok text styles */
+  .text-ostrovok-primary {
+    @apply text-brand font-medium;
+  }
+  
+  .text-ostrovok-secondary {
+    @apply text-secondary-600;
+  }
+  
+  /* Ostrovok spacing utilities */
+  .space-ostrovok > * + * {
+    @apply mt-4;
+  }
+  
+  .space-ostrovok-sm > * + * {
+    @apply mt-2;
+  }
+  
+  .space-ostrovok-lg > * + * {
+    @apply mt-6;
+  }
+  
+  /* Additional custom color fixes */
+  .bg-brand\/10 {
+    background-color: rgba(172, 239, 129, 0.1) !important;
+  }
+  
+  .bg-brand\/5 {
+    background-color: rgba(172, 239, 129, 0.05) !important;
+  }
+  
+  .border-brand\/20 {
+    border-color: rgba(25, 72, 196, 0.2) !important;
+  }
+  
+  /* Ensure buttons have the light green background */
+  button.bg-brand {
+    background-color: rgb(172, 239, 129) !important;
+  }
+  
+  button.bg-brand:hover {
+    background-color: rgb(140, 200, 100) !important;
+  }
+  
+  /* Ensure text-brand is blue */
+  .text-brand {
+    color: rgb(25, 72, 196) !important;
+  }
+  
+  /* Additional fallback colors */
+  .bg-ostrovok-green {
+    background-color: rgb(172, 239, 129) !important;
+  }
+  
+  .text-ostrovok-blue {
+    color: rgb(25, 72, 196) !important;
+  }
+  
+  .border-ostrovok-blue {
+    border-color: rgb(25, 72, 196) !important;
+  }
+  
+  /* Force colors on all brand elements */
+  [class*="bg-brand"] {
+    background-color: rgb(172, 239, 129) !important;
+  }
+  
+  [class*="text-brand"] {
+    color: rgb(25, 72, 196) !important;
+  }
+  
+  /* Button styling - green only for large buttons */
+  button.bg-brand {
+    background-color: rgb(172, 239, 129) !important;
+    color: rgb(25, 72, 196) !important; /* Blue text on green background */
+  }
+  
+  button.bg-white {
+    background-color: white !important;
+    color: rgb(25, 72, 196) !important; /* Blue text on white background */
+    border-color: rgb(25, 72, 196) !important;
+  }
+  
+  .bg-brand, .bg-ostrovok-green {
+    background-color: rgb(172, 239, 129) !important;
+  }
+  
+  .text-brand, .text-ostrovok-blue {
+    color: rgb(25, 72, 196) !important;
+  }
+  
+  /* Force colors on all elements with brand classes */
+  .bg-brand,
+  [class*="bg-brand"],
+  button.bg-brand,
+  .btn.bg-brand {
+    background-color: rgb(172, 239, 129) !important;
+  }
+  
+  .text-brand,
+  [class*="text-brand"],
+  .text-text-primary {
+    color: rgb(25, 72, 196) !important;
+  }
+  
+  /* Ensure all button text is blue */
+  button {
+    color: rgb(25, 72, 196) !important;
+  }
+  
+  button.bg-brand,
+  button.bg-white,
+  button[class*="bg-brand"],
+  button[class*="text-brand"] {
+    color: rgb(25, 72, 196) !important;
   }
 }
