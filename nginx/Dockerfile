@@ -3,8 +3,10 @@ FROM nginx:stable-alpine
 # Install curl for health checks
 RUN apk add --no-cache curl
 
-# Copy nginx configuration (use dev config by default)
-COPY nginx-dev.conf /etc/nginx/nginx.conf
+# Copy nginx configurations
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY nginx-dev.conf /etc/nginx/nginx-dev.conf
+COPY start-nginx.sh /start-nginx.sh
 
 # Create SSL directory
 RUN mkdir -p /etc/nginx/ssl
@@ -30,5 +32,8 @@ EXPOSE 80 443
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
     CMD curl -f http://localhost/health || exit 1
 
-# Start nginx
-CMD ["nginx", "-g", "daemon off;"]
+# Make start script executable
+RUN chmod +x /start-nginx.sh
+
+# Start nginx with configuration selection
+CMD ["/start-nginx.sh"]
