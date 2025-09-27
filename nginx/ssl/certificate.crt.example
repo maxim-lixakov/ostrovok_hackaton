@@ -1,0 +1,11 @@
+-----BEGIN CERTIFICATE-----
+# Replace this with your actual SSL certificate for mtsetl.ru
+# This should contain your domain certificate
+# Format: -----BEGIN CERTIFICATE----- to -----END CERTIFICATE-----
+# 
+# To get a real certificate:
+# 1. Use Let's Encrypt: certbot --nginx -d mtsetl.ru
+# 2. Or purchase from a CA like DigiCert, Comodo, etc.
+# 3. Or generate self-signed for testing:
+#    openssl req -x509 -newkey rsa:4096 -keyout certificate.key -out certificate.crt -days 365 -nodes
+-----END CERTIFICATE-----
