@@ -1,16 +1,18 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { isAuthenticated } from '../lib/auth'
 
 const AUTH_DISABLED = (import.meta.env.VITE_AUTH_DISABLED === 'true')
 
 export default function PrivateRoute({ children }: { children: React.ReactNode }) {
-  // если авторизация отключена, сразу отдаём контент
-  if (AUTH_DISABLED) return <>{children}</>
-
   const [ok, setOk] = useState<boolean | null>(null)
 
   useEffect(() => {
+    // если авторизация отключена, сразу отдаём контент
+    if (AUTH_DISABLED) {
+      setOk(true)
+      return
+    }
     isAuthenticated().then(setOk)
   }, [])
 

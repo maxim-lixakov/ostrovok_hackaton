@@ -46,8 +46,8 @@ export default function SignInPage() {
       const { token } = await login({ email, password })
       setToken(token)
       nav('/', { replace: true })
-    } catch (err: any) {
-      setError(err?.message || 'Ошибка авторизации')
+    } catch (err: unknown) {
+      setError((err as Error)?.message || 'Ошибка авторизации')
     } finally {
       setLoading(false)
     }
