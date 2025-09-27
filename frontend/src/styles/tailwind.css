@@ -234,4 +234,32 @@ html {
   [class*="text-brand"] {
     color: rgb(25, 72, 196) !important;
   }
+  
+  /* Additional specific selectors to ensure colors are applied */
+  button {
+    background-color: rgb(172, 239, 129) !important;
+    color: rgb(25, 72, 196) !important;
+  }
+  
+  .bg-brand, .bg-ostrovok-green {
+    background-color: rgb(172, 239, 129) !important;
+  }
+  
+  .text-brand, .text-ostrovok-blue {
+    color: rgb(25, 72, 196) !important;
+  }
+  
+  /* Force colors on all elements with brand classes */
+  .bg-brand,
+  [class*="bg-brand"],
+  button.bg-brand,
+  .btn.bg-brand {
+    background-color: rgb(172, 239, 129) !important;
+  }
+  
+  .text-brand,
+  [class*="text-brand"],
+  .text-text-primary {
+    color: rgb(25, 72, 196) !important;
+  }
 }
