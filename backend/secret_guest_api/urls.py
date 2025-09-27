@@ -17,4 +17,6 @@ urlpatterns = [
     ),
     path("hotels/", views.hotels, name="hotels"),
     path("health/", views.health, name="health"),
+    path("profile/", views.profile, name="profile"),
+    path("profile/promocodes/", views.profile_promocodes, name="profile_promocodes"),
 ]

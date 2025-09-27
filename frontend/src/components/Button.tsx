@@ -22,10 +22,10 @@ export const Button: React.FC<Props> = ({
     ghost: 'text-brand bg-transparent hover:bg-brand/10 focus:ring-brand'
   }
   
-  // Apply green background only for large buttons
+  // Apply green background for medium and large buttons
   const getBackgroundClass = () => {
-    if (size === 'lg' || full) {
-      return 'bg-brand' // Light green for large/full buttons
+    if (size === 'lg' || size === 'md' || full) {
+      return 'bg-brand' // Light green for medium/large/full buttons
     }
     return 'bg-white border border-gray-200' // White background for small buttons
   }
