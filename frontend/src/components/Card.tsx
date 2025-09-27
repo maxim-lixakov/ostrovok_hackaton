@@ -4,12 +4,14 @@ type CardProps = React.PropsWithChildren<{
   className?: string
   variant?: 'default' | 'elevated' | 'outlined'
   padding?: 'sm' | 'md' | 'lg'
+  onClick?: () => void
 }>
 
 export const Card: React.FC<CardProps> = ({
   className = '',
   variant = 'default',
   padding = 'md',
+  onClick,
   children
 }) => {
   const baseClasses = 'bg-white rounded-2xl transition-all duration-200'
@@ -34,6 +36,7 @@ export const Card: React.FC<CardProps> = ({
         paddingClasses[padding],
         className
       ].join(' ')}
+      onClick={onClick}
     >
       {children}
     </div>
