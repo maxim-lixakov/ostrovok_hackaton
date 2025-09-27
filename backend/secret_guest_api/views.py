@@ -219,11 +219,12 @@ def profile(request):
     # Hardcoded response for now
     profile_data = {
         "id": 1,
-        "firstName": "Иван",
-        "lastName": "Петров",
-        "middleName": "Сергеевич",
-        "email": "ivan.petrov@example.com",
+        "firstName": "Анна",
+        "lastName": "Смирнова",
+        "middleName": "Владимировна",
+        "email": "anna.smirnova@example.com",
         "phone": "+7 (999) 123-45-67",
+        "dateOfBirth": "15.08.1990",
         "registrationDate": "15.03.2024",
         "secretGuestStatus": "Активный секретный гость"
     }

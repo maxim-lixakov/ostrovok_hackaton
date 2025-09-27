@@ -3,6 +3,15 @@ import { useNavigate } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 
+// Use environment variable or detect if we're in production
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 
+  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api')
+
+function authHeader() {
+  const token = localStorage.getItem('auth_token')
+  return token ? { Authorization: `Token ${token}` } : {}
+}
+
 interface UserProfile {
   id: number
   firstName: string
@@ -39,17 +48,44 @@ export default function ProfilePage() {
       setLoading(true)
       
       // Fetch user profile
-      const profileResponse = await fetch('/api/profile/')
+      const profileResponse = await fetch(`${API_BASE}/profile/`, {
+        headers: { ...authHeader() }
+      })
+      
+      if (!profileResponse.ok) {
+        throw new Error('Failed to fetch profile')
+      }
       const profileData = await profileResponse.json()
+      console.log('Profile data:', profileData)
       setProfile(profileData)
       
       // Fetch promocodes
-      const promoCodesResponse = await fetch('/api/profile/promocodes/')
+      const promoCodesResponse = await fetch(`${API_BASE}/profile/promocodes/`, {
+        headers: { ...authHeader() }
+      })
+      
+      if (!promoCodesResponse.ok) {
+        throw new Error('Failed to fetch promocodes')
+      }
       const promoCodesData = await promoCodesResponse.json()
+      console.log('Promocodes data:', promoCodesData)
       setPromoCodes(promoCodesData)
       
     } catch (error) {
       console.error('Error fetching profile data:', error)
+      // Fallback data for development/testing
+      setProfile({
+        id: 1,
+        firstName: "Анна",
+        lastName: "Смирнова",
+        middleName: "Владимировна",
+        email: "anna.smirnova@example.com",
+        phone: "+7 (999) 123-45-67",
+        dateOfBirth: "15.08.1990",
+        registrationDate: "15.03.2024",
+        secretGuestStatus: "Активный секретный гость"
+      })
+      setPromoCodes([])
     } finally {
       setLoading(false)
     }
