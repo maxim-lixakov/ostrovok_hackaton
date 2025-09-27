@@ -1,46 +1,50 @@
-from django.contrib.auth.models import User
 from rest_framework import serializers
 
-from .models import Hotel, SecretGuestApplication, UserProfile
+
+class LoginRequestSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField()
 
 
-class UserSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = User
-        fields = ["id", "username", "email", "first_name", "last_name"]
+class LoginResponseSerializer(serializers.Serializer):
+    token = serializers.CharField()
+    user = serializers.DictField()
 
 
-class UserProfileSerializer(serializers.ModelSerializer):
-    user = UserSerializer(read_only=True)
-
-    class Meta:
-        model = UserProfile
-        fields = [
-            "user",
-            "phone",
-            "birth_date",
-            "ostrovok_rating",
-            "booking_count",
-            "is_secret_guest",
-        ]
+class UserSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    email = serializers.EmailField()
+    first_name = serializers.CharField(required=False)
+    last_name = serializers.CharField(required=False)
 
 
-class HotelSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Hotel
-        fields = ["id", "name", "city", "country", "description", "needs_inspection"]
+class UserProfileSerializer(serializers.Serializer):
+    ostrovok_rating = serializers.FloatField()
+    booking_count = serializers.IntegerField()
+    is_secret_guest = serializers.BooleanField()
 
 
-class SecretGuestApplicationSerializer(serializers.ModelSerializer):
-    user = UserSerializer(read_only=True)
+class MeResponseSerializer(serializers.Serializer):
+    user = UserSerializer()
+    profile = UserProfileSerializer()
 
-    class Meta:
-        model = SecretGuestApplication
-        fields = [
-            "id",
-            "user",
-            "status",
-            "rejection_reason",
-            "created_at",
-            "updated_at",
-        ]
+
+class EligibilityResponseSerializer(serializers.Serializer):
+    eligible = serializers.BooleanField()
+    message = serializers.CharField()
+    reasons = serializers.ListField(child=serializers.CharField(), required=False)
+
+
+class ApplicationResponseSerializer(serializers.Serializer):
+    message = serializers.CharField()
+    application_id = serializers.IntegerField(required=False)
+    status = serializers.CharField(required=False)
+
+
+class HotelSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    name = serializers.CharField()
+    city = serializers.CharField()
+    country = serializers.CharField()
+    description = serializers.CharField()
+    needs_inspection = serializers.BooleanField()

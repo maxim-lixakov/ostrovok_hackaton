@@ -1,15 +1,4 @@
 services:
-  db:
-    image: postgres:16
-    environment:
-      POSTGRES_DB: app
-      POSTGRES_USER: app
-      POSTGRES_PASSWORD: app
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
-
   backend-dev:
     build:
       context: ./backend
@@ -19,15 +8,9 @@ services:
     environment:
       - DEBUG=True
       - SECRET_KEY=dev-secret-key
-      - DB_HOST=db
-      - POSTGRES_DB=app
-      - POSTGRES_USER=app
-      - POSTGRES_PASSWORD=app
     volumes:
       - ./backend:/app
-    depends_on:
-      - db
-    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    command: python manage.py runserver 0.0.0.0:8000
 
   frontend-dev:
     image: node:20-alpine
@@ -42,6 +25,3 @@ services:
     volumes:
       - ./frontend:/app
     restart: unless-stopped
-
-volumes:
-  postgres_data:

@@ -58,17 +58,17 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "secret_guest.wsgi.application"
 
-# Database
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": config("POSTGRES_DB", default="app"),
-        "USER": config("POSTGRES_USER", default="app"),
-        "PASSWORD": config("POSTGRES_PASSWORD", default="app"),
-        "HOST": config("DB_HOST", default="db"),
-        "PORT": config("DB_PORT", default="5432"),
-    }
-}
+# Database - not needed for hardcoded responses
+# DATABASES = {
+#     "default": {
+#         "ENGINE": "django.db.backends.postgresql",
+#         "NAME": config("POSTGRES_DB", default="app"),
+#         "USER": config("POSTGRES_USER", default="app"),
+#         "PASSWORD": config("POSTGRES_PASSWORD", default="app"),
+#         "HOST": config("DB_HOST", default="db"),
+#         "PORT": config("DB_PORT", default="5432"),
+#     }
+# }
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
