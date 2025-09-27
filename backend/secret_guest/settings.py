@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "rest_framework.authtoken",
     "corsheaders",
     "secret_guest_api",
 ]
@@ -58,17 +59,17 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "secret_guest.wsgi.application"
 
-# Database - not needed for hardcoded responses
-# DATABASES = {
-#     "default": {
-#         "ENGINE": "django.db.backends.postgresql",
-#         "NAME": config("POSTGRES_DB", default="app"),
-#         "USER": config("POSTGRES_USER", default="app"),
-#         "PASSWORD": config("POSTGRES_PASSWORD", default="app"),
-#         "HOST": config("DB_HOST", default="db"),
-#         "PORT": config("DB_PORT", default="5432"),
-#     }
-# }
+# Database - using PostgreSQL
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": config("POSTGRES_DB", default="app"),
+        "USER": config("POSTGRES_USER", default="app"),
+        "PASSWORD": config("POSTGRES_PASSWORD", default="app"),
+        "HOST": config("DB_HOST", default="db"),
+        "PORT": config("DB_PORT", default="5432"),
+    }
+}
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
@@ -108,11 +109,13 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOW_ALL_ORIGINS = DEBUG  # Allow all origins in debug mode
 
 # REST Framework
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.TokenAuthentication",
     ],
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",

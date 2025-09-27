@@ -11,10 +11,6 @@ export default function LowRatingGuestPage() {
     navigate('/')
   }
 
-  const handleCompleteProfile = () => {
-    // In a real app, this would redirect to profile completion
-    alert('Переход к заполнению профиля (в разработке)')
-  }
 
   return (
     <div className="app-shell px-4 py-6">
@@ -54,9 +50,6 @@ export default function LowRatingGuestPage() {
           )}
 
           <div className="space-y-3">
-            <Button full onClick={handleCompleteProfile}>
-              Заполнить профиль
-            </Button>
             <Button full variant="outline" onClick={handleGoBack}>
               Вернуться на главную
             </Button>

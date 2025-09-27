@@ -1,1 +1,1 @@
-# No models needed - using hardcoded responses only
+# No custom models - using Django's built-in User model only
