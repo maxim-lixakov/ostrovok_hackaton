@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage'
 import SignInPage from './pages/SignInPage'
 import LowRatingGuestPage from './pages/LowRatingGuestPage'
 import SecretGuestPage from './pages/SecretGuestPage'
+import ProfilePage from './pages/ProfilePage'
 import PrivateRoute from './routes/PrivateRoute'
 import { initTelegramIntegration } from './lib/telegram'
 
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/signin" element={<SignInPage />} />
         <Route path="/low-rating-guest" element={<LowRatingGuestPage />} />
         <Route path="/secret-guest" element={<PrivateRoute><SecretGuestPage /></PrivateRoute>} />
+        <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
       </Routes>
     </BrowserRouter>
   )

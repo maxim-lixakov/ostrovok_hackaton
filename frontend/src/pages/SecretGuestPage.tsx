@@ -112,7 +112,7 @@ export default function SecretGuestPage() {
               </ul>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-4">
               <Button 
                 full 
                 size="lg"
@@ -122,8 +122,34 @@ export default function SecretGuestPage() {
               >
                 {loading ? 'Подаем заявку...' : 'Подать заявку'}
               </Button>
-              <Button variant="outline" size="md" onClick={handleGoBack}>
-                Вернуться на главную
+              
+              {/* Navigation buttons */}
+              <div className="grid grid-cols-2 gap-3">
+                <Button 
+                  variant="outline" 
+                  size="md"
+                  onClick={() => navigate('/hotel-selection')}
+                  className="text-sm"
+                >
+                  Выбор отеля
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="md"
+                  onClick={() => navigate('/visit-history')}
+                  className="text-sm"
+                >
+                  История посещений
+                </Button>
+              </div>
+              
+              <Button 
+                variant="outline" 
+                size="md"
+                onClick={() => navigate('/profile')}
+                className="w-full"
+              >
+                Профиль
               </Button>
             </div>
           </Card>

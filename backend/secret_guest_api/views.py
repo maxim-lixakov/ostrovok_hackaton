@@ -210,3 +210,55 @@ def hotels(request):
 def health(request):
     """Health check endpoint"""
     return Response({"status": "ok"})
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def profile(request):
+    """Get user profile data"""
+    # Hardcoded response for now
+    profile_data = {
+        "id": 1,
+        "firstName": "Иван",
+        "lastName": "Петров",
+        "middleName": "Сергеевич",
+        "email": "ivan.petrov@example.com",
+        "phone": "+7 (999) 123-45-67",
+        "registrationDate": "15.03.2024",
+        "secretGuestStatus": "Активный секретный гость"
+    }
+    return Response(profile_data)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def profile_promocodes(request):
+    """Get user promocodes and discounts"""
+    # Hardcoded response for now
+    promocodes_data = [
+        {
+            "id": 1,
+            "code": "SECRET20",
+            "description": "Скидка 20% на следующее бронирование",
+            "discount": 20,
+            "validUntil": "31.12.2024",
+            "isUsed": False
+        },
+        {
+            "id": 2,
+            "code": "WELCOME15",
+            "description": "Приветственная скидка для новых участников",
+            "discount": 15,
+            "validUntil": "30.06.2024",
+            "isUsed": True
+        },
+        {
+            "id": 3,
+            "code": "REVIEW10",
+            "description": "Бонус за качественный отзыв об отеле",
+            "discount": 10,
+            "validUntil": "15.05.2024",
+            "isUsed": False
+        }
+    ]
+    return Response(promocodes_data)
