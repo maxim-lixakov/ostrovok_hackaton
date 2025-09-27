@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { isAuthenticated } from '../lib/auth'
 
+// @ts-ignore
 const AUTH_DISABLED = (import.meta.env.VITE_AUTH_DISABLED === 'true')
 
 export default function PrivateRoute({ children }: { children: React.ReactNode }) {

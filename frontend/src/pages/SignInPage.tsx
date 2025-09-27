@@ -6,6 +6,7 @@ import { Card } from '../components/Card'
 import { login } from '../lib/api'
 import { setDevBypassToken, setToken } from '../lib/auth'
 
+// @ts-ignore
 const AUTH_DISABLED = (import.meta.env.VITE_AUTH_DISABLED === 'true')
 
 export default function SignInPage() {
