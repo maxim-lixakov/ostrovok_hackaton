@@ -51,6 +51,4 @@ class Command(BaseCommand):
             superuser.save()
             self.stdout.write(self.style.SUCCESS("Updated superuser password"))
 
-        self.stdout.write(
-            self.style.SUCCESS("Test users created successfully!")
-        )
+        self.stdout.write(self.style.SUCCESS("Test users created successfully!"))

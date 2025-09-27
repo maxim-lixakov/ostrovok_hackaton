@@ -32,9 +32,7 @@ class MeResponseSerializer(serializers.Serializer):
 class EligibilityResponseSerializer(serializers.Serializer):
     eligible = serializers.BooleanField()
     message = serializers.CharField()
-    reasons = serializers.ListField(
-        child=serializers.CharField(), required=False
-    )
+    reasons = serializers.ListField(child=serializers.CharField(), required=False)
 
 
 class ApplicationResponseSerializer(serializers.Serializer):

@@ -41,9 +41,7 @@ def get_user_profile_data(user):
     # Store profile data in user's first_name and last_name as JSON-like
     # strings
     # Format: "rating:4.8,bookings:25,secret:true"
-    profile_data = (
-        user.first_name or "rating:0.0,bookings:0,secret:false"
-    )
+    profile_data = user.first_name or "rating:0.0,bookings:0,secret:false"
 
     # Parse the profile data
     parts = profile_data.split(",")
@@ -69,8 +67,7 @@ def get_user_profile_data(user):
 def set_user_profile_data(user, rating, bookings, is_secret):
     """Set user profile data in user's first_name field"""
     profile_data = (
-        f"rating:{rating},bookings:{bookings},"
-        f"secret:{str(is_secret).lower()}"
+        f"rating:{rating},bookings:{bookings}," f"secret:{str(is_secret).lower()}"
     )
     user.first_name = profile_data
     user.save()
@@ -82,9 +79,7 @@ def login(request):
     """Login endpoint with Django authentication"""
     serializer = LoginRequestSerializer(data=request.data)
     if not serializer.is_valid():
-        return Response(
-            {"error": "Invalid data"}, status=status.HTTP_400_BAD_REQUEST
-        )
+        return Response({"error": "Invalid data"}, status=status.HTTP_400_BAD_REQUEST)
 
     email = serializer.validated_data["email"]
     password = serializer.validated_data["password"]
@@ -146,17 +141,14 @@ def check_eligibility(request):
 
     # Check eligibility based on criteria
     is_eligible = (
-        profile_data["ostrovok_rating"] >= 4.0
-        and profile_data["booking_count"] >= 5
+        profile_data["ostrovok_rating"] >= 4.0 and profile_data["booking_count"] >= 5
     )
 
     if is_eligible:
         return Response(
             {
                 "eligible": True,
-                "message": (
-                    'Вы подходите для участия в программе "Секретный гость"!'
-                ),
+                "message": ('Вы подходите для участия в программе "Секретный гость"!'),
             }
         )
     else:
