@@ -1,5 +1,99 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root{--tg-bg:#ffffff;--tg-text:#0f172a}
-.app-shell{@apply min-h-screen bg-surface}
+
+:root {
+  --tg-bg: #ffffff;
+  --tg-text: #0f172a;
+}
+
+/* Safari-specific fixes */
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+/* Fix Safari's flexbox issues */
+.flex {
+  display: -webkit-flex;
+  display: flex;
+}
+
+/* Fix Safari's grid issues */
+.grid {
+  display: -webkit-grid;
+  display: grid;
+}
+
+/* Fix Safari's transform issues */
+.transform {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+/* Fix Safari's animation issues */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@-webkit-keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Fix Safari's backdrop-filter issues */
+.backdrop-blur {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Fix Safari's sticky positioning */
+.sticky {
+  position: -webkit-sticky;
+  position: sticky;
+}
+
+/* Fix Safari's text rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fix Safari's input styling */
+input, textarea, select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Fix Safari's button styling */
+button {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* Fix Safari's scroll behavior */
+html {
+  -webkit-overflow-scrolling: touch;
+  overflow-scrolling: touch;
+}
+
+.app-shell {
+  @apply min-h-screen bg-surface;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+}
+
+/* Safari-specific viewport fixes */
+@supports (-webkit-touch-callout: none) {
+  .app-shell {
+    min-height: -webkit-fill-available;
+  }
+}
