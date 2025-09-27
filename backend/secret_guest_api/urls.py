@@ -19,4 +19,5 @@ urlpatterns = [
     path("health/", views.health, name="health"),
     path("profile/", views.profile, name="profile"),
     path("profile/promocodes/", views.profile_promocodes, name="profile_promocodes"),
+    path("visit-history/", views.visit_history, name="visit_history"),
 ]

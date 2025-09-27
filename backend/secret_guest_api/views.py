@@ -263,3 +263,68 @@ def profile_promocodes(request):
         },
     ]
     return Response(promocodes_data)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def visit_history(request):
+    """Get user visit history as secret guest"""
+    # Hardcoded response for now
+    visit_history_data = [
+        {
+            "id": 1,
+            "hotelName": "Отель Москва",
+            "hotelLocation": "Москва, Россия",
+            "visitDate": "15.09.2024",
+            "visitPeriod": "15-17 сентября 2024",
+            "averageRating": 4.2,
+            "reviewCount": 15,
+            "status": "completed",
+            "estimationUrl": "/estimation/1",
+        },
+        {
+            "id": 2,
+            "hotelName": "Гранд Отель Европа",
+            "hotelLocation": "Санкт-Петербург, Россия",
+            "visitDate": "08.09.2024",
+            "visitPeriod": "8-10 сентября 2024",
+            "averageRating": 4.7,
+            "reviewCount": 8,
+            "status": "completed",
+            "estimationUrl": "/estimation/2",
+        },
+        {
+            "id": 3,
+            "hotelName": "Бизнес Отель Центр",
+            "hotelLocation": "Екатеринбург, Россия",
+            "visitDate": "01.09.2024",
+            "visitPeriod": "1-3 сентября 2024",
+            "averageRating": 3.8,
+            "reviewCount": 12,
+            "status": "completed",
+            "estimationUrl": "/estimation/3",
+        },
+        {
+            "id": 4,
+            "hotelName": "Отель Урал",
+            "hotelLocation": "Челябинск, Россия",
+            "visitDate": "25.08.2024",
+            "visitPeriod": "25-27 августа 2024",
+            "averageRating": 4.5,
+            "reviewCount": 6,
+            "status": "completed",
+            "estimationUrl": "/estimation/4",
+        },
+        {
+            "id": 5,
+            "hotelName": "Гостиница Сибирь",
+            "hotelLocation": "Новосибирск, Россия",
+            "visitDate": "18.08.2024",
+            "visitPeriod": "18-20 августа 2024",
+            "averageRating": 4.0,
+            "reviewCount": 9,
+            "status": "completed",
+            "estimationUrl": "/estimation/5",
+        },
+    ]
+    return Response(visit_history_data)
