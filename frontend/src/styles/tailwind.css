@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,6 +7,9 @@
 :root {
   --tg-bg: #ffffff;
   --tg-text: #0f172a;
+  --ostrovok-primary: #00BFA5;
+  --ostrovok-secondary: #2196F3;
+  --ostrovok-surface: #F8FAFB;
 }
 
 /* Safari-specific fixes */
@@ -95,5 +100,72 @@ html {
 @supports (-webkit-touch-callout: none) {
   .app-shell {
     min-height: -webkit-fill-available;
+  }
+}
+
+/* Ostrovok-specific styles */
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #1A1A1A;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1A1A1A;
+  }
+}
+
+@layer components {
+  /* Ostrovok button styles */
+  .btn-ostrovok {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-xl transition-all duration-200;
+    @apply bg-brand text-white hover:bg-brand-dark active:scale-95;
+    @apply shadow-ostrovok hover:shadow-ostrovok-lg;
+    @apply focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2;
+  }
+  
+  .btn-ostrovok-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-xl transition-all duration-200;
+    @apply border-2 border-brand text-brand bg-transparent hover:bg-brand hover:text-white;
+    @apply focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2;
+  }
+  
+  /* Ostrovok card styles */
+  .card-ostrovok {
+    @apply bg-white rounded-2xl shadow-ostrovok border border-gray-100;
+    @apply transition-all duration-200 hover:shadow-ostrovok-lg;
+  }
+  
+  /* Ostrovok input styles */
+  .input-ostrovok {
+    @apply w-full px-4 py-3 text-sm border border-gray-200 rounded-xl;
+    @apply focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent;
+    @apply transition-all duration-200;
+  }
+  
+  /* Ostrovok text styles */
+  .text-ostrovok-primary {
+    @apply text-brand font-medium;
+  }
+  
+  .text-ostrovok-secondary {
+    @apply text-secondary-600;
+  }
+  
+  /* Ostrovok spacing utilities */
+  .space-ostrovok > * + * {
+    @apply mt-4;
+  }
+  
+  .space-ostrovok-sm > * + * {
+    @apply mt-2;
+  }
+  
+  .space-ostrovok-lg > * + * {
+    @apply mt-6;
   }
 }

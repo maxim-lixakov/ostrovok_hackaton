@@ -28,77 +28,106 @@ export default function SecretGuestPage() {
 
   if (applied) {
     return (
-      <div className="app-shell px-4 py-6">
-        <div className="mx-auto w-full max-w-md space-y-4">
-          <div className="text-center">
-            <h1 className="text-2xl font-semibold text-slate-900">Островок</h1>
-            <p className="text-slate-600">Программа «Секретный гость»</p>
-          </div>
-          
-          <Card className="text-center space-y-4">
-            <div className="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
-              <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
+      <div className="app-shell bg-surface min-h-screen">
+        <div className="mx-auto w-full max-w-md px-4 py-8">
+          <div className="space-y-6">
+            <div className="text-center space-y-2">
+              <h1 className="text-3xl font-bold text-text-primary">Островок</h1>
+              <p className="text-text-secondary text-lg">Программа «Секретный гость»</p>
             </div>
-            <h2 className="text-lg font-semibold text-slate-900">
-              Заявка подана!
-            </h2>
-            <p className="text-slate-600 text-sm">
-              Мы рассмотрим вашу заявку и свяжемся с вами в ближайшее время.
-            </p>
-            <Button full onClick={handleGoBack}>
-              Вернуться на главную
-            </Button>
-          </Card>
+            
+            <Card variant="elevated" className="text-center space-y-6">
+              <div className="mx-auto w-20 h-20 bg-brand/10 rounded-2xl flex items-center justify-center">
+                <svg className="w-10 h-10 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              
+              <div className="space-y-3">
+                <h2 className="text-2xl font-bold text-text-primary">
+                  Заявка подана!
+                </h2>
+                <p className="text-text-secondary leading-relaxed">
+                  Мы рассмотрим вашу заявку и свяжемся с вами в ближайшее время.
+                </p>
+              </div>
+              
+              <Button full size="lg" onClick={handleGoBack}>
+                Вернуться на главную
+              </Button>
+            </Card>
+          </div>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="app-shell px-4 py-6">
-      <div className="mx-auto w-full max-w-md space-y-4">
-        <div className="text-center">
-          <h1 className="text-2xl font-semibold text-slate-900">Островок</h1>
-          <p className="text-slate-600">Программа «Секретный гость»</p>
-        </div>
-        
-        <Card className="space-y-4">
-          <div className="text-center">
-            <div className="mx-auto w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-              <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+    <div className="app-shell bg-surface min-h-screen">
+      <div className="mx-auto w-full max-w-md px-4 py-8">
+        <div className="space-y-6">
+          <div className="text-center space-y-2">
+            <h1 className="text-3xl font-bold text-text-primary">Островок</h1>
+            <p className="text-text-secondary text-lg">Программа «Секретный гость»</p>
+          </div>
+          
+          <Card variant="elevated" className="space-y-6">
+            <div className="text-center space-y-4">
+              <div className="mx-auto w-20 h-20 bg-brand/10 rounded-2xl flex items-center justify-center">
+                <svg className="w-10 h-10 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              
+              <div className="space-y-3">
+                <h2 className="text-2xl font-bold text-text-primary">
+                  Добро пожаловать!
+                </h2>
+                <p className="text-text-secondary leading-relaxed">
+                  Вы подходите для участия в программе «Секретный гость». 
+                  Подайте заявку, чтобы начать получать приглашения на проверку отелей.
+                </p>
+              </div>
             </div>
-            <h2 className="text-lg font-semibold text-slate-900 mb-2">
-              Добро пожаловать!
-            </h2>
-            <p className="text-slate-600 text-sm mb-4">
-              Вы подходите для участия в программе «Секретный гость». 
-              Подайте заявку, чтобы начать получать приглашения на проверку отелей.
-            </p>
-          </div>
 
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <h3 className="font-medium text-blue-800 mb-2">Что вас ждет:</h3>
-            <ul className="space-y-1 text-sm text-blue-700">
-              <li>• Бесплатное или со скидкой проживание</li>
-              <li>• Проверка качества отелей</li>
-              <li>• Помощь в улучшении сервиса</li>
-              <li>• Бонусы за качественные отзывы</li>
-            </ul>
-          </div>
+            <div className="bg-brand/5 border border-brand/20 rounded-xl p-6">
+              <h3 className="font-semibold text-brand mb-4 flex items-center">
+                <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                Что вас ждет:
+              </h3>
+              <ul className="space-y-3">
+                {[
+                  'Бесплатное или со скидкой проживание',
+                  'Проверка качества отелей',
+                  'Помощь в улучшении сервиса',
+                  'Бонусы за качественные отзывы'
+                ].map((item, index) => (
+                  <li key={index} className="flex items-start text-sm text-text-secondary">
+                    <span className="w-1.5 h-1.5 bg-brand rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="space-y-3">
-            <Button full onClick={handleApply} disabled={loading}>
-              {loading ? 'Подаем заявку...' : 'Подать заявку'}
-            </Button>
-            <Button full variant="outline" onClick={handleGoBack}>
-              Вернуться на главную
-            </Button>
-          </div>
-        </Card>
+            <div className="space-y-3">
+              <Button 
+                full 
+                size="lg"
+                onClick={handleApply} 
+                disabled={loading}
+                className="text-base font-semibold"
+              >
+                {loading ? 'Подаем заявку...' : 'Подать заявку'}
+              </Button>
+              <Button full variant="outline" onClick={handleGoBack}>
+                Вернуться на главную
+              </Button>
+            </div>
+          </Card>
+        </div>
       </div>
     </div>
   )
