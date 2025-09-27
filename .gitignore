@@ -182,3 +182,5 @@ pnpm-lock.yaml
 *.bak
 *.backup
 *.old
+
+.venv

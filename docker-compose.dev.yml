@@ -1,12 +1,47 @@
 services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend-dev:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=dev-secret-key
+      - DB_HOST=db
+      - POSTGRES_DB=app
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=app
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - db
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+
   frontend-dev:
     image: node:20-alpine
     working_dir: /app
     command: sh -lc "npm install && npm run dev -- --host --port 8080"
     ports:
       - "8080:8080"
-    env_file:
-      - .env
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000/api
+      - VITE_APP_BASE=/
+      - VITE_AUTH_DISABLED=true
     volumes:
       - ./frontend:/app
     restart: unless-stopped
+
+volumes:
+  postgres_data:
