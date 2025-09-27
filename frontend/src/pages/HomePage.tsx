@@ -88,11 +88,6 @@ export default function HomePage() {
                 onClick={becomeGuest} 
                 disabled={loading}
                 className="text-base font-semibold"
-                style={{
-                  backgroundColor: 'rgb(172, 239, 129)',
-                  color: 'rgb(25, 72, 196)',
-                  border: '2px solid rgb(25, 72, 196)'
-                }}
               >
                 {loading ? 'Проверяем...' : 'Стать секретным гостем'}
               </Button>

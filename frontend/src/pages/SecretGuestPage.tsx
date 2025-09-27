@@ -122,7 +122,7 @@ export default function SecretGuestPage() {
               >
                 {loading ? 'Подаем заявку...' : 'Подать заявку'}
               </Button>
-              <Button full variant="outline" onClick={handleGoBack}>
+              <Button variant="outline" size="md" onClick={handleGoBack}>
                 Вернуться на главную
               </Button>
             </div>

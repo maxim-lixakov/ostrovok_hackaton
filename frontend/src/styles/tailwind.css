@@ -235,10 +235,16 @@ html {
     color: rgb(25, 72, 196) !important;
   }
   
-  /* Additional specific selectors to ensure colors are applied */
-  button {
+  /* Button styling - green only for large buttons */
+  button.bg-brand {
     background-color: rgb(172, 239, 129) !important;
+    color: white !important;
+  }
+  
+  button.bg-white {
+    background-color: white !important;
     color: rgb(25, 72, 196) !important;
+    border-color: rgb(25, 72, 196) !important;
   }
   
   .bg-brand, .bg-ostrovok-green {

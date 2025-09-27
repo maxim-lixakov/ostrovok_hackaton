@@ -59,7 +59,7 @@ export default function LowRatingGuestPage() {
             )}
 
             <div className="space-y-3">
-              <Button full variant="outline" onClick={handleGoBack}>
+              <Button variant="outline" size="md" onClick={handleGoBack}>
                 Вернуться на главную
               </Button>
             </div>
