@@ -116,6 +116,15 @@ export default function SecretGuestPage() {
               <Button 
                 full 
                 size="md"
+                onClick={() => navigate('/profile')}
+                className="text-base font-semibold"
+              >
+                Профиль
+              </Button>
+              
+              <Button 
+                full 
+                size="md"
                 onClick={() => navigate('/hotel-selection')}
                 className="text-base font-semibold"
               >
@@ -129,15 +138,6 @@ export default function SecretGuestPage() {
                 className="text-base font-semibold"
               >
                 История посещений
-              </Button>
-              
-              <Button 
-                full 
-                size="md"
-                onClick={() => navigate('/profile')}
-                className="text-base font-semibold"
-              >
-                Профиль
               </Button>
             </div>
           </Card>

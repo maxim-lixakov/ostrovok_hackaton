@@ -10,6 +10,7 @@ interface UserProfile {
   middleName?: string
   email: string
   phone: string
+  dateOfBirth?: string
   registrationDate: string
   secretGuestStatus: string
 }
@@ -111,6 +112,13 @@ export default function ProfilePage() {
                     <label className="block text-sm font-medium text-text-secondary mb-1">Телефон</label>
                     <p className="text-text-primary">{profile.phone}</p>
                   </div>
+                  
+                  {profile.dateOfBirth && (
+                    <div>
+                      <label className="block text-sm font-medium text-text-secondary mb-1">Дата рождения</label>
+                      <p className="text-text-primary">{profile.dateOfBirth}</p>
+                    </div>
+                  )}
                   
                   <div>
                     <label className="block text-sm font-medium text-text-secondary mb-1">Дата регистрации</label>
