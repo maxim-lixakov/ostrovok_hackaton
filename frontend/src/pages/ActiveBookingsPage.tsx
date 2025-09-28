@@ -180,13 +180,16 @@ export default function ActiveBookingsPage() {
                     <Button
                       size="sm"
                       onClick={() => {
-                        // In real implementation, this would cancel the booking
-                        alert('Функция отмены бронирования будет добавлена позже')
+                        if (booking.status === 'confirmed') {
+                          navigate(`/pending-reservation/${booking.id}`)
+                        } else if (booking.status === 'pending') {
+                          navigate(`/ongoing-reservation/${booking.id}`)
+                        }
                       }}
                       disabled={booking.status === 'cancelled'}
                       className="flex-1"
                     >
-                      Отменить
+                      {booking.status === 'confirmed' ? 'Начать проверку' : 'Продолжить оценку'}
                     </Button>
                   </div>
                 </Card>

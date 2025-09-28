@@ -87,15 +87,14 @@ export default function HotelSelectionPage() {
       // Fallback data
       setCountries([
         { id: 1, name: 'Россия', code: 'RU' },
-        { id: 2, name: 'Украина', code: 'UA' },
-        { id: 3, name: 'Беларусь', code: 'BY' },
-        { id: 4, name: 'Казахстан', code: 'KZ' },
-        { id: 5, name: 'Турция', code: 'TR' },
-        { id: 6, name: 'Египет', code: 'EG' },
-        { id: 7, name: 'ОАЭ', code: 'AE' },
-        { id: 8, name: 'Таиланд', code: 'TH' },
-        { id: 9, name: 'Испания', code: 'ES' },
-        { id: 10, name: 'Италия', code: 'IT' }
+        { id: 2, name: 'Беларусь', code: 'BY' },
+        { id: 3, name: 'Казахстан', code: 'KZ' },
+        { id: 4, name: 'Турция', code: 'TR' },
+        { id: 5, name: 'Египет', code: 'EG' },
+        { id: 6, name: 'ОАЭ', code: 'AE' },
+        { id: 7, name: 'Таиланд', code: 'TH' },
+        { id: 8, name: 'Испания', code: 'ES' },
+        { id: 9, name: 'Италия', code: 'IT' }
       ])
     } finally {
       setLoading(false)
@@ -125,12 +124,7 @@ export default function HotelSelectionPage() {
           { id: 4, name: 'Новосибирск', countryId: 1 },
           { id: 5, name: 'Казань', countryId: 1 }
         ],
-        2: [ // Украина
-          { id: 6, name: 'Киев', countryId: 2 },
-          { id: 7, name: 'Харьков', countryId: 2 },
-          { id: 8, name: 'Одесса', countryId: 2 }
-        ],
-        3: [ // Беларусь
+        2: [ // Беларусь
           { id: 9, name: 'Минск', countryId: 3 },
           { id: 10, name: 'Гомель', countryId: 3 }
         ]

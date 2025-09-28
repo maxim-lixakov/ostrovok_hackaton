@@ -77,8 +77,8 @@ export default function ProfilePage() {
       setProfile({
         id: 1,
         firstName: "Анна",
-        lastName: "Смирнова",
-        middleName: "Владимировна",
+        lastName: "Симонова",
+        middleName: "Михайловноа",
         email: "anna.smirnova@example.com",
         phone: "+7 (999) 123-45-67",
         dateOfBirth: "15.08.1990",

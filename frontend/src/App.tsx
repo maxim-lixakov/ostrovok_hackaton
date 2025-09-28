@@ -9,6 +9,8 @@ import VisitHistoryPage from './pages/VisitHistoryPage'
 import EstimationPage from './pages/EstimationPage'
 import HotelSelectionPage from './pages/HotelSelectionPage'
 import ActiveBookingsPage from './pages/ActiveBookingsPage'
+import PendingReservationPage from './pages/PendingReservationPage'
+import OngoingReservationPage from './pages/OngoingReservationPage'
 import PrivateRoute from './routes/PrivateRoute'
 import { initTelegramIntegration } from './lib/telegram'
 
@@ -31,6 +33,8 @@ export default function App() {
         <Route path="/estimation/:id" element={<PrivateRoute><EstimationPage /></PrivateRoute>} />
         <Route path="/hotel-selection" element={<PrivateRoute><HotelSelectionPage /></PrivateRoute>} />
         <Route path="/active-bookings" element={<PrivateRoute><ActiveBookingsPage /></PrivateRoute>} />
+        <Route path="/pending-reservation/:id" element={<PrivateRoute><PendingReservationPage /></PrivateRoute>} />
+        <Route path="/ongoing-reservation/:id" element={<PrivateRoute><OngoingReservationPage /></PrivateRoute>} />
       </Routes>
     </BrowserRouter>
   )
