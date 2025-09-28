@@ -30,7 +30,7 @@ interface Hotel {
   averageRating: number
   city: string
   country: string
-  reservationUrl: string
+  hotelUrl: string
 }
 
 export default function HotelSelectionPage() {
@@ -45,6 +45,8 @@ export default function HotelSelectionPage() {
   const [page, setPage] = useState(1)
   const [hasMore, setHasMore] = useState(true)
   const [reserving, setReserving] = useState<number | null>(null)
+  const [showConfirmation, setShowConfirmation] = useState(false)
+  const [reservedHotel, setReservedHotel] = useState<Hotel | null>(null)
 
   useEffect(() => {
     fetchCountries()
@@ -82,19 +84,7 @@ export default function HotelSelectionPage() {
       setCountries(data)
     } catch (error) {
       console.error('Error fetching countries:', error)
-      // Fallback data
-      setCountries([
-        { id: 1, name: 'Россия', code: 'RU' },
-        { id: 2, name: 'Украина', code: 'UA' },
-        { id: 3, name: 'Беларусь', code: 'BY' },
-        { id: 4, name: 'Казахстан', code: 'KZ' },
-        { id: 5, name: 'Турция', code: 'TR' },
-        { id: 6, name: 'Египет', code: 'EG' },
-        { id: 7, name: 'ОАЭ', code: 'AE' },
-        { id: 8, name: 'Таиланд', code: 'TH' },
-        { id: 9, name: 'Испания', code: 'ES' },
-        { id: 10, name: 'Италия', code: 'IT' }
-      ])
+      alert('Ошибка при загрузке стран. Попробуйте позже.')
     } finally {
       setLoading(false)
     }
@@ -108,32 +98,12 @@ export default function HotelSelectionPage() {
       })
       
       if (!response.ok) {
-        throw new Error('Failed to fetch cities')
-      }
+        throw new Error('Failed to fetch cities')   }
       const data = await response.json()
       setCities(data)
     } catch (error) {
       console.error('Error fetching cities:', error)
-      // Fallback data based on country
-      const fallbackCities: { [key: number]: City[] } = {
-        1: [ // Россия
-          { id: 1, name: 'Москва', countryId: 1 },
-          { id: 2, name: 'Санкт-Петербург', countryId: 1 },
-          { id: 3, name: 'Екатеринбург', countryId: 1 },
-          { id: 4, name: 'Новосибирск', countryId: 1 },
-          { id: 5, name: 'Казань', countryId: 1 }
-        ],
-        2: [ // Украина
-          { id: 6, name: 'Киев', countryId: 2 },
-          { id: 7, name: 'Харьков', countryId: 2 },
-          { id: 8, name: 'Одесса', countryId: 2 }
-        ],
-        3: [ // Беларусь
-          { id: 9, name: 'Минск', countryId: 3 },
-          { id: 10, name: 'Гомель', countryId: 3 }
-        ]
-      }
-      setCities(fallbackCities[countryId] || [])
+      alert('Ошибка при загрузке городов. Попробуйте позже.')
     } finally {
       setLoading(false)
     }
@@ -146,13 +116,13 @@ export default function HotelSelectionPage() {
       const response = await fetch(`${API_BASE}/hotels/?country=${encodeURIComponent(country)}&city=${encodeURIComponent(city)}&page=${pageNum}`, {
         headers: { ...authHeader() }
       })
-      
+
       if (!response.ok) {
         throw new Error('Failed to fetch hotels')
       }
       const data = await response.json()
       console.log('API response:', data)
-      
+
       if (pageNum === 1) {
         setHotels(data.hotels || [])
       } else {
@@ -161,40 +131,8 @@ export default function HotelSelectionPage() {
       setHasMore(data.hasMore || false)
     } catch (error) {
       console.error('Error fetching hotels:', error)
-      // Fallback data
-      const fallbackHotels = [
-        {
-          id: 1,
-          name: 'Отель Москва',
-          averageRating: 4.2,
-          city: city,
-          country: country,
-          reservationUrl: '/reservation/1'
-        },
-        {
-          id: 2,
-          name: 'Гранд Отель Европа',
-          averageRating: 4.7,
-          city: city,
-          country: country,
-          reservationUrl: '/reservation/2'
-        },
-        {
-          id: 3,
-          name: 'Бизнес Отель Центр',
-          averageRating: 3.8,
-          city: city,
-          country: country,
-          reservationUrl: '/reservation/3'
-        }
-      ]
-      
-      if (pageNum === 1) {
-        setHotels(fallbackHotels)
-      } else {
-        setHotels(prev => [...prev, ...fallbackHotels])
-      }
-      setHasMore(pageNum < 3) // Simulate 3 pages
+
+   alert('Ошибка при загрузке отелей. Попробуйте позже.')
     } finally {
       setHotelsLoading(false)
     }
@@ -231,8 +169,12 @@ export default function HotelSelectionPage() {
       const data = await response.json()
       console.log('Hotel reserved:', data)
       
-      // Show success message or navigate
-      alert('Отель успешно зарезервирован для проверки!')
+      // Find the reserved hotel to show in confirmation
+      const hotel = hotels.find(h => h.id === hotelId)
+      if (hotel) {
+        setReservedHotel(hotel)
+        setShowConfirmation(true)
+      }
       
     } catch (error) {
       console.error('Error reserving hotel:', error)
@@ -358,7 +300,7 @@ export default function HotelSelectionPage() {
                         <Button
                           variant="outline"
                           size="sm"
-                          onClick={() => window.open(hotel.reservationUrl, '_blank')}
+                          onClick={() => window.open(hotel.hotelUrl, '_blank')}
                           className="flex-1"
                         >
                           Подробнее
@@ -406,6 +348,40 @@ export default function HotelSelectionPage() {
           </Button>
         </div>
       </div>
+
+      {/* Confirmation Popup */}
+      {showConfirmation && reservedHotel && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 max-w-md mx-4">
+            <div className="text-center">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Бронирование подтверждено!
+              </h3>
+              <p className="text-gray-600 mb-4">
+                Вы успешно забронировали отель <strong>{reservedHotel.name}</strong> для проверки как секретный гость.
+              </p>
+              <p className="text-sm text-gray-500 mb-6">
+                Детали бронирования будут отправлены вам на email.
+              </p>
+              <Button
+                size="md"
+                onClick={() => {
+                  setShowConfirmation(false)
+                  setReservedHotel(null)
+                }}
+                className="w-full"
+              >
+                Понятно
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

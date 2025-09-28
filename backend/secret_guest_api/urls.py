@@ -28,4 +28,16 @@ urlpatterns = [
     path("countries/", views.countries, name="countries"),
     path("cities/", views.cities, name="cities"),
     path("reserve-hotel/", views.reserve_hotel, name="reserve_hotel"),
+    path("active-bookings/", views.active_bookings, name="active_bookings"),
+    path(
+        "reservation/<int:reservation_id>/",
+        views.reservation_detail,
+        name="reservation_detail",
+    ),
+    path(
+        "reservation/<int:reservation_id>/check-in/",
+        views.check_in,
+        name="check_in",
+    ),
+    path("estimation/submit/", views.submit_estimation, name="submit_estimation"),
 ]

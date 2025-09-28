@@ -220,8 +220,8 @@ def profile(request):
     profile_data = {
         "id": 1,
         "firstName": "Анна",
-        "lastName": "Смирнова",
-        "middleName": "Владимировна",
+        "lastName": "Симонова",
+        "middleName": "Михайловноа",
         "email": "anna.smirnova@example.com",
         "phone": "+7 (999) 123-45-67",
         "dateOfBirth": "15.08.1990",
@@ -332,20 +332,19 @@ def countries(request):
     # Hardcoded response for now
     countries_data = [
         {"id": 1, "name": "Россия", "code": "RU"},
-        {"id": 2, "name": "Украина", "code": "UA"},
-        {"id": 3, "name": "Беларусь", "code": "BY"},
-        {"id": 4, "name": "Казахстан", "code": "KZ"},
-        {"id": 5, "name": "Турция", "code": "TR"},
-        {"id": 6, "name": "Египет", "code": "EG"},
-        {"id": 7, "name": "ОАЭ", "code": "AE"},
-        {"id": 8, "name": "Таиланд", "code": "TH"},
-        {"id": 9, "name": "Испания", "code": "ES"},
-        {"id": 10, "name": "Италия", "code": "IT"},
-        {"id": 11, "name": "Франция", "code": "FR"},
-        {"id": 12, "name": "Германия", "code": "DE"},
-        {"id": 13, "name": "Великобритания", "code": "GB"},
-        {"id": 14, "name": "США", "code": "US"},
-        {"id": 15, "name": "Китай", "code": "CN"},
+        {"id": 2, "name": "Беларусь", "code": "BY"},
+        {"id": 3, "name": "Казахстан", "code": "KZ"},
+        {"id": 4, "name": "Турция", "code": "TR"},
+        {"id": 5, "name": "Египет", "code": "EG"},
+        {"id": 6, "name": "ОАЭ", "code": "AE"},
+        {"id": 7, "name": "Таиланд", "code": "TH"},
+        {"id": 8, "name": "Испания", "code": "ES"},
+        {"id": 9, "name": "Италия", "code": "IT"},
+        {"id": 10, "name": "Франция", "code": "FR"},
+        {"id": 11, "name": "Германия", "code": "DE"},
+        {"id": 12, "name": "Великобритания", "code": "GB"},
+        {"id": 13, "name": "США", "code": "US"},
+        {"id": 14, "name": "Китай", "code": "CN"},
     ]
     return Response(countries_data)
 
@@ -368,23 +367,17 @@ def cities(request):
             {"id": 7, "name": "Челябинск", "countryId": 1},
             {"id": 8, "name": "Самара", "countryId": 1},
         ],
-        2: [  # Украина
-            {"id": 9, "name": "Киев", "countryId": 2},
-            {"id": 10, "name": "Харьков", "countryId": 2},
-            {"id": 11, "name": "Одесса", "countryId": 2},
-            {"id": 12, "name": "Днепр", "countryId": 2},
-        ],
-        3: [  # Беларусь
+        2: [  # Беларусь
             {"id": 13, "name": "Минск", "countryId": 3},
             {"id": 14, "name": "Гомель", "countryId": 3},
             {"id": 15, "name": "Могилев", "countryId": 3},
         ],
-        4: [  # Казахстан
+        3: [  # Казахстан
             {"id": 16, "name": "Алматы", "countryId": 4},
             {"id": 17, "name": "Нур-Султан", "countryId": 4},
             {"id": 18, "name": "Шымкент", "countryId": 4},
         ],
-        5: [  # Турция
+        4: [  # Турция
             {"id": 19, "name": "Стамбул", "countryId": 5},
             {"id": 20, "name": "Анкара", "countryId": 5},
             {"id": 21, "name": "Анталья", "countryId": 5},
@@ -418,7 +411,7 @@ def hotels_search(request):
                 "averageRating": 4.5,
                 "city": "Москва",
                 "country": "Россия",
-                "reservationUrl": "/reservation/1",
+                "hotelUrl": "https://ostrovok.ru/hotel/moscow/",
             },
             {
                 "id": 2,
@@ -426,7 +419,7 @@ def hotels_search(request):
                 "averageRating": 4.7,
                 "city": "Москва",
                 "country": "Россия",
-                "reservationUrl": "/reservation/2",
+                "hotelUrl": "https://ostrovok.ru/hotel/moscow-grand-europe/",
             },
             {
                 "id": 3,
@@ -434,7 +427,7 @@ def hotels_search(request):
                 "averageRating": 4.2,
                 "city": "Москва",
                 "country": "Россия",
-                "reservationUrl": "/reservation/3",
+                "hotelUrl": "https://ostrovok.ru/hotel/moscow-business/",
             },
             {
                 "id": 4,
@@ -442,7 +435,7 @@ def hotels_search(request):
                 "averageRating": 4.8,
                 "city": "Москва",
                 "country": "Россия",
-                "reservationUrl": "/reservation/4",
+                "hotelUrl": "https://ostrovok.ru/hotel/moscow-plaza/",
             },
             {
                 "id": 5,
@@ -450,7 +443,7 @@ def hotels_search(request):
                 "averageRating": 3.9,
                 "city": "Москва",
                 "country": "Россия",
-                "reservationUrl": "/reservation/5",
+                "hotelUrl": "https://ostrovok.ru/hotel/moscow-gostinitsa/",
             },
         ],
         "Санкт-Петербург": [
@@ -460,7 +453,7 @@ def hotels_search(request):
                 "averageRating": 4.6,
                 "city": "Санкт-Петербург",
                 "country": "Россия",
-                "reservationUrl": "/reservation/6",
+                "hotelUrl": "https://ostrovok.ru/hotel/spb-center/",
             },
             {
                 "id": 7,
@@ -468,7 +461,7 @@ def hotels_search(request):
                 "averageRating": 4.4,
                 "city": "Санкт-Петербург",
                 "country": "Россия",
-                "reservationUrl": "/reservation/7",
+                "hotelUrl": "https://ostrovok.ru/hotel/spb-europe/",
             },
             {
                 "id": 8,
@@ -476,7 +469,7 @@ def hotels_search(request):
                 "averageRating": 4.1,
                 "city": "Санкт-Петербург",
                 "country": "Россия",
-                "reservationUrl": "/reservation/8",
+                "hotelUrl": "https://ostrovok.ru/hotel/spb-nevsky/",
             },
         ],
         "Екатеринбург": [
@@ -486,7 +479,7 @@ def hotels_search(request):
                 "averageRating": 4.3,
                 "city": "Екатеринбург",
                 "country": "Россия",
-                "reservationUrl": "/reservation/9",
+                "hotelUrl": "https://ostrovok.ru/hotel/ekaterinburg-center/",
             },
             {
                 "id": 10,
@@ -494,7 +487,7 @@ def hotels_search(request):
                 "averageRating": 4.0,
                 "city": "Екатеринбург",
                 "country": "Россия",
-                "reservationUrl": "/reservation/10",
+                "hotelUrl": "https://ostrovok.ru/hotel/ekaterinburg-ural/",
             },
         ],
         "Новосибирск": [
@@ -504,7 +497,7 @@ def hotels_search(request):
                 "averageRating": 4.2,
                 "city": "Новосибирск",
                 "country": "Россия",
-                "reservationUrl": "/reservation/11",
+                "hotelUrl": "https://ostrovok.ru/hotel/novosibirsk/",
             },
             {
                 "id": 12,
@@ -512,7 +505,7 @@ def hotels_search(request):
                 "averageRating": 3.8,
                 "city": "Новосибирск",
                 "country": "Россия",
-                "reservationUrl": "/reservation/12",
+                "hotelUrl": "https://ostrovok.ru/hotel/novosibirsk-siberia/",
             },
         ],
         "Казань": [
@@ -522,7 +515,7 @@ def hotels_search(request):
                 "averageRating": 4.4,
                 "city": "Казань",
                 "country": "Россия",
-                "reservationUrl": "/reservation/13",
+                "hotelUrl": "https://ostrovok.ru/hotel/kazan-center/",
             },
             {
                 "id": 14,
@@ -530,25 +523,7 @@ def hotels_search(request):
                 "averageRating": 4.1,
                 "city": "Казань",
                 "country": "Россия",
-                "reservationUrl": "/reservation/14",
-            },
-        ],
-        "Киев": [
-            {
-                "id": 15,
-                "name": "Отель Киев Центр",
-                "averageRating": 4.3,
-                "city": "Киев",
-                "country": "Украина",
-                "reservationUrl": "/reservation/15",
-            },
-            {
-                "id": 16,
-                "name": "Гранд Отель Украина",
-                "averageRating": 4.5,
-                "city": "Киев",
-                "country": "Украина",
-                "reservationUrl": "/reservation/16",
+                "hotelUrl": "https://ostrovok.ru/hotel/kazan-grand/",
             },
         ],
         "Минск": [
@@ -558,7 +533,7 @@ def hotels_search(request):
                 "averageRating": 4.2,
                 "city": "Минск",
                 "country": "Беларусь",
-                "reservationUrl": "/reservation/17",
+                "hotelUrl": "https://ostrovok.ru/hotel/minsk/",
             },
             {
                 "id": 18,
@@ -566,7 +541,7 @@ def hotels_search(request):
                 "averageRating": 4.0,
                 "city": "Минск",
                 "country": "Беларусь",
-                "reservationUrl": "/reservation/18",
+                "hotelUrl": "https://ostrovok.ru/hotel/minsk-belarus/",
             },
         ],
     }
@@ -627,6 +602,115 @@ def reserve_hotel(request):
             "city": city,
             "assignedDate": "2024-10-01",
             "status": "confirmed",
+        }
+    )
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def active_bookings(request):
+    """Get user's active bookings"""
+    # Hardcoded response for now
+    # In real implementation, this would query the database
+    # for active bookings of the current user
+    bookings_data = [
+        {
+            "id": 1,
+            "hotelName": "Отель Москва Центр",
+            "hotelLocation": "Москва, Россия",
+            "checkInDate": "2024-10-15",
+            "checkOutDate": "2024-10-17",
+            "status": "confirmed",
+            "bookingReference": "RES_1_123",
+            "reservationUrl": "https://ostrovok.ru/booking/123",
+        },
+        {
+            "id": 2,
+            "hotelName": "Гранд Отель Европа",
+            "hotelLocation": "Санкт-Петербург, Россия",
+            "checkInDate": "2024-10-20",
+            "checkOutDate": "2024-10-22",
+            "status": "pending",
+            "bookingReference": "RES_2_124",
+            "reservationUrl": "https://ostrovok.ru/booking/124",
+        },
+    ]
+    return Response(bookings_data)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def reservation_detail(request, reservation_id):
+    """Get reservation details"""
+    # Hardcoded response for now
+    # In real implementation, this would query the database
+    reservation_data = {
+        "id": reservation_id,
+        "hotelName": "Отель Москва Центр",
+        "hotelLocation": "Москва, Россия",
+        "checkInDate": "2024-10-15",
+        "checkOutDate": "2024-10-17",
+        "bookingReference": f"RES_{reservation_id}_123",
+        "hotelUrl": "https://ostrovok.ru/hotel/moscow-center/",
+        "status": "pending",  # or "ongoing"
+    }
+    return Response(reservation_data)
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def check_in(request, reservation_id):
+    """Mark reservation as ongoing (check-in)"""
+    # In real implementation, this would update the database
+    print(f"Check-in request for reservation {reservation_id}")
+    print(f"User: {request.user}")
+
+    return Response(
+        {
+            "success": True,
+            "message": "Заселение подтверждено",
+            "reservationId": reservation_id,
+            "status": "ongoing",
+            "checkInTime": "2024-10-15T14:00:00Z",
+        }
+    )
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def submit_estimation(request):
+    """Submit hotel estimation"""
+    data = request.data
+    reservation_id = data.get("reservationId")
+    fields = data.get("fields", [])
+    final_recommendation = data.get("finalRecommendation")
+    final_comment = data.get("finalComment")
+
+    # In real implementation, this would save to database
+    print(f"Estimation submitted for reservation {reservation_id}")
+    print(f"User: {request.user}")
+    print(f"Fields: {len(fields)} criteria evaluated")
+    print(f"Final recommendation: {final_recommendation}")
+    print(f"Final comment: {final_comment}")
+
+    # TODO: Generate promocode for user after successful estimation submission
+    # In real implementation, this would:
+    # 1. Generate a unique promocode (e.g., "SECRET2024_ABC123")
+    # 2. Save it to the database with user_id and expiration date
+    # 3. Add it to user's promocodes list
+    # 4. Send notification email with promocode
+    promocode = f"SECRET2024_{request.user.id}_{reservation_id}"
+    print(f"Generated promocode for user {request.user.id}: {promocode}")
+    print("TODO: Save promocode to database and notify user")
+
+    return Response(
+        {
+            "success": True,
+            "message": "Оценка успешно сохранена",
+            "estimationId": f"EST_{reservation_id}_{request.user.id}",
+            "reservationId": reservation_id,
+            "submittedAt": "2024-10-15T16:30:00Z",
+            "promocode": promocode,  # For now, just return the generated code
         }
     )
 
