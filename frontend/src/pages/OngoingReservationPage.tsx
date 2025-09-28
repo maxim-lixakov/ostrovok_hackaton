@@ -215,17 +215,7 @@ export default function OngoingReservationPage() {
       setReservation(data)
     } catch (error) {
       console.error('Error fetching reservation:', error)
-      // Fallback data
-      setReservation({
-        id: reservationId,
-        hotelName: 'Отель Москва Центр',
-        hotelLocation: 'Москва, Россия',
-        checkInDate: '2024-10-15',
-        checkOutDate: '2024-10-17',
-        bookingReference: 'RES_1_123',
-        hotelUrl: 'https://ostrovok.ru/hotel/moscow-center/',
-        status: 'ongoing'
-      })
+      alert('Ошибка при загрузке бронирования. Попробуйте позже.')
     } finally {
       setLoading(false)
     }
@@ -564,36 +554,36 @@ export default function OngoingReservationPage() {
                 Рекомендация:
               </label>
               <div className="space-y-2">
-                <label className="flex items-center">
+                <label className="flex items-center cursor-pointer">
                   <input
                     type="radio"
                     name="recommendation"
                     value="approved"
                     checked={finalRecommendation === 'approved'}
                     onChange={(e) => setFinalRecommendation(e.target.value as 'approved' | 'needs_improvement' | 'not_recommended')}
-                    className="mr-2"
+                    className="mr-3 w-4 h-4 text-brand focus:ring-brand"
                   />
                   <span className="text-sm text-text-primary">Рекомендую</span>
                 </label>
-                <label className="flex items-center">
+                <label className="flex items-center cursor-pointer">
                   <input
                     type="radio"
                     name="recommendation"
                     value="needs_improvement"
                     checked={finalRecommendation === 'needs_improvement'}
                     onChange={(e) => setFinalRecommendation(e.target.value as 'approved' | 'needs_improvement' | 'not_recommended')}
-                    className="mr-2"
+                    className="mr-3 w-4 h-4 text-brand focus:ring-brand"
                   />
                   <span className="text-sm text-text-primary">Нужны улучшения</span>
                 </label>
-                <label className="flex items-center">
+                <label className="flex items-center cursor-pointer">
                   <input
                     type="radio"
                     name="recommendation"
                     value="not_recommended"
                     checked={finalRecommendation === 'not_recommended'}
                     onChange={(e) => setFinalRecommendation(e.target.value as 'approved' | 'needs_improvement' | 'not_recommended')}
-                    className="mr-2"
+                    className="mr-3 w-4 h-4 text-brand focus:ring-brand"
                   />
                   <span className="text-sm text-text-primary">Не рекомендую</span>
                 </label>
@@ -651,6 +641,9 @@ export default function OngoingReservationPage() {
               </h3>
               <p className="text-gray-600 mb-4">
                 Ваша оценка отеля успешно сохранена. Спасибо за участие в программе &quot;Секретный гость&quot;!
+              </p>
+              <p className="text-green-600 font-medium mb-4">
+                🎉 Промокод доступен в профиле за заполнение формы!
               </p>
               <Button
                 size="md"

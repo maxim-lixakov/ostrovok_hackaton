@@ -693,6 +693,16 @@ def submit_estimation(request):
     print(f"Final recommendation: {final_recommendation}")
     print(f"Final comment: {final_comment}")
 
+    # TODO: Generate promocode for user after successful estimation submission
+    # In real implementation, this would:
+    # 1. Generate a unique promocode (e.g., "SECRET2024_ABC123")
+    # 2. Save it to the database with user_id and expiration date
+    # 3. Add it to user's promocodes list
+    # 4. Send notification email with promocode
+    promocode = f"SECRET2024_{request.user.id}_{reservation_id}"
+    print(f"Generated promocode for user {request.user.id}: {promocode}")
+    print("TODO: Save promocode to database and notify user")
+
     return Response(
         {
             "success": True,
@@ -700,6 +710,7 @@ def submit_estimation(request):
             "estimationId": f"EST_{reservation_id}_{request.user.id}",
             "reservationId": reservation_id,
             "submittedAt": "2024-10-15T16:30:00Z",
+            "promocode": promocode,  # For now, just return the generated code
         }
     )
 

@@ -46,29 +46,7 @@ export default function ActiveBookingsPage() {
       setBookings(data)
     } catch (error) {
       console.error('Error fetching active bookings:', error)
-      // Fallback data
-      setBookings([
-        {
-          id: 1,
-          hotelName: 'Отель Москва Центр',
-          hotelLocation: 'Москва, Россия',
-          checkInDate: '2024-10-15',
-          checkOutDate: '2024-10-17',
-          status: 'confirmed',
-          bookingReference: 'RES_1_123',
-          reservationUrl: 'https://ostrovok.ru/booking/123'
-        },
-        {
-          id: 2,
-          hotelName: 'Гранд Отель Европа',
-          hotelLocation: 'Санкт-Петербург, Россия',
-          checkInDate: '2024-10-20',
-          checkOutDate: '2024-10-22',
-          status: 'pending',
-          bookingReference: 'RES_2_124',
-          reservationUrl: 'https://ostrovok.ru/booking/124'
-        }
-      ])
+      alert('Ошибка при загрузке бронирований. Попробуйте позже.')
     } finally {
       setLoading(false)
     }

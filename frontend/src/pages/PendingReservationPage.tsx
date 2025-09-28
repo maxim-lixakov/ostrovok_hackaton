@@ -50,17 +50,7 @@ export default function PendingReservationPage() {
       setReservation(data)
     } catch (error) {
       console.error('Error fetching reservation:', error)
-      // Fallback data
-      setReservation({
-        id: reservationId,
-        hotelName: 'Отель Москва Центр',
-        hotelLocation: 'Москва, Россия',
-        checkInDate: '2024-10-15',
-        checkOutDate: '2024-10-17',
-        bookingReference: 'RES_1_123',
-        hotelUrl: 'https://ostrovok.ru/hotel/moscow-center/',
-        status: 'pending'
-      })
+      alert('Ошибка при загрузке бронирования. Попробуйте позже.')
     } finally {
       setLoading(false)
     }
