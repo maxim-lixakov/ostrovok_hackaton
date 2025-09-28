@@ -84,18 +84,7 @@ export default function HotelSelectionPage() {
       setCountries(data)
     } catch (error) {
       console.error('Error fetching countries:', error)
-      // Fallback data
-      setCountries([
-        { id: 1, name: 'Россия', code: 'RU' },
-        { id: 2, name: 'Беларусь', code: 'BY' },
-        { id: 3, name: 'Казахстан', code: 'KZ' },
-        { id: 4, name: 'Турция', code: 'TR' },
-        { id: 5, name: 'Египет', code: 'EG' },
-        { id: 6, name: 'ОАЭ', code: 'AE' },
-        { id: 7, name: 'Таиланд', code: 'TH' },
-        { id: 8, name: 'Испания', code: 'ES' },
-        { id: 9, name: 'Италия', code: 'IT' }
-      ])
+      alert('Ошибка при загрузке стран. Попробуйте позже.')
     } finally {
       setLoading(false)
     }
@@ -109,8 +98,7 @@ export default function HotelSelectionPage() {
       })
       
       if (!response.ok) {
-        throw new Error('Failed to fetch cities')
-      }
+        throw new Error('Failed to fetch cities')   }
       const data = await response.json()
       setCities(data)
     } catch (error) {
@@ -128,13 +116,13 @@ export default function HotelSelectionPage() {
       const response = await fetch(`${API_BASE}/hotels/?country=${encodeURIComponent(country)}&city=${encodeURIComponent(city)}&page=${pageNum}`, {
         headers: { ...authHeader() }
       })
-      
+
       if (!response.ok) {
         throw new Error('Failed to fetch hotels')
       }
       const data = await response.json()
       console.log('API response:', data)
-      
+
       if (pageNum === 1) {
         setHotels(data.hotels || [])
       } else {
@@ -143,7 +131,8 @@ export default function HotelSelectionPage() {
       setHasMore(data.hasMore || false)
     } catch (error) {
       console.error('Error fetching hotels:', error)
-      alert('Ошибка при загрузке отелей. Попробуйте позже.')
+
+   alert('Ошибка при загрузке отелей. Попробуйте позже.')
     } finally {
       setHotelsLoading(false)
     }
