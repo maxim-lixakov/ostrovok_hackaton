@@ -73,19 +73,7 @@ export default function ProfilePage() {
       
     } catch (error) {
       console.error('Error fetching profile data:', error)
-      // Fallback data for development/testing
-      setProfile({
-        id: 1,
-        firstName: "Анна",
-        lastName: "Симонова",
-        middleName: "Михайловноа",
-        email: "anna.smirnova@example.com",
-        phone: "+7 (999) 123-45-67",
-        dateOfBirth: "15.08.1990",
-        registrationDate: "15.03.2024",
-        secretGuestStatus: "Активный секретный гость"
-      })
-      setPromoCodes([])
+      alert('Ошибка при загрузке профиля. Попробуйте позже.')
     } finally {
       setLoading(false)
     }

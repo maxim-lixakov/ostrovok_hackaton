@@ -115,21 +115,7 @@ export default function HotelSelectionPage() {
       setCities(data)
     } catch (error) {
       console.error('Error fetching cities:', error)
-      // Fallback data based on country
-      const fallbackCities: { [key: number]: City[] } = {
-        1: [ // Россия
-          { id: 1, name: 'Москва', countryId: 1 },
-          { id: 2, name: 'Санкт-Петербург', countryId: 1 },
-          { id: 3, name: 'Екатеринбург', countryId: 1 },
-          { id: 4, name: 'Новосибирск', countryId: 1 },
-          { id: 5, name: 'Казань', countryId: 1 }
-        ],
-        2: [ // Беларусь
-          { id: 9, name: 'Минск', countryId: 3 },
-          { id: 10, name: 'Гомель', countryId: 3 }
-        ]
-      }
-      setCities(fallbackCities[countryId] || [])
+      alert('Ошибка при загрузке городов. Попробуйте позже.')
     } finally {
       setLoading(false)
     }
@@ -157,40 +143,7 @@ export default function HotelSelectionPage() {
       setHasMore(data.hasMore || false)
     } catch (error) {
       console.error('Error fetching hotels:', error)
-      // Fallback data
-      const fallbackHotels = [
-        {
-          id: 1,
-          name: 'Отель Москва',
-          averageRating: 4.2,
-          city: city,
-          country: country,
-          reservationUrl: '/reservation/1'
-        },
-        {
-          id: 2,
-          name: 'Гранд Отель Европа',
-          averageRating: 4.7,
-          city: city,
-          country: country,
-          reservationUrl: '/reservation/2'
-        },
-        {
-          id: 3,
-          name: 'Бизнес Отель Центр',
-          averageRating: 3.8,
-          city: city,
-          country: country,
-          reservationUrl: '/reservation/3'
-        }
-      ]
-      
-      if (pageNum === 1) {
-        setHotels(fallbackHotels)
-      } else {
-        setHotels(prev => [...prev, ...fallbackHotels])
-      }
-      setHasMore(pageNum < 3) // Simulate 3 pages
+      alert('Ошибка при загрузке отелей. Попробуйте позже.')
     } finally {
       setHotelsLoading(false)
     }
