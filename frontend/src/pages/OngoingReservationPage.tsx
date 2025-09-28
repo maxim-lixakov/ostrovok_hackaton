@@ -551,7 +551,7 @@ export default function OngoingReservationPage() {
             
             <div>
               <label className="block text-sm font-medium text-text-primary mb-2">
-                Рекомендация:
+                Рекомендация: (Текущий выбор: {finalRecommendation})
               </label>
               <div className="space-y-2">
                 <label className="flex items-center cursor-pointer">
@@ -560,8 +560,11 @@ export default function OngoingReservationPage() {
                     name="recommendation"
                     value="approved"
                     checked={finalRecommendation === 'approved'}
-                    onChange={(e) => setFinalRecommendation(e.target.value as 'approved' | 'needs_improvement' | 'not_recommended')}
-                    className="mr-3 w-4 h-4 text-brand focus:ring-brand"
+                    onChange={(e) => {
+                      console.log('Radio button changed to:', e.target.value)
+                      setFinalRecommendation(e.target.value as 'approved' | 'needs_improvement' | 'not_recommended')
+                    }}
+                    className="mr-3 w-4 h-4 text-brand focus:ring-brand cursor-pointer"
                   />
                   <span className="text-sm text-text-primary">Рекомендую</span>
                 </label>
@@ -571,8 +574,11 @@ export default function OngoingReservationPage() {
                     name="recommendation"
                     value="needs_improvement"
                     checked={finalRecommendation === 'needs_improvement'}
-                    onChange={(e) => setFinalRecommendation(e.target.value as 'approved' | 'needs_improvement' | 'not_recommended')}
-                    className="mr-3 w-4 h-4 text-brand focus:ring-brand"
+                    onChange={(e) => {
+                      console.log('Radio button changed to:', e.target.value)
+                      setFinalRecommendation(e.target.value as 'approved' | 'needs_improvement' | 'not_recommended')
+                    }}
+                    className="mr-3 w-4 h-4 text-brand focus:ring-brand cursor-pointer"
                   />
                   <span className="text-sm text-text-primary">Нужны улучшения</span>
                 </label>
@@ -582,8 +588,11 @@ export default function OngoingReservationPage() {
                     name="recommendation"
                     value="not_recommended"
                     checked={finalRecommendation === 'not_recommended'}
-                    onChange={(e) => setFinalRecommendation(e.target.value as 'approved' | 'needs_improvement' | 'not_recommended')}
-                    className="mr-3 w-4 h-4 text-brand focus:ring-brand"
+                    onChange={(e) => {
+                      console.log('Radio button changed to:', e.target.value)
+                      setFinalRecommendation(e.target.value as 'approved' | 'needs_improvement' | 'not_recommended')
+                    }}
+                    className="mr-3 w-4 h-4 text-brand focus:ring-brand cursor-pointer"
                   />
                   <span className="text-sm text-text-primary">Не рекомендую</span>
                 </label>
