@@ -418,7 +418,7 @@ def hotels_search(request):
                 "averageRating": 4.5,
                 "city": "Москва",
                 "country": "Россия",
-                "reservationUrl": "/reservation/1",
+                "hotelUrl": "https://ostrovok.ru/hotel/moscow/",
             },
             {
                 "id": 2,
@@ -426,7 +426,7 @@ def hotels_search(request):
                 "averageRating": 4.7,
                 "city": "Москва",
                 "country": "Россия",
-                "reservationUrl": "/reservation/2",
+                "hotelUrl": "https://ostrovok.ru/hotel/moscow-grand-europe/",
             },
             {
                 "id": 3,
@@ -434,7 +434,7 @@ def hotels_search(request):
                 "averageRating": 4.2,
                 "city": "Москва",
                 "country": "Россия",
-                "reservationUrl": "/reservation/3",
+                "hotelUrl": "https://ostrovok.ru/hotel/moscow-business/",
             },
             {
                 "id": 4,
@@ -442,7 +442,7 @@ def hotels_search(request):
                 "averageRating": 4.8,
                 "city": "Москва",
                 "country": "Россия",
-                "reservationUrl": "/reservation/4",
+                "hotelUrl": "https://ostrovok.ru/hotel/moscow-plaza/",
             },
             {
                 "id": 5,
@@ -450,7 +450,7 @@ def hotels_search(request):
                 "averageRating": 3.9,
                 "city": "Москва",
                 "country": "Россия",
-                "reservationUrl": "/reservation/5",
+                "hotelUrl": "https://ostrovok.ru/hotel/moscow-gostinitsa/",
             },
         ],
         "Санкт-Петербург": [
@@ -460,7 +460,7 @@ def hotels_search(request):
                 "averageRating": 4.6,
                 "city": "Санкт-Петербург",
                 "country": "Россия",
-                "reservationUrl": "/reservation/6",
+                "hotelUrl": "https://ostrovok.ru/hotel/spb-center/",
             },
             {
                 "id": 7,
@@ -468,7 +468,7 @@ def hotels_search(request):
                 "averageRating": 4.4,
                 "city": "Санкт-Петербург",
                 "country": "Россия",
-                "reservationUrl": "/reservation/7",
+                "hotelUrl": "https://ostrovok.ru/hotel/spb-europe/",
             },
             {
                 "id": 8,
@@ -476,7 +476,7 @@ def hotels_search(request):
                 "averageRating": 4.1,
                 "city": "Санкт-Петербург",
                 "country": "Россия",
-                "reservationUrl": "/reservation/8",
+                "hotelUrl": "https://ostrovok.ru/hotel/spb-nevsky/",
             },
         ],
         "Екатеринбург": [
@@ -486,7 +486,7 @@ def hotels_search(request):
                 "averageRating": 4.3,
                 "city": "Екатеринбург",
                 "country": "Россия",
-                "reservationUrl": "/reservation/9",
+                "hotelUrl": "https://ostrovok.ru/hotel/ekaterinburg-center/",
             },
             {
                 "id": 10,
@@ -494,7 +494,7 @@ def hotels_search(request):
                 "averageRating": 4.0,
                 "city": "Екатеринбург",
                 "country": "Россия",
-                "reservationUrl": "/reservation/10",
+                "hotelUrl": "https://ostrovok.ru/hotel/ekaterinburg-ural/",
             },
         ],
         "Новосибирск": [
@@ -504,7 +504,7 @@ def hotels_search(request):
                 "averageRating": 4.2,
                 "city": "Новосибирск",
                 "country": "Россия",
-                "reservationUrl": "/reservation/11",
+                "hotelUrl": "https://ostrovok.ru/hotel/novosibirsk/",
             },
             {
                 "id": 12,
@@ -512,7 +512,7 @@ def hotels_search(request):
                 "averageRating": 3.8,
                 "city": "Новосибирск",
                 "country": "Россия",
-                "reservationUrl": "/reservation/12",
+                "hotelUrl": "https://ostrovok.ru/hotel/novosibirsk-siberia/",
             },
         ],
         "Казань": [
@@ -522,7 +522,7 @@ def hotels_search(request):
                 "averageRating": 4.4,
                 "city": "Казань",
                 "country": "Россия",
-                "reservationUrl": "/reservation/13",
+                "hotelUrl": "https://ostrovok.ru/hotel/kazan-center/",
             },
             {
                 "id": 14,
@@ -530,7 +530,7 @@ def hotels_search(request):
                 "averageRating": 4.1,
                 "city": "Казань",
                 "country": "Россия",
-                "reservationUrl": "/reservation/14",
+                "hotelUrl": "https://ostrovok.ru/hotel/kazan-grand/",
             },
         ],
         "Киев": [
@@ -540,7 +540,7 @@ def hotels_search(request):
                 "averageRating": 4.3,
                 "city": "Киев",
                 "country": "Украина",
-                "reservationUrl": "/reservation/15",
+                "hotelUrl": "https://ostrovok.ru/hotel/kiev-center/",
             },
             {
                 "id": 16,
@@ -548,7 +548,7 @@ def hotels_search(request):
                 "averageRating": 4.5,
                 "city": "Киев",
                 "country": "Украина",
-                "reservationUrl": "/reservation/16",
+                "hotelUrl": "https://ostrovok.ru/hotel/kiev-ukraine/",
             },
         ],
         "Минск": [
@@ -558,7 +558,7 @@ def hotels_search(request):
                 "averageRating": 4.2,
                 "city": "Минск",
                 "country": "Беларусь",
-                "reservationUrl": "/reservation/17",
+                "hotelUrl": "https://ostrovok.ru/hotel/minsk/",
             },
             {
                 "id": 18,
@@ -566,7 +566,7 @@ def hotels_search(request):
                 "averageRating": 4.0,
                 "city": "Минск",
                 "country": "Беларусь",
-                "reservationUrl": "/reservation/18",
+                "hotelUrl": "https://ostrovok.ru/hotel/minsk-belarus/",
             },
         ],
     }
@@ -629,6 +629,38 @@ def reserve_hotel(request):
             "status": "confirmed",
         }
     )
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def active_bookings(request):
+    """Get user's active bookings"""
+    # Hardcoded response for now
+    # In real implementation, this would query the database
+    # for active bookings of the current user
+    bookings_data = [
+        {
+            "id": 1,
+            "hotelName": "Отель Москва Центр",
+            "hotelLocation": "Москва, Россия",
+            "checkInDate": "2024-10-15",
+            "checkOutDate": "2024-10-17",
+            "status": "confirmed",
+            "bookingReference": "RES_1_123",
+            "reservationUrl": "https://ostrovok.ru/booking/123",
+        },
+        {
+            "id": 2,
+            "hotelName": "Гранд Отель Европа",
+            "hotelLocation": "Санкт-Петербург, Россия",
+            "checkInDate": "2024-10-20",
+            "checkOutDate": "2024-10-22",
+            "status": "pending",
+            "bookingReference": "RES_2_124",
+            "reservationUrl": "https://ostrovok.ru/booking/124",
+        },
+    ]
+    return Response(bookings_data)
 
 
 @api_view(["GET"])

@@ -82,6 +82,15 @@ export default function SecretGuestPage() {
               >
                 История посещений
               </Button>
+              
+              <Button 
+                full 
+                size="md"
+                onClick={() => navigate('/active-bookings')}
+                className="text-base font-semibold"
+              >
+                Активные бронирования
+              </Button>
             </div>
           </Card>
         </div>
