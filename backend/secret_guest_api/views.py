@@ -402,110 +402,199 @@ def cities(request):
 @permission_classes([IsAuthenticated])
 def hotels_search(request):
     """Get hotels by country and city with pagination"""
-    country = request.GET.get("country")
     city = request.GET.get("city")
     page = int(request.GET.get("page", 1))
 
-    # Hardcoded response for now
+    # Hardcoded response for specific cities
     # In real implementation, this would use a search engine
     # and be sorted by rating system
-    hotels_data = [
-        {
-            "id": 1,
-            "name": f"Отель {city} Центр",
-            "averageRating": 4.5,
-            "city": city,
-            "country": country,
-            "reservationUrl": "/reservation/1",
-        },
-        {
-            "id": 2,
-            "name": f"Гранд Отель {city}",
-            "averageRating": 4.2,
-            "city": city,
-            "country": country,
-            "reservationUrl": "/reservation/2",
-        },
-        {
-            "id": 3,
-            "name": f"Бизнес Отель {city}",
-            "averageRating": 3.8,
-            "city": city,
-            "country": country,
-            "reservationUrl": "/reservation/3",
-        },
-        {
-            "id": 4,
-            "name": f"Отель {city} Плаза",
-            "averageRating": 4.7,
-            "city": city,
-            "country": country,
-            "reservationUrl": "/reservation/4",
-        },
-        {
-            "id": 5,
-            "name": f"Гостиница {city}",
-            "averageRating": 3.5,
-            "city": city,
-            "country": country,
-            "reservationUrl": "/reservation/5",
-        },
-        {
-            "id": 6,
-            "name": f"Отель {city} Парк",
-            "averageRating": 4.1,
-            "city": city,
-            "country": country,
-            "reservationUrl": "/reservation/6",
-        },
-        {
-            "id": 7,
-            "name": f"Резорт {city}",
-            "averageRating": 4.8,
-            "city": city,
-            "country": country,
-            "reservationUrl": "/reservation/7",
-        },
-        {
-            "id": 8,
-            "name": f"Отель {city} Гарден",
-            "averageRating": 3.9,
-            "city": city,
-            "country": country,
-            "reservationUrl": "/reservation/8",
-        },
-        {
-            "id": 9,
-            "name": f"Бутик Отель {city}",
-            "averageRating": 4.3,
-            "city": city,
-            "country": country,
-            "reservationUrl": "/reservation/9",
-        },
-        {
-            "id": 10,
-            "name": f"Отель {city} Вилла",
-            "averageRating": 4.0,
-            "city": city,
-            "country": country,
-            "reservationUrl": "/reservation/10",
-        },
-    ]
 
-    # Simulate pagination (10 hotels per page)
-    start_index = (page - 1) * 10
-    end_index = start_index + 10
+    # Define hotels for specific cities
+    hotels_by_city = {
+        "Москва": [
+            {
+                "id": 1,
+                "name": "Отель Москва Центр",
+                "averageRating": 4.5,
+                "city": "Москва",
+                "country": "Россия",
+                "reservationUrl": "/reservation/1",
+            },
+            {
+                "id": 2,
+                "name": "Гранд Отель Европа",
+                "averageRating": 4.7,
+                "city": "Москва",
+                "country": "Россия",
+                "reservationUrl": "/reservation/2",
+            },
+            {
+                "id": 3,
+                "name": "Бизнес Отель Москва",
+                "averageRating": 4.2,
+                "city": "Москва",
+                "country": "Россия",
+                "reservationUrl": "/reservation/3",
+            },
+            {
+                "id": 4,
+                "name": "Отель Москва Плаза",
+                "averageRating": 4.8,
+                "city": "Москва",
+                "country": "Россия",
+                "reservationUrl": "/reservation/4",
+            },
+            {
+                "id": 5,
+                "name": "Гостиница Москва",
+                "averageRating": 3.9,
+                "city": "Москва",
+                "country": "Россия",
+                "reservationUrl": "/reservation/5",
+            },
+        ],
+        "Санкт-Петербург": [
+            {
+                "id": 6,
+                "name": "Отель Санкт-Петербург Центр",
+                "averageRating": 4.6,
+                "city": "Санкт-Петербург",
+                "country": "Россия",
+                "reservationUrl": "/reservation/6",
+            },
+            {
+                "id": 7,
+                "name": "Гранд Отель Европа СПб",
+                "averageRating": 4.4,
+                "city": "Санкт-Петербург",
+                "country": "Россия",
+                "reservationUrl": "/reservation/7",
+            },
+            {
+                "id": 8,
+                "name": "Отель Невский",
+                "averageRating": 4.1,
+                "city": "Санкт-Петербург",
+                "country": "Россия",
+                "reservationUrl": "/reservation/8",
+            },
+        ],
+        "Екатеринбург": [
+            {
+                "id": 9,
+                "name": "Отель Екатеринбург Центр",
+                "averageRating": 4.3,
+                "city": "Екатеринбург",
+                "country": "Россия",
+                "reservationUrl": "/reservation/9",
+            },
+            {
+                "id": 10,
+                "name": "Бизнес Отель Урал",
+                "averageRating": 4.0,
+                "city": "Екатеринбург",
+                "country": "Россия",
+                "reservationUrl": "/reservation/10",
+            },
+        ],
+        "Новосибирск": [
+            {
+                "id": 11,
+                "name": "Отель Новосибирск",
+                "averageRating": 4.2,
+                "city": "Новосибирск",
+                "country": "Россия",
+                "reservationUrl": "/reservation/11",
+            },
+            {
+                "id": 12,
+                "name": "Гостиница Сибирь",
+                "averageRating": 3.8,
+                "city": "Новосибирск",
+                "country": "Россия",
+                "reservationUrl": "/reservation/12",
+            },
+        ],
+        "Казань": [
+            {
+                "id": 13,
+                "name": "Отель Казань Центр",
+                "averageRating": 4.4,
+                "city": "Казань",
+                "country": "Россия",
+                "reservationUrl": "/reservation/13",
+            },
+            {
+                "id": 14,
+                "name": "Гранд Отель Казань",
+                "averageRating": 4.1,
+                "city": "Казань",
+                "country": "Россия",
+                "reservationUrl": "/reservation/14",
+            },
+        ],
+        "Киев": [
+            {
+                "id": 15,
+                "name": "Отель Киев Центр",
+                "averageRating": 4.3,
+                "city": "Киев",
+                "country": "Украина",
+                "reservationUrl": "/reservation/15",
+            },
+            {
+                "id": 16,
+                "name": "Гранд Отель Украина",
+                "averageRating": 4.5,
+                "city": "Киев",
+                "country": "Украина",
+                "reservationUrl": "/reservation/16",
+            },
+        ],
+        "Минск": [
+            {
+                "id": 17,
+                "name": "Отель Минск",
+                "averageRating": 4.2,
+                "city": "Минск",
+                "country": "Беларусь",
+                "reservationUrl": "/reservation/17",
+            },
+            {
+                "id": 18,
+                "name": "Гостиница Беларусь",
+                "averageRating": 4.0,
+                "city": "Минск",
+                "country": "Беларусь",
+                "reservationUrl": "/reservation/18",
+            },
+        ],
+    }
+
+    # Get hotels for the specific city, or return empty list
+    hotels_data = hotels_by_city.get(city, [])
+
+    # Simulate pagination (5 hotels per page for demo)
+    hotels_per_page = 5
+    start_index = (page - 1) * hotels_per_page
+    end_index = start_index + hotels_per_page
     page_hotels = hotels_data[start_index:end_index]
 
-    # Simulate has more pages (3 pages total)
-    has_more = page < 3
+    # Check if there are more hotels
+    has_more = end_index < len(hotels_data)
+
+    # Calculate total pages
+    if hotels_data:
+        total_pages = (len(hotels_data) + hotels_per_page - 1) // hotels_per_page
+    else:
+        total_pages = 0
 
     return Response(
         {
             "hotels": page_hotels,
             "hasMore": has_more,
             "page": page,
-            "totalPages": 3,
+            "totalPages": total_pages,
         }
     )
 
