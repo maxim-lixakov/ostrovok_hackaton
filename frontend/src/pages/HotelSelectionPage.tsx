@@ -142,6 +142,7 @@ export default function HotelSelectionPage() {
   const fetchHotels = async (country: string, city: string, pageNum: number) => {
     try {
       setHotelsLoading(true)
+      console.log('Fetching hotels for:', { country, city, pageNum })
       const response = await fetch(`${API_BASE}/hotels/?country=${encodeURIComponent(country)}&city=${encodeURIComponent(city)}&page=${pageNum}`, {
         headers: { ...authHeader() }
       })
@@ -150,6 +151,7 @@ export default function HotelSelectionPage() {
         throw new Error('Failed to fetch hotels')
       }
       const data = await response.json()
+      console.log('API response:', data)
       
       if (pageNum === 1) {
         setHotels(data.hotels || [])
