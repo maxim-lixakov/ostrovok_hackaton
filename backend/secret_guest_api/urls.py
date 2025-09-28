@@ -25,4 +25,8 @@ urlpatterns = [
         views.estimation_detail,
         name="estimation_detail",
     ),
+    path("countries/", views.countries, name="countries"),
+    path("cities/", views.cities, name="cities"),
+    path("hotels/", views.hotels_search, name="hotels_search"),
+    path("reserve-hotel/", views.reserve_hotel, name="reserve_hotel"),
 ]

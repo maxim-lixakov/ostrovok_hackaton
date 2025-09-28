@@ -327,6 +327,223 @@ def visit_history(request):
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
+def countries(request):
+    """Get list of countries"""
+    # Hardcoded response for now
+    countries_data = [
+        {"id": 1, "name": "Россия", "code": "RU"},
+        {"id": 2, "name": "Украина", "code": "UA"},
+        {"id": 3, "name": "Беларусь", "code": "BY"},
+        {"id": 4, "name": "Казахстан", "code": "KZ"},
+        {"id": 5, "name": "Турция", "code": "TR"},
+        {"id": 6, "name": "Египет", "code": "EG"},
+        {"id": 7, "name": "ОАЭ", "code": "AE"},
+        {"id": 8, "name": "Таиланд", "code": "TH"},
+        {"id": 9, "name": "Испания", "code": "ES"},
+        {"id": 10, "name": "Италия", "code": "IT"},
+        {"id": 11, "name": "Франция", "code": "FR"},
+        {"id": 12, "name": "Германия", "code": "DE"},
+        {"id": 13, "name": "Великобритания", "code": "GB"},
+        {"id": 14, "name": "США", "code": "US"},
+        {"id": 15, "name": "Китай", "code": "CN"},
+    ]
+    return Response(countries_data)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def cities(request):
+    """Get list of cities for a country"""
+    country_id = request.GET.get("country_id")
+
+    # Hardcoded response for now
+    cities_data = {
+        1: [  # Россия
+            {"id": 1, "name": "Москва", "countryId": 1},
+            {"id": 2, "name": "Санкт-Петербург", "countryId": 1},
+            {"id": 3, "name": "Екатеринбург", "countryId": 1},
+            {"id": 4, "name": "Новосибирск", "countryId": 1},
+            {"id": 5, "name": "Казань", "countryId": 1},
+            {"id": 6, "name": "Нижний Новгород", "countryId": 1},
+            {"id": 7, "name": "Челябинск", "countryId": 1},
+            {"id": 8, "name": "Самара", "countryId": 1},
+        ],
+        2: [  # Украина
+            {"id": 9, "name": "Киев", "countryId": 2},
+            {"id": 10, "name": "Харьков", "countryId": 2},
+            {"id": 11, "name": "Одесса", "countryId": 2},
+            {"id": 12, "name": "Днепр", "countryId": 2},
+        ],
+        3: [  # Беларусь
+            {"id": 13, "name": "Минск", "countryId": 3},
+            {"id": 14, "name": "Гомель", "countryId": 3},
+            {"id": 15, "name": "Могилев", "countryId": 3},
+        ],
+        4: [  # Казахстан
+            {"id": 16, "name": "Алматы", "countryId": 4},
+            {"id": 17, "name": "Нур-Султан", "countryId": 4},
+            {"id": 18, "name": "Шымкент", "countryId": 4},
+        ],
+        5: [  # Турция
+            {"id": 19, "name": "Стамбул", "countryId": 5},
+            {"id": 20, "name": "Анкара", "countryId": 5},
+            {"id": 21, "name": "Анталья", "countryId": 5},
+        ],
+    }
+
+    if country_id:
+        country_id = int(country_id)
+        return Response(cities_data.get(country_id, []))
+    else:
+        return Response([])
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def hotels_search(request):
+    """Get hotels by country and city with pagination"""
+    country = request.GET.get("country")
+    city = request.GET.get("city")
+    page = int(request.GET.get("page", 1))
+
+    # Hardcoded response for now
+    # In real implementation, this would use a search engine
+    # and be sorted by rating system
+    hotels_data = [
+        {
+            "id": 1,
+            "name": f"Отель {city} Центр",
+            "averageRating": 4.5,
+            "city": city,
+            "country": country,
+            "reservationUrl": "/reservation/1",
+        },
+        {
+            "id": 2,
+            "name": f"Гранд Отель {city}",
+            "averageRating": 4.2,
+            "city": city,
+            "country": country,
+            "reservationUrl": "/reservation/2",
+        },
+        {
+            "id": 3,
+            "name": f"Бизнес Отель {city}",
+            "averageRating": 3.8,
+            "city": city,
+            "country": country,
+            "reservationUrl": "/reservation/3",
+        },
+        {
+            "id": 4,
+            "name": f"Отель {city} Плаза",
+            "averageRating": 4.7,
+            "city": city,
+            "country": country,
+            "reservationUrl": "/reservation/4",
+        },
+        {
+            "id": 5,
+            "name": f"Гостиница {city}",
+            "averageRating": 3.5,
+            "city": city,
+            "country": country,
+            "reservationUrl": "/reservation/5",
+        },
+        {
+            "id": 6,
+            "name": f"Отель {city} Парк",
+            "averageRating": 4.1,
+            "city": city,
+            "country": country,
+            "reservationUrl": "/reservation/6",
+        },
+        {
+            "id": 7,
+            "name": f"Резорт {city}",
+            "averageRating": 4.8,
+            "city": city,
+            "country": country,
+            "reservationUrl": "/reservation/7",
+        },
+        {
+            "id": 8,
+            "name": f"Отель {city} Гарден",
+            "averageRating": 3.9,
+            "city": city,
+            "country": country,
+            "reservationUrl": "/reservation/8",
+        },
+        {
+            "id": 9,
+            "name": f"Бутик Отель {city}",
+            "averageRating": 4.3,
+            "city": city,
+            "country": country,
+            "reservationUrl": "/reservation/9",
+        },
+        {
+            "id": 10,
+            "name": f"Отель {city} Вилла",
+            "averageRating": 4.0,
+            "city": city,
+            "country": country,
+            "reservationUrl": "/reservation/10",
+        },
+    ]
+
+    # Simulate pagination (10 hotels per page)
+    start_index = (page - 1) * 10
+    end_index = start_index + 10
+    page_hotels = hotels_data[start_index:end_index]
+
+    # Simulate has more pages (3 pages total)
+    has_more = page < 3
+
+    return Response(
+        {
+            "hotels": page_hotels,
+            "hasMore": has_more,
+            "page": page,
+            "totalPages": 3,
+        }
+    )
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def reserve_hotel(request):
+    """Reserve hotel for secret guest visit"""
+    data = request.data
+    hotel_id = data.get("hotelId")
+    country = data.get("country")
+    city = data.get("city")
+
+    # In real implementation, this would:
+    # 1. Create a reservation record
+    # 2. Send confirmation email
+    # 3. Update hotel availability
+    # 4. Create secret guest assignment
+
+    print(f"Hotel reserved: ID={hotel_id}, Country={country}, City={city}")
+    print(f"User: {request.user}")
+
+    return Response(
+        {
+            "success": True,
+            "message": "Отель успешно зарезервирован для проверки",
+            "reservationId": f"RES_{hotel_id}_{request.user.id}",
+            "hotelId": hotel_id,
+            "country": country,
+            "city": city,
+            "assignedDate": "2024-10-01",
+            "status": "confirmed",
+        }
+    )
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def estimation_detail(request, estimation_id):
     """Get detailed estimation for a specific visit"""
     # Hardcoded response for now
