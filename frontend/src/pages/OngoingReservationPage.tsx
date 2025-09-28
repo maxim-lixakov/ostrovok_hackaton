@@ -192,6 +192,7 @@ export default function OngoingReservationPage() {
   const [estimationFields, setEstimationFields] = useState<EstimationField[]>([])
   const [finalRecommendation, setFinalRecommendation] = useState<'approved' | 'needs_improvement' | 'not_recommended'>('approved')
   const [finalComment, setFinalComment] = useState('')
+  const [showSuccessPopup, setShowSuccessPopup] = useState(false)
 
   useEffect(() => {
     if (id) {
@@ -299,8 +300,7 @@ export default function OngoingReservationPage() {
       const data = await response.json()
       console.log('Estimation submitted:', data)
       
-      alert('Оценка успешно отправлена!')
-      navigate('/secret-guest')
+      setShowSuccessPopup(true)
       
     } catch (error) {
       console.error('Error submitting estimation:', error)
@@ -328,10 +328,37 @@ export default function OngoingReservationPage() {
       <button
         key={i}
         type="button"
-        className={`w-6 h-6 ${
-          i < currentRating ? 'text-yellow-400' : 'text-gray-300'
+        className={`w-8 h-8 transition-colors duration-200 ${
+          i < currentRating ? 'text-yellow-400 hover:text-yellow-500' : 'text-gray-300 hover:text-yellow-200'
         }`}
         onClick={() => updateFieldRating(fieldId, i + 1)}
+        onMouseEnter={(e) => {
+          // Highlight stars on hover
+          const stars = e.currentTarget.parentElement?.querySelectorAll('button')
+          if (stars) {
+            stars.forEach((star, index) => {
+              if (index <= i) {
+                star.classList.add('text-yellow-400')
+                star.classList.remove('text-gray-300')
+              }
+            })
+          }
+        }}
+        onMouseLeave={(e) => {
+          // Reset to current rating
+          const stars = e.currentTarget.parentElement?.querySelectorAll('button')
+          if (stars) {
+            stars.forEach((star, index) => {
+              if (index < currentRating) {
+                star.classList.add('text-yellow-400')
+                star.classList.remove('text-gray-300')
+              } else {
+                star.classList.add('text-gray-300')
+                star.classList.remove('text-yellow-400')
+              }
+            })
+          }
+        }}
       >
         <svg className="w-full h-full" fill="currentColor" viewBox="0 0 20 20">
           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -414,7 +441,7 @@ export default function OngoingReservationPage() {
                 {/* Rating */}
                 <div>
                   <label className="block text-sm font-medium text-text-primary mb-2">
-                    Оценка (1-5):
+                    Оценка (1-5): {field.rating > 0 && <span className="text-brand font-semibold">{field.rating}/5</span>}
                   </label>
                   <div className="flex space-x-1">
                     {renderStars(field.id, field.rating)}
@@ -608,6 +635,37 @@ export default function OngoingReservationPage() {
           </Button>
         </div>
       </div>
+
+      {/* Success Popup */}
+      {showSuccessPopup && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 max-w-md mx-4">
+            <div className="text-center">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Оценка отправлена!
+              </h3>
+              <p className="text-gray-600 mb-4">
+                Ваша оценка отеля успешно сохранена. Спасибо за участие в программе &quot;Секретный гость&quot;!
+              </p>
+              <Button
+                size="md"
+                onClick={() => {
+                  setShowSuccessPopup(false)
+                  navigate('/secret-guest')
+                }}
+                className="w-full"
+              >
+                Вернуться в главное меню
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

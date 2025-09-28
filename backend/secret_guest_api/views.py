@@ -665,13 +665,15 @@ def check_in(request, reservation_id):
     print(f"Check-in request for reservation {reservation_id}")
     print(f"User: {request.user}")
 
-    return Response({
-        "success": True,
-        "message": "Заселение подтверждено",
-        "reservationId": reservation_id,
-        "status": "ongoing",
-        "checkInTime": "2024-10-15T14:00:00Z",
-    })
+    return Response(
+        {
+            "success": True,
+            "message": "Заселение подтверждено",
+            "reservationId": reservation_id,
+            "status": "ongoing",
+            "checkInTime": "2024-10-15T14:00:00Z",
+        }
+    )
 
 
 @api_view(["POST"])
@@ -691,13 +693,15 @@ def submit_estimation(request):
     print(f"Final recommendation: {final_recommendation}")
     print(f"Final comment: {final_comment}")
 
-    return Response({
-        "success": True,
-        "message": "Оценка успешно сохранена",
-        "estimationId": f"EST_{reservation_id}_{request.user.id}",
-        "reservationId": reservation_id,
-        "submittedAt": "2024-10-15T16:30:00Z",
-    })
+    return Response(
+        {
+            "success": True,
+            "message": "Оценка успешно сохранена",
+            "estimationId": f"EST_{reservation_id}_{request.user.id}",
+            "reservationId": reservation_id,
+            "submittedAt": "2024-10-15T16:30:00Z",
+        }
+    )
 
 
 @api_view(["GET"])
