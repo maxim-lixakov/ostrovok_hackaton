@@ -152,11 +152,11 @@ export default function HotelSelectionPage() {
       const data = await response.json()
       
       if (pageNum === 1) {
-        setHotels(data.hotels)
+        setHotels(data.hotels || [])
       } else {
-        setHotels(prev => [...prev, ...data.hotels])
+        setHotels(prev => [...(prev || []), ...(data.hotels || [])])
       }
-      setHasMore(data.hasMore)
+      setHasMore(data.hasMore || false)
     } catch (error) {
       console.error('Error fetching hotels:', error)
       // Fallback data
@@ -324,12 +324,12 @@ export default function HotelSelectionPage() {
                 Отели в {selectedCity.name}, {selectedCountry.name}
               </h2>
               
-              {hotelsLoading && hotels.length === 0 ? (
+              {hotelsLoading && (!hotels || hotels.length === 0) ? (
                 <div className="text-center py-8">
                   <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand mx-auto"></div>
                   <p className="mt-2 text-text-secondary">Загрузка отелей...</p>
                 </div>
-              ) : (
+              ) : (hotels && hotels.length > 0) ? (
                 <div className="space-y-4">
                   {hotels.map((hotel) => (
                     <Card key={hotel.id} variant="elevated" className="space-y-4">
@@ -384,6 +384,10 @@ export default function HotelSelectionPage() {
                       {hotelsLoading ? 'Загрузка...' : 'Загрузить еще'}
                     </Button>
                   )}
+                </div>
+              ) : (
+                <div className="text-center py-8">
+                  <p className="text-text-secondary">Отели не найдены</p>
                 </div>
               )}
             </div>
