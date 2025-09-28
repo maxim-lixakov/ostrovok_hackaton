@@ -7,6 +7,7 @@ import SecretGuestPage from './pages/SecretGuestPage'
 import ProfilePage from './pages/ProfilePage'
 import VisitHistoryPage from './pages/VisitHistoryPage'
 import EstimationPage from './pages/EstimationPage'
+import HotelSelectionPage from './pages/HotelSelectionPage'
 import PrivateRoute from './routes/PrivateRoute'
 import { initTelegramIntegration } from './lib/telegram'
 
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
         <Route path="/visit-history" element={<PrivateRoute><VisitHistoryPage /></PrivateRoute>} />
         <Route path="/estimation/:id" element={<PrivateRoute><EstimationPage /></PrivateRoute>} />
+        <Route path="/hotel-selection" element={<PrivateRoute><HotelSelectionPage /></PrivateRoute>} />
       </Routes>
     </BrowserRouter>
   )

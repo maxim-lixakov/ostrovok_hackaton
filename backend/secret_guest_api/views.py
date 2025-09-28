@@ -327,6 +327,312 @@ def visit_history(request):
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
+def countries(request):
+    """Get list of countries"""
+    # Hardcoded response for now
+    countries_data = [
+        {"id": 1, "name": "Россия", "code": "RU"},
+        {"id": 2, "name": "Украина", "code": "UA"},
+        {"id": 3, "name": "Беларусь", "code": "BY"},
+        {"id": 4, "name": "Казахстан", "code": "KZ"},
+        {"id": 5, "name": "Турция", "code": "TR"},
+        {"id": 6, "name": "Египет", "code": "EG"},
+        {"id": 7, "name": "ОАЭ", "code": "AE"},
+        {"id": 8, "name": "Таиланд", "code": "TH"},
+        {"id": 9, "name": "Испания", "code": "ES"},
+        {"id": 10, "name": "Италия", "code": "IT"},
+        {"id": 11, "name": "Франция", "code": "FR"},
+        {"id": 12, "name": "Германия", "code": "DE"},
+        {"id": 13, "name": "Великобритания", "code": "GB"},
+        {"id": 14, "name": "США", "code": "US"},
+        {"id": 15, "name": "Китай", "code": "CN"},
+    ]
+    return Response(countries_data)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def cities(request):
+    """Get list of cities for a country"""
+    country_id = request.GET.get("country_id")
+
+    # Hardcoded response for now
+    cities_data = {
+        1: [  # Россия
+            {"id": 1, "name": "Москва", "countryId": 1},
+            {"id": 2, "name": "Санкт-Петербург", "countryId": 1},
+            {"id": 3, "name": "Екатеринбург", "countryId": 1},
+            {"id": 4, "name": "Новосибирск", "countryId": 1},
+            {"id": 5, "name": "Казань", "countryId": 1},
+            {"id": 6, "name": "Нижний Новгород", "countryId": 1},
+            {"id": 7, "name": "Челябинск", "countryId": 1},
+            {"id": 8, "name": "Самара", "countryId": 1},
+        ],
+        2: [  # Украина
+            {"id": 9, "name": "Киев", "countryId": 2},
+            {"id": 10, "name": "Харьков", "countryId": 2},
+            {"id": 11, "name": "Одесса", "countryId": 2},
+            {"id": 12, "name": "Днепр", "countryId": 2},
+        ],
+        3: [  # Беларусь
+            {"id": 13, "name": "Минск", "countryId": 3},
+            {"id": 14, "name": "Гомель", "countryId": 3},
+            {"id": 15, "name": "Могилев", "countryId": 3},
+        ],
+        4: [  # Казахстан
+            {"id": 16, "name": "Алматы", "countryId": 4},
+            {"id": 17, "name": "Нур-Султан", "countryId": 4},
+            {"id": 18, "name": "Шымкент", "countryId": 4},
+        ],
+        5: [  # Турция
+            {"id": 19, "name": "Стамбул", "countryId": 5},
+            {"id": 20, "name": "Анкара", "countryId": 5},
+            {"id": 21, "name": "Анталья", "countryId": 5},
+        ],
+    }
+
+    if country_id:
+        country_id = int(country_id)
+        return Response(cities_data.get(country_id, []))
+    else:
+        return Response([])
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def hotels_search(request):
+    """Get hotels by country and city with pagination"""
+    city = request.GET.get("city")
+    page = int(request.GET.get("page", 1))
+
+    # Hardcoded response for specific cities
+    # In real implementation, this would use a search engine
+    # and be sorted by rating system
+
+    # Define hotels for specific cities
+    hotels_by_city = {
+        "Москва": [
+            {
+                "id": 1,
+                "name": "Отель Москва Центр",
+                "averageRating": 4.5,
+                "city": "Москва",
+                "country": "Россия",
+                "reservationUrl": "/reservation/1",
+            },
+            {
+                "id": 2,
+                "name": "Гранд Отель Европа",
+                "averageRating": 4.7,
+                "city": "Москва",
+                "country": "Россия",
+                "reservationUrl": "/reservation/2",
+            },
+            {
+                "id": 3,
+                "name": "Бизнес Отель Москва",
+                "averageRating": 4.2,
+                "city": "Москва",
+                "country": "Россия",
+                "reservationUrl": "/reservation/3",
+            },
+            {
+                "id": 4,
+                "name": "Отель Москва Плаза",
+                "averageRating": 4.8,
+                "city": "Москва",
+                "country": "Россия",
+                "reservationUrl": "/reservation/4",
+            },
+            {
+                "id": 5,
+                "name": "Гостиница Москва",
+                "averageRating": 3.9,
+                "city": "Москва",
+                "country": "Россия",
+                "reservationUrl": "/reservation/5",
+            },
+        ],
+        "Санкт-Петербург": [
+            {
+                "id": 6,
+                "name": "Отель Санкт-Петербург Центр",
+                "averageRating": 4.6,
+                "city": "Санкт-Петербург",
+                "country": "Россия",
+                "reservationUrl": "/reservation/6",
+            },
+            {
+                "id": 7,
+                "name": "Гранд Отель Европа СПб",
+                "averageRating": 4.4,
+                "city": "Санкт-Петербург",
+                "country": "Россия",
+                "reservationUrl": "/reservation/7",
+            },
+            {
+                "id": 8,
+                "name": "Отель Невский",
+                "averageRating": 4.1,
+                "city": "Санкт-Петербург",
+                "country": "Россия",
+                "reservationUrl": "/reservation/8",
+            },
+        ],
+        "Екатеринбург": [
+            {
+                "id": 9,
+                "name": "Отель Екатеринбург Центр",
+                "averageRating": 4.3,
+                "city": "Екатеринбург",
+                "country": "Россия",
+                "reservationUrl": "/reservation/9",
+            },
+            {
+                "id": 10,
+                "name": "Бизнес Отель Урал",
+                "averageRating": 4.0,
+                "city": "Екатеринбург",
+                "country": "Россия",
+                "reservationUrl": "/reservation/10",
+            },
+        ],
+        "Новосибирск": [
+            {
+                "id": 11,
+                "name": "Отель Новосибирск",
+                "averageRating": 4.2,
+                "city": "Новосибирск",
+                "country": "Россия",
+                "reservationUrl": "/reservation/11",
+            },
+            {
+                "id": 12,
+                "name": "Гостиница Сибирь",
+                "averageRating": 3.8,
+                "city": "Новосибирск",
+                "country": "Россия",
+                "reservationUrl": "/reservation/12",
+            },
+        ],
+        "Казань": [
+            {
+                "id": 13,
+                "name": "Отель Казань Центр",
+                "averageRating": 4.4,
+                "city": "Казань",
+                "country": "Россия",
+                "reservationUrl": "/reservation/13",
+            },
+            {
+                "id": 14,
+                "name": "Гранд Отель Казань",
+                "averageRating": 4.1,
+                "city": "Казань",
+                "country": "Россия",
+                "reservationUrl": "/reservation/14",
+            },
+        ],
+        "Киев": [
+            {
+                "id": 15,
+                "name": "Отель Киев Центр",
+                "averageRating": 4.3,
+                "city": "Киев",
+                "country": "Украина",
+                "reservationUrl": "/reservation/15",
+            },
+            {
+                "id": 16,
+                "name": "Гранд Отель Украина",
+                "averageRating": 4.5,
+                "city": "Киев",
+                "country": "Украина",
+                "reservationUrl": "/reservation/16",
+            },
+        ],
+        "Минск": [
+            {
+                "id": 17,
+                "name": "Отель Минск",
+                "averageRating": 4.2,
+                "city": "Минск",
+                "country": "Беларусь",
+                "reservationUrl": "/reservation/17",
+            },
+            {
+                "id": 18,
+                "name": "Гостиница Беларусь",
+                "averageRating": 4.0,
+                "city": "Минск",
+                "country": "Беларусь",
+                "reservationUrl": "/reservation/18",
+            },
+        ],
+    }
+
+    # Get hotels for the specific city, or return empty list
+    hotels_data = hotels_by_city.get(city, [])
+
+    # Simulate pagination (5 hotels per page for demo)
+    hotels_per_page = 5
+    start_index = (page - 1) * hotels_per_page
+    end_index = start_index + hotels_per_page
+    page_hotels = hotels_data[start_index:end_index]
+
+    # Check if there are more hotels
+    has_more = end_index < len(hotels_data)
+
+    # Calculate total pages
+    if hotels_data:
+        total_pages = (len(hotels_data) + hotels_per_page - 1) // hotels_per_page
+    else:
+        total_pages = 0
+
+    return Response(
+        {
+            "hotels": page_hotels,
+            "hasMore": has_more,
+            "page": page,
+            "totalPages": total_pages,
+        }
+    )
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def reserve_hotel(request):
+    """Reserve hotel for secret guest visit"""
+    data = request.data
+    hotel_id = data.get("hotelId")
+    country = data.get("country")
+    city = data.get("city")
+
+    # In real implementation, this would:
+    # 1. Create a reservation record
+    # 2. Send confirmation email
+    # 3. Update hotel availability
+    # 4. Create secret guest assignment
+
+    print(f"Hotel reserved: ID={hotel_id}, Country={country}, City={city}")
+    print(f"User: {request.user}")
+
+    return Response(
+        {
+            "success": True,
+            "message": "Отель успешно зарезервирован для проверки",
+            "reservationId": f"RES_{hotel_id}_{request.user.id}",
+            "hotelId": hotel_id,
+            "country": country,
+            "city": city,
+            "assignedDate": "2024-10-01",
+            "status": "confirmed",
+        }
+    )
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def estimation_detail(request, estimation_id):
     """Get detailed estimation for a specific visit"""
     # Hardcoded response for now

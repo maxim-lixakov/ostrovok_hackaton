@@ -15,7 +15,7 @@ urlpatterns = [
         views.apply_secret_guest,
         name="apply_secret_guest",
     ),
-    path("hotels/", views.hotels, name="hotels"),
+    path("hotels/", views.hotels_search, name="hotels_search"),
     path("health/", views.health, name="health"),
     path("profile/", views.profile, name="profile"),
     path("profile/promocodes/", views.profile_promocodes, name="profile_promocodes"),
@@ -25,4 +25,7 @@ urlpatterns = [
         views.estimation_detail,
         name="estimation_detail",
     ),
+    path("countries/", views.countries, name="countries"),
+    path("cities/", views.cities, name="cities"),
+    path("reserve-hotel/", views.reserve_hotel, name="reserve_hotel"),
 ]
