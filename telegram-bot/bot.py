@@ -1,0 +1,70 @@
+import os
+import logging
+
+from telegram import Update
+from telegram.ext import Application, CommandHandler, ContextTypes
+from dotenv import load_dotenv
+
+load_dotenv()
+
+logging.basicConfig(
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    level=logging.INFO
+)
+logger = logging.getLogger(__name__)
+
+BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+WEB_APP_URL = os.getenv("WEB_APP_URL")
+
+if not BOT_TOKEN:
+    raise ValueError("TELEGRAM_BOT_TOKEN environment variable is required")
+
+
+async def start_command(
+    update: Update, context: ContextTypes.DEFAULT_TYPE
+) -> None:
+    """Handle the /start command"""
+    welcome_message = (
+        '🏨 Добро пожаловать в программу "Секретный гость"!\n\n'
+        "Это уникальная программа, где вы можете стать тайным "
+        "инспектором отелей и получать вознаграждения за честные отзывы.\n\n"
+        "🎯 Что вас ждет:\n"
+        "• Бесплатные ночевки в отелях\n"
+        "• Секретные задания по проверке сервиса\n"
+        "• Промокоды и бонусы за участие\n"
+        "• Возможность помочь улучшить качество сервиса\n\n"
+        "🚀 Для участия в программе:\n"
+        "• Используйте мини-приложение в этом боте\n"
+        "• Или перейдите на [сайт программы]({})\n\n"
+        "Начните свое путешествие в мир секретных проверок!"
+    ).format(WEB_APP_URL)
+
+    await update.message.reply_text(
+        welcome_message,
+        parse_mode="Markdown",
+        disable_web_page_preview=True
+    )
+
+
+async def error_handler(
+    update: Update, context: ContextTypes.DEFAULT_TYPE
+) -> None:
+    """Handle errors"""
+    logger.error(f"Update {update} caused error {context.error}")
+
+
+def main() -> None:
+    if not BOT_TOKEN:
+        logger.error("TELEGRAM_BOT_TOKEN not found in environment variables")
+        return
+
+    application = Application.builder().token(BOT_TOKEN).build()
+
+    application.add_handler(CommandHandler("start", start_command))
+    application.add_error_handler(error_handler)
+
+    logger.info("Starting Secret Guest Telegram Bot...")
+    application.run_polling(allowed_updates=Update.ALL_TYPES)
+
+if __name__ == "__main__":
+    main()
