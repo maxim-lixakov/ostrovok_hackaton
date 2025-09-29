@@ -12,6 +12,7 @@ from secret_guest.db.repositories import (
     HotelRepository,
     PromocodeRepository,
     RoleRepository,
+    UserRepository,
     VisitRepository,
 )
 from secret_guest.server.dependencies import Stub
@@ -34,6 +35,7 @@ class UnitOfWork:
         self.criterion_answer = CriterionAnswerRepository(session=session)
         self.role = RoleRepository(session=session)
         self.visit = VisitRepository(session=session)
+        self.user = UserRepository(session=session)
 
     async def __aenter__(self):
         return self

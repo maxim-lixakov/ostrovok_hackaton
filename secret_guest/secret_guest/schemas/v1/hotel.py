@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ReadHotelSchema(BaseModel):
@@ -6,8 +6,8 @@ class ReadHotelSchema(BaseModel):
     city: str
     country: str
     name: str
-    rating: float
-    url: str
+    averageRating: float = Field(validation_alias="rating")
+    hotelUrl: str = Field(validation_alias="url")
 
     model_config = ConfigDict(from_attributes=True)
 
