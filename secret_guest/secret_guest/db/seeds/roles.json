@@ -1,0 +1,5 @@
+[
+  { "name": "secret_guest" },
+  { "name": "manager" },
+  { "name": "user" }
+]

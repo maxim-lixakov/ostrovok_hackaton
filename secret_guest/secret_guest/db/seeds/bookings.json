@@ -1,0 +1,18 @@
+[
+  {
+    "user_email": "user@example.com",
+    "hotel_name": "Москва Сити Отель",
+    "since": "2025-09-28",
+    "until": "2025-10-02",
+    "code": "BOOK001",
+    "status": "ongoing"
+  },
+  {
+    "user_email": "guest@example.com",
+    "hotel_name": "Анталия Резорт",
+    "since": "2025-11-01",
+    "until": "2025-11-05",
+    "code": "BOOK002",
+    "status": "pending"
+  }
+]

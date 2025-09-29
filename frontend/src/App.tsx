@@ -32,7 +32,7 @@ export default function App() {
         <Route path="/visit-history" element={<PrivateRoute><VisitHistoryPage /></PrivateRoute>} />
         <Route path="/estimation/:id" element={<PrivateRoute><EstimationPage /></PrivateRoute>} />
         <Route path="/hotel-selection" element={<PrivateRoute><HotelSelectionPage /></PrivateRoute>} />
-        <Route path="/active-bookings" element={<PrivateRoute><ActiveBookingsPage /></PrivateRoute>} />
+        <Route path="/bookings" element={<PrivateRoute><ActiveBookingsPage /></PrivateRoute>} />
         <Route path="/pending-reservation/:id" element={<PrivateRoute><PendingReservationPage /></PrivateRoute>} />
         <Route path="/ongoing-reservation/:id" element={<PrivateRoute><OngoingReservationPage /></PrivateRoute>} />
       </Routes>

@@ -14,7 +14,7 @@ export default function SecretGuestPage() {
             <h1 className="text-3xl font-bold text-text-primary">Островок</h1>
             <p className="text-text-secondary text-lg">Программа «Секретный гость»</p>
           </div>
-          
+
           <Card variant="elevated" className="space-y-6">
             <div className="text-center space-y-4">
               <div className="mx-auto w-20 h-20 bg-brand/10 rounded-2xl flex items-center justify-center">
@@ -22,7 +22,7 @@ export default function SecretGuestPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              
+
               <div className="space-y-3">
                 <h2 className="text-2xl font-bold text-text-primary">
                   Добро пожаловать!
@@ -56,37 +56,37 @@ export default function SecretGuestPage() {
 
             <div className="space-y-3">
               {/* Navigation buttons */}
-              <Button 
-                full 
+              <Button
+                full
                 size="md"
                 onClick={() => navigate('/profile')}
                 className="text-base font-semibold"
               >
                 Профиль
               </Button>
-              
-              <Button 
-                full 
+
+              <Button
+                full
                 size="md"
                 onClick={() => navigate('/hotel-selection')}
                 className="text-base font-semibold"
               >
                 Выбор отеля
               </Button>
-              
-              <Button 
-                full 
+
+              <Button
+                full
                 size="md"
                 onClick={() => navigate('/visit-history')}
                 className="text-base font-semibold"
               >
                 История посещений
               </Button>
-              
-              <Button 
-                full 
+
+              <Button
+                full
                 size="md"
-                onClick={() => navigate('/active-bookings')}
+                onClick={() => navigate('/bookings')}
                 className="text-base font-semibold"
               >
                 Активные бронирования

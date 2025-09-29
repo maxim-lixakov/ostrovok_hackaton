@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Москва Сити Отель",
+    "rating": 4.7,
+    "url": "https://moscow-hotel.example.com",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Анталия Резорт",
+    "rating": 4.5,
+    "url": "https://antalya-resort.example.com",
+    "city_name": "Анталья",
+    "country_code": "TR"
+  }
+]

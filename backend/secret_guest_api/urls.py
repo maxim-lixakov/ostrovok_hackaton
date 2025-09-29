@@ -28,7 +28,7 @@ urlpatterns = [
     path("countries/", views.countries, name="countries"),
     path("cities/", views.cities, name="cities"),
     path("reserve-hotel/", views.reserve_hotel, name="reserve_hotel"),
-    path("active-bookings/", views.active_bookings, name="active_bookings"),
+    path("bookings/", views.active_bookings, name="active_bookings"),
     path(
         "reservation/<int:reservation_id>/",
         views.reservation_detail,

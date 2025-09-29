@@ -1,0 +1,10 @@
+[
+  {
+    "booking_code": "BOOK001",
+    "status": "completed"
+  },
+  {
+    "booking_code": "BOOK002",
+    "status": "pending"
+  }
+]
