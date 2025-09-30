@@ -1,6 +1,6 @@
-from datetime import date
+from datetime import date, datetime
 
-from sqlalchemy import Date, ForeignKey, Integer, String
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from secret_guest.db.mixins import TimestampMixin
@@ -19,10 +19,23 @@ class User(Base, TimestampMixin):
     )
     phone: Mapped[str] = mapped_column(String(256), nullable=False)
     dob: Mapped[date] = mapped_column(Date)
-    # status: Mapped[str] = mapped_column(String(128), nullable=False)  # TODO: is needed?
+
+    # Django-compatible fields
+    username: Mapped[str] = mapped_column(String(150), nullable=False, unique=True)
+    last_login: Mapped[datetime] = mapped_column(DateTime, nullable=True)
+    is_superuser: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    is_staff: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    date_joined: Mapped[datetime] = mapped_column(
+        DateTime, nullable=False, default=datetime.utcnow
+    )
 
     def __repr__(self) -> str:
-        return f"User(email={self.email}, password_hash={self.password_hash}, first_name={self.first_name}, last_name={self.last_name}, phone={self.phone}, dob={self.dob})"
+        return (
+            f"User(email={self.email}, password_hash={self.password_hash}, "
+            f"first_name={self.first_name}, last_name={self.last_name}, "
+            f"phone={self.phone}, dob={self.dob})"
+        )
 
 
 class UserRole(Base, TimestampMixin):
