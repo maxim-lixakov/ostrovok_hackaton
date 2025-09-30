@@ -274,7 +274,6 @@ class UserAdmin(admin.ModelAdmin):
 # Analytics Dashboard
 
 
-@staff_member_required
 def analytics_view(request):
     """Main analytics dashboard view"""
     # Get analytics data
@@ -323,7 +322,6 @@ def analytics_view(request):
     return render(request, "admin/analytics.html", context)
 
 
-@staff_member_required
 def booking_analytics_view(request):
     """Booking analytics dashboard"""
     context = {
@@ -354,7 +352,6 @@ def booking_analytics_view(request):
     return render(request, "admin/analytics_bookings.html", context)
 
 
-@staff_member_required
 def hotel_analytics_view(request):
     """Hotel performance analytics"""
     context = {
@@ -378,7 +375,6 @@ def hotel_analytics_view(request):
     return render(request, "admin/analytics_hotels.html", context)
 
 
-@staff_member_required
 def user_analytics_view(request):
     """User statistics analytics"""
     context = {

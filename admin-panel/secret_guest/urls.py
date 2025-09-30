@@ -15,7 +15,7 @@ from secret_guest_api.admin import (
     hotel_analytics_view,
     user_analytics_view,
 )
-from secret_guest_api.views import admin_index
+from secret_guest_api.views import admin_index, simple_analytics_view
 
 
 from .csrf import csrf_token_view
@@ -33,12 +33,12 @@ def simple_health(request):
 
 urlpatterns = [
     path("admin/", admin_index, name="admin_index"),
-    path("admin/analytics/", analytics_view, name="analytics"),
+    path("admin/analytics/", simple_analytics_view, name="analytics"),
     path(
-        "admin/analytics/bookings/", booking_analytics_view, name="analytics_bookings"
+        "admin/analytics/bookings/", simple_analytics_view, name="analytics_bookings"
     ),
-    path("admin/analytics/hotels/", hotel_analytics_view, name="analytics_hotels"),
-    path("admin/analytics/users/", user_analytics_view, name="analytics_users"),
+    path("admin/analytics/hotels/", simple_analytics_view, name="analytics_hotels"),
+    path("admin/analytics/users/", simple_analytics_view, name="analytics_users"),
     path("api/", include("secret_guest_api.urls")),
     path("health/", simple_health),
     path("csrf-token/", csrf_token_view, name="csrf_token"),

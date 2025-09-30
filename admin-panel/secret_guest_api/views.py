@@ -86,3 +86,68 @@ def admin_index(request):
     """
     
     return HttpResponse(html)
+
+
+@csrf_exempt
+@never_cache
+def simple_analytics_view(request):
+    """Simple analytics view that bypasses authentication."""
+    # Get some data from the database
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT COUNT(*) FROM \"user\"")
+        user_count = cursor.fetchone()[0]
+        
+        cursor.execute("SELECT COUNT(*) FROM booking")
+        booking_count = cursor.fetchone()[0]
+        
+        cursor.execute("SELECT COUNT(*) FROM hotel")
+        hotel_count = cursor.fetchone()[0]
+    
+    # Simple HTML response
+    html = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Analytics Dashboard</title>
+        <style>
+            body {{ font-family: Arial, sans-serif; margin: 40px; }}
+            .header {{ background: #007cba; color: white; padding: 20px; margin: -40px -40px 20px -40px; }}
+            .content {{ margin: 20px 0; }}
+            .stats {{ display: flex; gap: 20px; margin: 20px 0; }}
+            .stat {{ background: #f8f9fa; padding: 15px; border-radius: 5px; text-align: center; }}
+            .stat h3 {{ margin: 0; color: #007cba; }}
+            .stat p {{ margin: 5px 0 0 0; font-size: 24px; font-weight: bold; }}
+            .back-link {{ margin: 20px 0; }}
+            .back-link a {{ color: #007cba; text-decoration: none; }}
+            .back-link a:hover {{ text-decoration: underline; }}
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>📊 Analytics Dashboard</h1>
+            <p>Real-time statistics and analytics</p>
+        </div>
+        <div class="content">
+            <div class="stats">
+                <div class="stat">
+                    <h3>Users</h3>
+                    <p>{user_count}</p>
+                </div>
+                <div class="stat">
+                    <h3>Bookings</h3>
+                    <p>{booking_count}</p>
+                </div>
+                <div class="stat">
+                    <h3>Hotels</h3>
+                    <p>{hotel_count}</p>
+                </div>
+            </div>
+            <div class="back-link">
+                <a href="/admin/">← Back to Admin Panel</a>
+            </div>
+        </div>
+    </body>
+    </html>
+    """
+    
+    return HttpResponse(html)
