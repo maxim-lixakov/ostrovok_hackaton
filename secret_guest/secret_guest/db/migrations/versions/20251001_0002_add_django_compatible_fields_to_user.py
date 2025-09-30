@@ -1,7 +1,7 @@
 """Add Django-compatible fields to User model
 
-Revision ID: 2025-10-01_0002
-Revises: 2025-09-29_0001
+Revision ID: 20251001_0002
+Revises: 0001
 Create Date: 2025-10-01 01:00:00.000000
 
 """
