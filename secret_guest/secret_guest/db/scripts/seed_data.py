@@ -1,7 +1,7 @@
 import asyncio
 import json
 import logging
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import bcrypt
@@ -75,9 +75,7 @@ async def seed_users(session: AsyncSession):
                 is_superuser=u["is_superuser"],
                 is_staff=u["is_staff"],
                 is_active=u["is_active"],
-                date_joined=datetime.fromisoformat(
-                    u["date_joined"].replace("Z", "+00:00")
-                ),
+                date_joined=datetime(2025, 1, 1, 0, 0, 0),
             ),
         )
         if created:
