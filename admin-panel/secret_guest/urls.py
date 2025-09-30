@@ -15,6 +15,8 @@ from secret_guest_api.admin import (
     hotel_analytics_view,
     user_analytics_view,
 )
+from secret_guest_api.views import admin_index
+
 
 
 @csrf_exempt
@@ -28,7 +30,7 @@ def simple_health(request):
 
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
+    path("admin/", admin_index, name="admin:index"),
     path("admin/analytics/", analytics_view, name="analytics"),
     path(
         "admin/analytics/bookings/", booking_analytics_view, name="analytics_bookings"
@@ -37,6 +39,7 @@ urlpatterns = [
     path("admin/analytics/users/", user_analytics_view, name="analytics_users"),
     path("api/", include("secret_guest_api.urls")),
     path("health/", simple_health),
+    path("test/", lambda request: JsonResponse({"message": "Test view working"})),
 ]
 
 # Serve static files in development
