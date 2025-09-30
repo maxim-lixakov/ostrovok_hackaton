@@ -70,8 +70,9 @@ docker compose exec admin-panel python manage.py migrate
 - /health — 200 OK, JSON { "status": "ok" }
 - /api/ — FastAPI endpoints - http://localhost:8000/api/v1
 - **Admin Panel Credentials:**
-  - Username: `admin` / Password: `admin` (default superuser)
-  - Username: `guest` / Password: `guest123` (test user)
+  - Email: `guest@example.com` / Password: `guest123`
+  - Email: `manager@example.com` / Password: `manager123`
+  - Email: `user@example.com` / Password: `user123`
 - **Database:** PostgreSQL with existing data from FastAPI backend
 
 ## Структура проекта
