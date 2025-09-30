@@ -1,5 +1,7 @@
 from fastapi import APIRouter
 
+from secret_guest.server.api.v1.auth import router as auth_router
+from secret_guest.server.api.v1.eligibility import router as eligibility_router
 from secret_guest.server.api.v1.bookings import router as booking_router
 from secret_guest.server.api.v1.cities import router as city_router
 from secret_guest.server.api.v1.countries import router as country_router
@@ -12,6 +14,8 @@ from secret_guest.server.api.v1.users import router as user_router
 from secret_guest.server.api.v1.visits import router as visit_router
 
 router = APIRouter(prefix="/v1")
+router.include_router(auth_router)
+router.include_router(eligibility_router)
 router.include_router(booking_router)
 router.include_router(criterion_router)
 router.include_router(country_router)

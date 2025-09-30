@@ -1,8 +1,7 @@
 import logging
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 
-from secret_guest.schemas.v1.city import CityListSchema
 from secret_guest.server.services.unit_of_work import UnitOfWork
 
 logger = logging.getLogger(__name__)
@@ -11,9 +10,12 @@ logger = logging.getLogger(__name__)
 router = APIRouter(tags=["Cities"])
 
 
-@router.get("/cities")
+@router.get("/cities/")
 async def get_cities(
+    country_id: int | None = Query(default=None, alias="country_id"),
     unit_of_work: UnitOfWork = Depends(UnitOfWork),
-) -> CityListSchema:
+):
     cities = await unit_of_work.city.get_all()
-    return CityListSchema(cities=cities)
+    if country_id is not None:
+        cities = [c for c in cities if getattr(c, "country_id", None) == country_id]
+    return cities
