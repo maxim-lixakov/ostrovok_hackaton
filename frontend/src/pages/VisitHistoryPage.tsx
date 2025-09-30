@@ -16,8 +16,8 @@ interface VisitHistoryItem {
   id: number
   hotelName: string
   hotelLocation: string
-  visitDate: string
-  visitPeriod: string
+  checkInDate: string
+  checkOutDate: string
   averageRating: number
   status: 'completed' | 'pending' | 'in_progress'
   estimationUrl: string
@@ -36,7 +36,7 @@ export default function VisitHistoryPage() {
     try {
       setLoading(true)
 
-      const response = await fetch(`${API_BASE}/visit-history/`, {
+      const response = await fetch(`${API_BASE}/visits/`, {
         headers: { ...authHeader() }
       })
 
@@ -141,13 +141,13 @@ export default function VisitHistoryPage() {
                     {/* Visit Details */}
                     <div className="space-y-2">
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-text-secondary">Период посещения:</span>
-                        <span className="text-text-primary font-medium">{visit.visitPeriod}</span>
+                        <span className="text-text-secondary">Выезд:</span>
+                        <span className="text-text-primary font-medium">{visit.checkOutDate}</span>
                       </div>
 
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-text-secondary">Дата:</span>
-                        <span className="text-text-primary font-medium">{visit.visitDate}</span>
+                        <span className="text-text-secondary">Заезд:</span>
+                        <span className="text-text-primary font-medium">{visit.checkInDate}</span>
                       </div>
                     </div>
 

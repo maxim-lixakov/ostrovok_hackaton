@@ -60,7 +60,7 @@ export default function ProfilePage() {
       setProfile(profileData)
 
       // Fetch promocodes
-      const promoCodesResponse = await fetch(`${API_BASE}/profile/promocodes/`, {
+      const promoCodesResponse = await fetch(`${API_BASE}/promocodes/`, {
         headers: { ...authHeader() }
       })
 

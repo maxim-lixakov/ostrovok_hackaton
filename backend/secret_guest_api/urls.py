@@ -18,8 +18,8 @@ urlpatterns = [
     path("hotels/", views.hotels_search, name="hotels_search"),
     path("health/", views.health, name="health"),
     path("profile/", views.profile, name="profile"),
-    path("profile/promocodes/", views.profile_promocodes, name="profile_promocodes"),
-    path("visit-history/", views.visit_history, name="visit_history"),
+    path("promocodes/", views.profile_promocodes, name="profile_promocodes"),
+    path("visits/", views.visit_history, name="visit_history"),
     path(
         "estimation/<int:estimation_id>/",
         views.estimation_detail,

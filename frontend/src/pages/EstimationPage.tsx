@@ -24,8 +24,8 @@ interface EstimationData {
   id: number
   hotelName: string
   hotelLocation: string
-  visitDate: string
-  visitPeriod: string
+  checkInDate: string
+  checkOutDate: string
   averageRating: number
   fields: EstimationField[]
   finalComment: string
@@ -166,8 +166,8 @@ export default function EstimationPage() {
                 </span>
               </div>
               <div className="text-sm text-text-secondary">
-                <p>Период: {estimation.visitPeriod}</p>
-                <p>Дата: {estimation.visitDate}</p>
+                <p>Заезд: {estimation.checkInDate}</p>
+                <p>Выезд: {estimation.checkOutDate}</p>
               </div>
             </div>
           </Card>

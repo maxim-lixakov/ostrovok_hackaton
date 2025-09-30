@@ -1,17 +1,40 @@
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, Field
 
 VISIT_STATUS = Literal["pending", "active", "canceled", "completed"]  # TODO: think here
 
 
 class ReadVisitSchema(BaseModel):
     id: int
-    booking_id: int
-    status: VISIT_STATUS
-
-    model_config = ConfigDict(from_attributes=True)
+    hotelName: str
+    hotelLocation: str
+    checkInDate: str
+    checkOutDate: str
+    averageRating: float | None = None
+    status: str = Field(default="completed")
+    estimationUrl: str
 
 
 class VisitListSchema(BaseModel):
     visits: list[ReadVisitSchema]
+
+
+class VisitFieldSchema(BaseModel):
+    id: str
+    name: str
+    rating: int
+    comment: str | None = None
+    additionalInfo: str | None = None
+
+
+class VisitDetailSchema(BaseModel):
+    id: int
+    hotelName: str
+    hotelLocation: str
+    checkInDate: str
+    checkOutDate: str
+    averageRating: float | None = None
+    fields: list[VisitFieldSchema]
+    finalComment: str
+    recommendation: str = Field(default="approved")
