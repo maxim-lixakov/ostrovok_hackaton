@@ -6,6 +6,7 @@ from django.views.decorators.clickjacking import xframe_options_exempt
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.gzip import gzip_page
 from django.views.decorators.http import require_http_methods
+from secret_guest_api.admin import analytics_view
 
 
 @csrf_exempt
@@ -20,6 +21,7 @@ def simple_health(request):
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("admin/analytics/", analytics_view, name="analytics"),
     path("api/", include("secret_guest_api.urls")),
     path("health/", simple_health),
 ]

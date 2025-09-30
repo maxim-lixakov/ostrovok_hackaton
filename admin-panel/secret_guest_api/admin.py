@@ -175,13 +175,21 @@ class PromocodeAdmin(admin.ModelAdmin):
 
 
 # Custom User Admin
+admin.site.unregister(User)
 @admin.register(User)
 class UserAdmin(admin.ModelAdmin):
-    list_display = ['email', 'first_name', 'last_name', 'phone', 'booking_count', 'is_active', 'created_at']
-    search_fields = ['email', 'first_name', 'last_name', 'phone']
-    list_filter = ['is_active', 'is_staff', 'created_at']
-    date_hierarchy = 'created_at'
-    ordering = ['-created_at']
+    list_display = ['email', 'first_name', 'last_name', 'phone', 'booking_count', 'is_active', 'date_joined']
+    search_fields = ['email', 'first_name', 'last_name']
+    list_filter = ['is_active', 'is_staff', 'date_joined']
+    date_hierarchy = 'date_joined'
+    ordering = ['-date_joined']
+
+    def phone(self, obj):
+        try:
+            return obj.profile.phone
+        except:
+            return "N/A"
+    phone.short_description = 'Phone'
 
     def booking_count(self, obj):
         return obj.bookings.count()
@@ -189,55 +197,44 @@ class UserAdmin(admin.ModelAdmin):
 
 
 # Analytics Dashboard
-class AnalyticsAdmin(admin.ModelAdmin):
-    def get_urls(self):
-        urls = super().get_urls()
-        custom_urls = [
-            path('analytics/', self.admin_site.admin_view(self.analytics_view), name='analytics'),
-        ]
-        return custom_urls + urls
-
-    def analytics_view(self, request):
-        # Get analytics data
-        context = {
-            'title': 'Analytics Dashboard',
-            'total_users': User.objects.count(),
-            'total_bookings': Booking.objects.count(),
-            'total_visits': Visit.objects.count(),
-            'total_hotels': Hotel.objects.count(),
-            'total_countries': Country.objects.count(),
-            'total_cities': City.objects.count(),
-            'total_criteria': Criterion.objects.count(),
-            'total_answers': CriterionAnswer.objects.count(),
-        }
-        
-        # Booking status distribution
-        booking_status = Booking.objects.values('status').annotate(count=Count('id'))
-        context['booking_status'] = list(booking_status)
-        
-        # Visit status distribution
-        visit_status = Visit.objects.values('status').annotate(count=Count('id'))
-        context['visit_status'] = list(visit_status)
-        
-        # Average ratings by criterion
-        criterion_ratings = Criterion.objects.annotate(
-            avg_rating=Avg('answers__rate'),
-            answer_count=Count('answers')
-        ).filter(answer_count__gt=0).order_by('-avg_rating')
-        context['criterion_ratings'] = criterion_ratings
-        
-        # Top hotels by bookings
-        top_hotels = Hotel.objects.annotate(
-            booking_count=Count('bookings')
-        ).order_by('-booking_count')[:10]
-        context['top_hotels'] = top_hotels
-        
-        # Recent activity
-        recent_bookings = Booking.objects.select_related('user', 'hotel').order_by('-created_at')[:10]
-        context['recent_bookings'] = recent_bookings
-        
-        return render(request, 'admin/analytics.html', context)
-
-
-# Register analytics
-admin.site.register_view('analytics/', AnalyticsAdmin().analytics_view, 'Analytics Dashboard')
+def analytics_view(request):
+    """Analytics dashboard view"""
+    # Get analytics data
+    context = {
+        'title': 'Analytics Dashboard',
+        'total_users': User.objects.count(),
+        'total_bookings': Booking.objects.count(),
+        'total_visits': Visit.objects.count(),
+        'total_hotels': Hotel.objects.count(),
+        'total_countries': Country.objects.count(),
+        'total_cities': City.objects.count(),
+        'total_criteria': Criterion.objects.count(),
+        'total_answers': CriterionAnswer.objects.count(),
+    }
+    
+    # Booking status distribution
+    booking_status = Booking.objects.values('status').annotate(count=Count('id'))
+    context['booking_status'] = list(booking_status)
+    
+    # Visit status distribution
+    visit_status = Visit.objects.values('status').annotate(count=Count('id'))
+    context['visit_status'] = list(visit_status)
+    
+    # Average ratings by criterion
+    criterion_ratings = Criterion.objects.annotate(
+        avg_rating=Avg('answers__rate'),
+        answer_count=Count('answers')
+    ).filter(answer_count__gt=0).order_by('-avg_rating')
+    context['criterion_ratings'] = criterion_ratings
+    
+    # Top hotels by bookings
+    top_hotels = Hotel.objects.annotate(
+        booking_count=Count('bookings')
+    ).order_by('-booking_count')[:10]
+    context['top_hotels'] = top_hotels
+    
+    # Recent activity
+    recent_bookings = Booking.objects.select_related('user', 'hotel').order_by('-created_at')[:10]
+    context['recent_bookings'] = recent_bookings
+    
+    return render(request, 'admin/analytics.html', context)

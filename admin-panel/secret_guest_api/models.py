@@ -1,24 +1,18 @@
 from django.db import models
-from django.contrib.auth.models import AbstractUser
+from django.contrib.auth.models import User
 from django.utils import timezone
 
 
-class User(AbstractUser):
-    """User model based on existing PostgreSQL user table"""
-    email = models.EmailField(unique=True, max_length=256)
-    password_hash = models.CharField(max_length=256)
-    first_name = models.CharField(max_length=256)
-    last_name = models.CharField(max_length=256, default="")
+class UserProfile(models.Model):
+    """User profile model for additional user data"""
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
     phone = models.CharField(max_length=256)
     dob = models.DateField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
-    USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = ['username', 'first_name', 'last_name', 'phone']
-
     def __str__(self):
-        return f"{self.first_name} {self.last_name} ({self.email})"
+        return f"{self.user.first_name} {self.user.last_name} ({self.user.email})"
 
 
 class Country(models.Model):
