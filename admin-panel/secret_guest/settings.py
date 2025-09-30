@@ -25,6 +25,11 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework.authtoken",
     "corsheaders",
+    "django_admin_list_filter_dropdown",
+    "admin_interface",
+    "colorfield",
+    "import_export",
+    "django_celery_beat",
     "secret_guest_api",
 ]
 
@@ -45,7 +50,7 @@ ROOT_URLCONF = "secret_guest.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -64,9 +69,9 @@ WSGI_APPLICATION = "secret_guest.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": config("POSTGRES_DB", default="app"),
-        "USER": config("POSTGRES_USER", default="app"),
-        "PASSWORD": config("POSTGRES_PASSWORD", default="app"),
+        "NAME": config("POSTGRES_DB", default="secret_guest"),
+        "USER": config("POSTGRES_USER", default="secret_guest"),
+        "PASSWORD": config("POSTGRES_PASSWORD", default="your_secure_password_here"),
         "HOST": config("DB_HOST", default="db"),
         "PORT": config("DB_PORT", default="5432"),
     }

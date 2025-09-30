@@ -1,0 +1,189 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block title %}Analytics Dashboard{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .analytics-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .analytics-card h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #007cba;
+            padding-bottom: 10px;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #007cba;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="analytics-grid">
+    <div class="analytics-card">
+        <h3>Overview Statistics</h3>
+        <div class="stat-number">{{ total_users }}</div>
+        <p>Total Users</p>
+        
+        <div class="stat-number">{{ total_bookings }}</div>
+        <p>Total Bookings</p>
+        
+        <div class="stat-number">{{ total_visits }}</div>
+        <p>Total Visits</p>
+        
+        <div class="stat-number">{{ total_hotels }}</div>
+        <p>Total Hotels</p>
+    </div>
+
+    <div class="analytics-card">
+        <h3>Booking Status Distribution</h3>
+        <div class="chart-container">
+            <canvas id="bookingStatusChart"></canvas>
+        </div>
+    </div>
+
+    <div class="analytics-card">
+        <h3>Visit Status Distribution</h3>
+        <div class="chart-container">
+            <canvas id="visitStatusChart"></canvas>
+        </div>
+    </div>
+
+    <div class="analytics-card">
+        <h3>Top Hotels by Bookings</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hotel</th>
+                        <th>City</th>
+                        <th>Bookings</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for hotel in top_hotels %}
+                    <tr>
+                        <td>{{ hotel.name }}</td>
+                        <td>{{ hotel.city.name }}</td>
+                        <td>{{ hotel.booking_count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="analytics-card">
+        <h3>Average Ratings by Criterion</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Criterion</th>
+                        <th>Avg Rating</th>
+                        <th>Answers</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for criterion in criterion_ratings %}
+                    <tr>
+                        <td>{{ criterion.name }}</td>
+                        <td>{{ criterion.avg_rating|floatformat:2 }}</td>
+                        <td>{{ criterion.answer_count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="analytics-card">
+        <h3>Recent Bookings</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>User</th>
+                        <th>Hotel</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in recent_bookings %}
+                    <tr>
+                        <td>{{ booking.code }}</td>
+                        <td>{{ booking.user.email }}</td>
+                        <td>{{ booking.hotel.name }}</td>
+                        <td>{{ booking.status }}</td>
+                        <td>{{ booking.created_at|date:"M d, Y" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+// Booking Status Chart
+const bookingStatusCtx = document.getElementById('bookingStatusChart').getContext('2d');
+new Chart(bookingStatusCtx, {
+    type: 'doughnut',
+    data: {
+        labels: [{% for status in booking_status %}'{{ status.status|title }}'{% if not forloop.last %},{% endif %}{% endfor %}],
+        datasets: [{
+            data: [{% for status in booking_status %}{{ status.count }}{% if not forloop.last %},{% endif %}{% endfor %}],
+            backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF']
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+
+// Visit Status Chart
+const visitStatusCtx = document.getElementById('visitStatusChart').getContext('2d');
+new Chart(visitStatusCtx, {
+    type: 'doughnut',
+    data: {
+        labels: [{% for status in visit_status %}'{{ status.status|title }}'{% if not forloop.last %},{% endif %}{% endfor %}],
+        datasets: [{
+            data: [{% for status in visit_status %}{{ status.count }}{% if not forloop.last %},{% endif %}{% endfor %}],
+            backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF']
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+</script>
+{% endblock %}
