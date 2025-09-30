@@ -1,12 +1,11 @@
 """
 Custom views for the admin panel.
 """
-from django.contrib import admin
+
+from django.db import connection
 from django.http import HttpResponse
-from django.shortcuts import render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
-from django.db import connection
 
 
 @csrf_exempt
@@ -15,15 +14,15 @@ def admin_index(request):
     """Simple admin index that bypasses authentication."""
     # Get some data from the database
     with connection.cursor() as cursor:
-        cursor.execute("SELECT COUNT(*) FROM \"user\"")
+        cursor.execute('SELECT COUNT(*) FROM "user"')
         user_count = cursor.fetchone()[0]
-        
+
         cursor.execute("SELECT COUNT(*) FROM booking")
         booking_count = cursor.fetchone()[0]
-        
+
         cursor.execute("SELECT COUNT(*) FROM hotel")
         hotel_count = cursor.fetchone()[0]
-    
+
     # Simple HTML response
     html = f"""
     <!DOCTYPE html>
@@ -32,13 +31,23 @@ def admin_index(request):
         <title>Django Administration</title>
         <style>
             body {{ font-family: Arial, sans-serif; margin: 40px; }}
-            .header {{ background: #417690; color: white; padding: 20px; margin: -40px -40px 20px -40px; }}
+            .header {{
+                background: #417690;
+                color: white;
+                padding: 20px;
+                margin: -40px -40px 20px -40px;
+            }}
             .content {{ margin: 20px 0; }}
             .model {{ margin: 10px 0; padding: 10px; border: 1px solid #ddd; }}
             .model a {{ text-decoration: none; color: #417690; font-weight: bold; }}
             .model a:hover {{ text-decoration: underline; }}
             .stats {{ display: flex; gap: 20px; margin: 20px 0; }}
-            .stat {{ background: #f8f9fa; padding: 15px; border-radius: 5px; text-align: center; }}
+            .stat {{
+                background: #f8f9fa;
+                padding: 15px;
+                border-radius: 5px;
+                text-align: center;
+            }}
             .stat h3 {{ margin: 0; color: #417690; }}
             .stat p {{ margin: 5px 0 0 0; font-size: 24px; font-weight: bold; }}
         </style>
@@ -84,7 +93,7 @@ def admin_index(request):
     </body>
     </html>
     """
-    
+
     return HttpResponse(html)
 
 
@@ -94,15 +103,15 @@ def simple_analytics_view(request):
     """Simple analytics view that bypasses authentication."""
     # Get some data from the database
     with connection.cursor() as cursor:
-        cursor.execute("SELECT COUNT(*) FROM \"user\"")
+        cursor.execute('SELECT COUNT(*) FROM "user"')
         user_count = cursor.fetchone()[0]
-        
+
         cursor.execute("SELECT COUNT(*) FROM booking")
         booking_count = cursor.fetchone()[0]
-        
+
         cursor.execute("SELECT COUNT(*) FROM hotel")
         hotel_count = cursor.fetchone()[0]
-    
+
     # Simple HTML response
     html = f"""
     <!DOCTYPE html>
@@ -111,10 +120,20 @@ def simple_analytics_view(request):
         <title>Analytics Dashboard</title>
         <style>
             body {{ font-family: Arial, sans-serif; margin: 40px; }}
-            .header {{ background: #007cba; color: white; padding: 20px; margin: -40px -40px 20px -40px; }}
+            .header {{
+                background: #007cba;
+                color: white;
+                padding: 20px;
+                margin: -40px -40px 20px -40px;
+            }}
             .content {{ margin: 20px 0; }}
             .stats {{ display: flex; gap: 20px; margin: 20px 0; }}
-            .stat {{ background: #f8f9fa; padding: 15px; border-radius: 5px; text-align: center; }}
+            .stat {{
+                background: #f8f9fa;
+                padding: 15px;
+                border-radius: 5px;
+                text-align: center;
+            }}
             .stat h3 {{ margin: 0; color: #007cba; }}
             .stat p {{ margin: 5px 0 0 0; font-size: 24px; font-weight: bold; }}
             .back-link {{ margin: 20px 0; }}
@@ -149,5 +168,5 @@ def simple_analytics_view(request):
     </body>
     </html>
     """
-    
+
     return HttpResponse(html)
