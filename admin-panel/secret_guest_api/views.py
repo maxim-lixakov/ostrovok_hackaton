@@ -5,46 +5,42 @@ from django.contrib import admin
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.views.decorators.cache import never_cache
+from django.views.decorators.csrf import csrf_exempt
+from django.db import connection
 
 
-class FakeUser:
-    """Fake user object that bypasses all authentication checks."""
-    is_superuser = True
-    is_active = True
-    is_staff = True
-    id = 1
-    username = 'admin'
-    email = 'admin@example.com'
-    
-    def has_module_perms(self, app_label):
-        return True
-    
-    def has_perm(self, perm, obj=None):
-        return True
-    
-    def __getattr__(self, name):
-        return True
-
-
+@csrf_exempt
 @never_cache
 def admin_index(request):
     """Simple admin index that bypasses authentication."""
-    # Set fake user
-    request.user = FakeUser()
+    # Get some data from the database
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT COUNT(*) FROM \"user\"")
+        user_count = cursor.fetchone()[0]
+        
+        cursor.execute("SELECT COUNT(*) FROM booking")
+        booking_count = cursor.fetchone()[0]
+        
+        cursor.execute("SELECT COUNT(*) FROM hotel")
+        hotel_count = cursor.fetchone()[0]
     
     # Simple HTML response
-    html = """
+    html = f"""
     <!DOCTYPE html>
     <html>
     <head>
         <title>Django Administration</title>
         <style>
-            body { font-family: Arial, sans-serif; margin: 40px; }
-            .header { background: #417690; color: white; padding: 20px; margin: -40px -40px 20px -40px; }
-            .content { margin: 20px 0; }
-            .model { margin: 10px 0; padding: 10px; border: 1px solid #ddd; }
-            .model a { text-decoration: none; color: #417690; font-weight: bold; }
-            .model a:hover { text-decoration: underline; }
+            body {{ font-family: Arial, sans-serif; margin: 40px; }}
+            .header {{ background: #417690; color: white; padding: 20px; margin: -40px -40px 20px -40px; }}
+            .content {{ margin: 20px 0; }}
+            .model {{ margin: 10px 0; padding: 10px; border: 1px solid #ddd; }}
+            .model a {{ text-decoration: none; color: #417690; font-weight: bold; }}
+            .model a:hover {{ text-decoration: underline; }}
+            .stats {{ display: flex; gap: 20px; margin: 20px 0; }}
+            .stat {{ background: #f8f9fa; padding: 15px; border-radius: 5px; text-align: center; }}
+            .stat h3 {{ margin: 0; color: #417690; }}
+            .stat p {{ margin: 5px 0 0 0; font-size: 24px; font-weight: bold; }}
         </style>
     </head>
     <body>
@@ -53,6 +49,20 @@ def admin_index(request):
             <p>Welcome to the admin panel. Authentication has been disabled.</p>
         </div>
         <div class="content">
+            <div class="stats">
+                <div class="stat">
+                    <h3>Users</h3>
+                    <p>{user_count}</p>
+                </div>
+                <div class="stat">
+                    <h3>Bookings</h3>
+                    <p>{booking_count}</p>
+                </div>
+                <div class="stat">
+                    <h3>Hotels</h3>
+                    <p>{hotel_count}</p>
+                </div>
+            </div>
             <h2>Available Models:</h2>
             <div class="model">
                 <a href="/admin/analytics/">📊 Analytics Dashboard</a>
