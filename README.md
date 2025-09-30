@@ -7,6 +7,8 @@
 
 ## Быстрый старт
 
+### Локальная разработка (без Telegram бота)
+
 ```bash
 git clone <URL репозитория>
 cd dorm-gophers
@@ -14,6 +16,29 @@ cp .env.example .env
 docker compose up --build
 # открыть http://localhost:8080 (frontend)
 # открыть http://localhost:8001/admin (admin panel)
+```
+
+### Production (с Telegram ботом)
+
+```bash
+# Запуск всех сервисов включая Telegram бота
+docker compose --profile production up --build
+
+# Или запуск только Telegram бота
+docker compose up -d telegram-bot
+```
+
+### Команды для управления Telegram ботом
+
+```bash
+# Запуск только Telegram бота (для production)
+docker compose up -d telegram-bot
+
+# Остановка Telegram бота
+docker compose stop telegram-bot
+
+# Просмотр логов Telegram бота
+docker compose logs telegram-bot
 ```
 
 ## Зависимости и переменные окружения
@@ -44,7 +69,10 @@ docker compose exec admin-panel python manage.py migrate
 - /admin — Django Admin Panel с аналитикой - http://localhost:8001/admin
 - /health — 200 OK, JSON { "status": "ok" }
 - /api/ — FastAPI endpoints - http://localhost:8000/api/v1
-- Тестовый пользователь: admin@ostrovok.ru / admin123
+- **Admin Panel Credentials:**
+  - Username: `admin` / Password: `admin` (default superuser)
+  - Username: `guest` / Password: `guest123` (test user)
+- **Database:** PostgreSQL with existing data from FastAPI backend
 
 ## Структура проекта
 
