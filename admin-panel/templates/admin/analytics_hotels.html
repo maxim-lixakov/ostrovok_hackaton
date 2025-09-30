@@ -1,0 +1,136 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block title %}Hotel Performance Analytics{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .analytics-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .analytics-card h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #007cba;
+            padding-bottom: 10px;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #007cba;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="analytics-grid">
+    <div class="analytics-card">
+        <h3>Hotel Statistics</h3>
+        <div class="stat-number">{{ total_hotels }}</div>
+        <p>Total Hotels</p>
+    </div>
+
+    <div class="analytics-card">
+        <h3>Top Performing Hotels</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hotel</th>
+                        <th>City</th>
+                        <th>Bookings</th>
+                        <th>Avg Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for hotel in top_hotels %}
+                    <tr>
+                        <td>{{ hotel.name }}</td>
+                        <td>{{ hotel.city.name }}</td>
+                        <td>{{ hotel.booking_count }}</td>
+                        <td>{{ hotel.avg_rating|floatformat:2|default:"N/A" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="analytics-card">
+        <h3>Hotels by City</h3>
+        <div class="chart-container">
+            <canvas id="cityHotelsChart"></canvas>
+        </div>
+    </div>
+
+    <div class="analytics-card">
+        <h3>City Distribution</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>City</th>
+                        <th>Country</th>
+                        <th>Hotels</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for city in city_hotels %}
+                    <tr>
+                        <td>{{ city.name }}</td>
+                        <td>{{ city.country.name }}</td>
+                        <td>{{ city.hotel_count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+// City Hotels Chart
+const cityHotelsCtx = document.getElementById('cityHotelsChart').getContext('2d');
+new Chart(cityHotelsCtx, {
+    type: 'bar',
+    data: {
+        labels: [{% for city in city_hotels %}'{{ city.name }}'{% if not forloop.last %},{% endif %}{% endfor %}],
+        datasets: [{
+            label: 'Hotels',
+            data: [{% for city in city_hotels %}{{ city.hotel_count }}{% if not forloop.last %},{% endif %}{% endfor %}],
+            backgroundColor: '#007cba'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

@@ -190,7 +190,7 @@ class UserAdmin(admin.ModelAdmin):
 
 # Analytics Dashboard
 def analytics_view(request):
-    """Analytics dashboard view"""
+    """Main analytics dashboard view"""
     # Get analytics data
     context = {
         'title': 'Analytics Dashboard',
@@ -230,3 +230,78 @@ def analytics_view(request):
     context['recent_bookings'] = recent_bookings
     
     return render(request, 'admin/analytics.html', context)
+
+
+def booking_analytics_view(request):
+    """Booking analytics dashboard"""
+    context = {
+        'title': 'Booking Analytics',
+        'total_bookings': Booking.objects.count(),
+        'pending_bookings': Booking.objects.filter(status='pending').count(),
+        'confirmed_bookings': Booking.objects.filter(status='confirmed').count(),
+        'completed_bookings': Booking.objects.filter(status='completed').count(),
+        'cancelled_bookings': Booking.objects.filter(status='cancelled').count(),
+    }
+    
+    # Booking trends by month
+    from django.db.models.functions import TruncMonth
+    monthly_bookings = Booking.objects.annotate(
+        month=TruncMonth('created_at')
+    ).values('month').annotate(count=Count('id')).order_by('month')
+    context['monthly_bookings'] = list(monthly_bookings)
+    
+    # Bookings by hotel
+    hotel_bookings = Hotel.objects.annotate(
+        booking_count=Count('bookings')
+    ).order_by('-booking_count')[:10]
+    context['hotel_bookings'] = hotel_bookings
+    
+    return render(request, 'admin/analytics_bookings.html', context)
+
+
+def hotel_analytics_view(request):
+    """Hotel performance analytics"""
+    context = {
+        'title': 'Hotel Performance Analytics',
+        'total_hotels': Hotel.objects.count(),
+    }
+    
+    # Hotels with most bookings
+    top_hotels = Hotel.objects.annotate(
+        booking_count=Count('bookings'),
+        avg_rating=Avg('bookings__visits__criteria_answers__rate')
+    ).order_by('-booking_count')[:10]
+    context['top_hotels'] = top_hotels
+    
+    # Hotels by city
+    city_hotels = City.objects.annotate(
+        hotel_count=Count('hotels')
+    ).order_by('-hotel_count')[:10]
+    context['city_hotels'] = city_hotels
+    
+    return render(request, 'admin/analytics_hotels.html', context)
+
+
+def user_analytics_view(request):
+    """User statistics analytics"""
+    context = {
+        'title': 'User Statistics Analytics',
+        'total_users': User.objects.count(),
+        'active_users': User.objects.filter(is_active=True).count(),
+        'staff_users': User.objects.filter(is_staff=True).count(),
+    }
+    
+    # Users with most bookings
+    top_users = User.objects.annotate(
+        booking_count=Count('bookings')
+    ).order_by('-booking_count')[:10]
+    context['top_users'] = top_users
+    
+    # User registration trends
+    from django.db.models.functions import TruncMonth
+    monthly_users = User.objects.annotate(
+        month=TruncMonth('created_at')
+    ).values('month').annotate(count=Count('id')).order_by('month')
+    context['monthly_users'] = list(monthly_users)
+    
+    return render(request, 'admin/analytics_users.html', context)

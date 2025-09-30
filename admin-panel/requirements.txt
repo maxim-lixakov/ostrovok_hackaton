@@ -9,3 +9,4 @@ django-import-export==3.3.1
 django-celery-beat==2.5.0
 celery==5.3.4
 whitenoise==6.6.0
+django-grappelli==2.15.7

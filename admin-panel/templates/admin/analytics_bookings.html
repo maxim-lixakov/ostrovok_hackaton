@@ -1,0 +1,124 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block title %}Booking Analytics{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .analytics-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .analytics-card h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #007cba;
+            padding-bottom: 10px;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #007cba;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="analytics-grid">
+    <div class="analytics-card">
+        <h3>Booking Statistics</h3>
+        <div class="stat-number">{{ total_bookings }}</div>
+        <p>Total Bookings</p>
+        
+        <div class="stat-number">{{ pending_bookings }}</div>
+        <p>Pending Bookings</p>
+        
+        <div class="stat-number">{{ confirmed_bookings }}</div>
+        <p>Confirmed Bookings</p>
+        
+        <div class="stat-number">{{ completed_bookings }}</div>
+        <p>Completed Bookings</p>
+        
+        <div class="stat-number">{{ cancelled_bookings }}</div>
+        <p>Cancelled Bookings</p>
+    </div>
+
+    <div class="analytics-card">
+        <h3>Monthly Booking Trends</h3>
+        <div class="chart-container">
+            <canvas id="monthlyBookingsChart"></canvas>
+        </div>
+    </div>
+
+    <div class="analytics-card">
+        <h3>Top Hotels by Bookings</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hotel</th>
+                        <th>City</th>
+                        <th>Bookings</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for hotel in hotel_bookings %}
+                    <tr>
+                        <td>{{ hotel.name }}</td>
+                        <td>{{ hotel.city.name }}</td>
+                        <td>{{ hotel.booking_count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+// Monthly Bookings Chart
+const monthlyBookingsCtx = document.getElementById('monthlyBookingsChart').getContext('2d');
+new Chart(monthlyBookingsCtx, {
+    type: 'line',
+    data: {
+        labels: [{% for month in monthly_bookings %}'{{ month.month|date:"M Y" }}'{% if not forloop.last %},{% endif %}{% endfor %}],
+        datasets: [{
+            label: 'Bookings',
+            data: [{% for month in monthly_bookings %}{{ month.count }}{% if not forloop.last %},{% endif %}{% endfor %}],
+            borderColor: '#007cba',
+            backgroundColor: 'rgba(0, 124, 186, 0.1)',
+            tension: 0.1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
