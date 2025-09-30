@@ -145,6 +145,47 @@ CORS_ALLOWED_ORIGINS = [
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_ALL_ORIGINS = DEBUG  # Allow all origins in debug mode
 
+# Additional CORS settings for production
+CORS_ALLOW_HEADERS = [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "content-type",
+    "dnt",
+    "origin",
+    "user-agent",
+    "x-csrftoken",
+    "x-requested-with",
+]
+
+CORS_EXPOSE_HEADERS = [
+    "x-csrftoken",
+]
+
+CORS_PREFLIGHT_MAX_AGE = 86400  # 24 hours
+
+# CSRF settings for production
+CSRF_TRUSTED_ORIGINS = [
+    "https://mtsetl.ru",
+    "http://mtsetl.ru",
+    "https://www.mtsetl.ru",
+    "http://www.mtsetl.ru",
+    "https://localhost",
+    "http://localhost",
+    "https://127.0.0.1",
+    "http://127.0.0.1",
+]
+
+# CSRF settings
+CSRF_COOKIE_SECURE = not DEBUG  # Only secure in production
+CSRF_COOKIE_HTTPONLY = False  # Allow JavaScript access for AJAX
+CSRF_COOKIE_SAMESITE = "Lax"  # Allow cross-site requests
+
+# Session settings
+SESSION_COOKIE_SECURE = not DEBUG  # Only secure in production
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+
 # REST Framework
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [

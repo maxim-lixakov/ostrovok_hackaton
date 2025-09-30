@@ -16,6 +16,8 @@ from secret_guest_api.admin import (
     user_analytics_view,
 )
 
+from .csrf import csrf_token_view
+
 
 @csrf_exempt
 @never_cache
@@ -37,6 +39,7 @@ urlpatterns = [
     path("admin/analytics/users/", user_analytics_view, name="analytics_users"),
     path("api/", include("secret_guest_api.urls")),
     path("health/", simple_health),
+    path("csrf-token/", csrf_token_view, name="csrf_token"),
 ]
 
 # Serve static files in development
