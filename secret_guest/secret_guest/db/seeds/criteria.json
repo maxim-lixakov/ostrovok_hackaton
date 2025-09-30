@@ -1,0 +1,5 @@
+[
+  { "name": "Cleanliness", "description": "Hotel cleanliness" },
+  { "name": "Service", "description": "Quality of service" },
+  { "name": "Location", "description": "Convenience of location" }
+]

@@ -4,8 +4,8 @@ import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 
 // Use environment variable or detect if we're in production
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 
-  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api')
+const API_BASE = import.meta.env.VITE_API_BASE_URL ||
+  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api/v1')
 
 function authHeader() {
   const token = localStorage.getItem('auth_token')
@@ -76,7 +76,7 @@ export default function HotelSelectionPage() {
       const response = await fetch(`${API_BASE}/countries/`, {
         headers: { ...authHeader() }
       })
-      
+
       if (!response.ok) {
         throw new Error('Failed to fetch countries')
       }
@@ -96,7 +96,7 @@ export default function HotelSelectionPage() {
       const response = await fetch(`${API_BASE}/cities/?country_id=${countryId}`, {
         headers: { ...authHeader() }
       })
-      
+
       if (!response.ok) {
         throw new Error('Failed to fetch cities')   }
       const data = await response.json()
@@ -161,21 +161,21 @@ export default function HotelSelectionPage() {
           city: selectedCity?.name
         })
       })
-      
+
       if (!response.ok) {
         throw new Error('Failed to reserve hotel')
       }
-      
+
       const data = await response.json()
       console.log('Hotel reserved:', data)
-      
+
       // Find the reserved hotel to show in confirmation
       const hotel = hotels.find(h => h.id === hotelId)
       if (hotel) {
         setReservedHotel(hotel)
         setShowConfirmation(true)
       }
-      
+
     } catch (error) {
       console.error('Error reserving hotel:', error)
       alert('Ошибка при резервировании отеля')
@@ -267,7 +267,7 @@ export default function HotelSelectionPage() {
               <h2 className="text-lg font-semibold text-text-primary">
                 Отели в {selectedCity.name}, {selectedCountry.name}
               </h2>
-              
+
               {hotelsLoading && (!hotels || hotels.length === 0) ? (
                 <div className="text-center py-8">
                   <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand mx-auto"></div>
@@ -295,7 +295,7 @@ export default function HotelSelectionPage() {
                           </span>
                         </div>
                       </div>
-                      
+
                       <div className="flex space-x-3">
                         <Button
                           variant="outline"
@@ -316,7 +316,7 @@ export default function HotelSelectionPage() {
                       </div>
                     </Card>
                   ))}
-                  
+
                   {hasMore && (
                     <Button
                       variant="outline"
@@ -338,8 +338,8 @@ export default function HotelSelectionPage() {
           )}
 
           {/* Back Button */}
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             size="md"
             onClick={handleGoBack}
             className="w-full"

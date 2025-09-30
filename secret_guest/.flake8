@@ -1,0 +1,124 @@
+[flake8]
+jobs = 4
+# Max of noqa in a module
+max-noqa-comments = 10
+max-annotation-complexity = 4
+max-returns = 5
+max-awaits = 5
+max-local-variables = 20
+max-name-length = 60
+# Max of expressions in a function
+max-expressions = 15
+# Max args in a function
+max-arguments = 15
+# Max classes and functions in a single module
+max-module-members = 35
+max-import-from-members = 35
+max-methods = 25
+# Max line complexity measured in AST nodes
+max-line-complexity = 24
+# Max Jones Score for a module: the median of all lines complexity sum
+max-jones-score = 15
+# Max amount of cognitive complexity per function
+max-cognitive-score = 20
+# Max amount of cognitive complexity per module
+max-cognitive-average = 25
+max-imports = 25
+max-imported-names = 50
+# Max of expression usages in a module
+max-module-expressions = 15
+# Max of expression usages in a function
+max-function-expressions = 15
+max-base-classes = 5
+max-decorators = 6
+# Max of repeated string constants in your modules
+max-string-usages = 15
+max-try-body-length = 15
+max-asserts = 15
+# Max number of access level in an expression
+max-access-level = 6
+# maximum number of public instance attributes
+max-attributes = 20
+
+max-line-length = 120
+max-doc-length = 120
+
+# https://pypi.org/project/flake8-quotes/
+inline-quotes = "double"
+multiline-quotes = "double"
+docstring-quotes = "double"
+
+# Print total number of errors
+count = true
+statistics = true
+
+exclude =
+  .tox,
+  migrations,
+  dist,
+  build,
+  virtualenv,
+  venv,
+  .venv,
+  tox.ini,
+  docker,
+  setup.py,
+  docs
+
+# https://github.com/peterjc/flake8-rst-docstrings/pull/16
+rst-directives =
+    autosummary,
+    data,
+    currentmodule,
+    deprecated,
+    glossary,
+    moduleauthor,
+    plot,
+    testcode,
+    versionadded,
+    versionchanged
+
+rst-roles =
+    attr,
+    class,
+    func,
+    meth,
+    mod,
+    obj,
+    ref,
+    term,
+    py:func,
+    py:mod
+
+ignore =
+    ANN,
+    FI1,
+    # Found line break before binary operator [goes against PEP8] [opinionated]
+    W503,
+    # Docstrings [opinionated]
+    D,
+    # string does contain unindexed parameters'
+    P101,
+    P103,
+    # module level import not at top of file
+    E402,
+    # Document or section may not begin with a transition.
+    RST399,
+    # Error in "code" directive
+    RST307,
+    # doc line too long
+    W505,
+    # line too long
+    E501,
+    # first argument of a method should be named 'self'
+    N805,
+    # https://github.com/wemake-services/wemake-python-styleguide/issues/2847
+    # E704 multiple statements on one line (def)
+    E704
+
+per-file-ignores =
+    # F401 imported but unused
+    __init__.py:F401,
+    # TAE001 too few type annotations
+    # S101 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+    *tests/*.py:TAE001,S101

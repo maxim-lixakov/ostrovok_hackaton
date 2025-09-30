@@ -1,0 +1,16 @@
+[
+  {"code": "RU", "name": "Россия"},
+  {"code": "BY", "name": "Беларусь"},
+  {"code": "KZ", "name": "Казахстан"},
+  {"code": "TR", "name": "Турция"},
+  {"code": "EG", "name": "Египет"},
+  {"code": "AE", "name": "ОАЭ"},
+  {"code": "TH", "name": "Таиланд"},
+  {"code": "ES", "name": "Испания"},
+  {"code": "IT", "name": "Италия"},
+  {"code": "FR", "name": "Франция"},
+  {"code": "DE", "name": "Германия"},
+  {"code": "GB", "name": "Великобритания"},
+  {"code": "US", "name": "США"},
+  {"code": "CN", "name": "Китай"}
+]

@@ -4,8 +4,8 @@ import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 
 // Use environment variable or detect if we're in production
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 
-  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api')
+const API_BASE = import.meta.env.VITE_API_BASE_URL ||
+  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api/v1')
 
 function authHeader() {
   const token = localStorage.getItem('auth_token')
@@ -24,8 +24,8 @@ interface EstimationData {
   id: number
   hotelName: string
   hotelLocation: string
-  visitDate: string
-  visitPeriod: string
+  checkInDate: string
+  checkOutDate: string
   averageRating: number
   fields: EstimationField[]
   finalComment: string
@@ -47,18 +47,18 @@ export default function EstimationPage() {
   const fetchEstimation = async (estimationId: number) => {
     try {
       setLoading(true)
-      
+
       const response = await fetch(`${API_BASE}/estimation/${estimationId}/`, {
         headers: { ...authHeader() }
       })
-      
+
       if (!response.ok) {
         throw new Error('Failed to fetch estimation')
       }
       const data = await response.json()
       console.log('Estimation data:', data)
       setEstimation(data)
-      
+
     } catch (error) {
       console.error('Error fetching estimation:', error)
       alert('Ошибка при загрузке оценки. Попробуйте позже.')
@@ -166,8 +166,8 @@ export default function EstimationPage() {
                 </span>
               </div>
               <div className="text-sm text-text-secondary">
-                <p>Период: {estimation.visitPeriod}</p>
-                <p>Дата: {estimation.visitDate}</p>
+                <p>Заезд: {estimation.checkInDate}</p>
+                <p>Выезд: {estimation.checkOutDate}</p>
               </div>
             </div>
           </Card>
@@ -188,11 +188,11 @@ export default function EstimationPage() {
                     </span>
                   </div>
                 </div>
-                
+
                 {field.comment && (
                   <p className="text-sm text-text-secondary">{field.comment}</p>
                 )}
-                
+
                 {field.additionalInfo && (
                   <div className="text-xs text-text-secondary bg-gray-50 p-2 rounded">
                     <strong>Дополнительно:</strong> {field.additionalInfo}
@@ -215,8 +215,8 @@ export default function EstimationPage() {
           </Card>
 
           {/* Back Button */}
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             size="md"
             onClick={handleGoBack}
             className="w-full"

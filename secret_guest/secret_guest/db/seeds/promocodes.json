@@ -1,0 +1,14 @@
+[
+  {
+    "code": "WELCOME10",
+    "description": "10% off for new users",
+    "expiration_date": "2026-01-01",
+    "discount_rate": 10
+  },
+  {
+    "code": "VIP50",
+    "description": "Half price for VIP",
+    "expiration_date": "2026-06-01",
+    "discount_rate": 50
+  }
+]

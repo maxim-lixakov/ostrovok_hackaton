@@ -4,8 +4,8 @@ import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 
 // Use environment variable or detect if we're in production
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 
-  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api')
+const API_BASE = import.meta.env.VITE_API_BASE_URL ||
+  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api/v1')
 
 function authHeader() {
   const token = localStorage.getItem('auth_token')
@@ -46,31 +46,31 @@ export default function ProfilePage() {
   const fetchProfileData = async () => {
     try {
       setLoading(true)
-      
+
       // Fetch user profile
       const profileResponse = await fetch(`${API_BASE}/profile/`, {
         headers: { ...authHeader() }
       })
-      
+
       if (!profileResponse.ok) {
         throw new Error('Failed to fetch profile')
       }
       const profileData = await profileResponse.json()
       console.log('Profile data:', profileData)
       setProfile(profileData)
-      
+
       // Fetch promocodes
-      const promoCodesResponse = await fetch(`${API_BASE}/profile/promocodes/`, {
+      const promoCodesResponse = await fetch(`${API_BASE}/promocodes/`, {
         headers: { ...authHeader() }
       })
-      
+
       if (!promoCodesResponse.ok) {
         throw new Error('Failed to fetch promocodes')
       }
       const promoCodesData = await promoCodesResponse.json()
       console.log('Promocodes data:', promoCodesData)
       setPromoCodes(promoCodesData)
-      
+
     } catch (error) {
       console.error('Error fetching profile data:', error)
       alert('Ошибка при загрузке профиля. Попробуйте позже.')
@@ -126,29 +126,29 @@ export default function ProfilePage() {
                       {profile.lastName} {profile.firstName} {profile.middleName || ''}
                     </p>
                   </div>
-                  
+
                   <div>
                     <label className="block text-sm font-medium text-text-secondary mb-1">Email</label>
                     <p className="text-text-primary">{profile.email}</p>
                   </div>
-                  
+
                   <div>
                     <label className="block text-sm font-medium text-text-secondary mb-1">Телефон</label>
                     <p className="text-text-primary">{profile.phone}</p>
                   </div>
-                  
+
                   {profile.dateOfBirth && (
                     <div>
                       <label className="block text-sm font-medium text-text-secondary mb-1">Дата рождения</label>
                       <p className="text-text-primary">{profile.dateOfBirth}</p>
                     </div>
                   )}
-                  
+
                   <div>
                     <label className="block text-sm font-medium text-text-secondary mb-1">Дата регистрации</label>
                     <p className="text-text-primary">{profile.registrationDate}</p>
                   </div>
-                  
+
                   <div>
                     <label className="block text-sm font-medium text-text-secondary mb-1">Статус</label>
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand/10 text-brand">
@@ -174,11 +174,11 @@ export default function ProfilePage() {
             {promoCodes.length > 0 ? (
               <div className="space-y-4">
                 {promoCodes.map((promo) => (
-                  <div 
-                    key={promo.id} 
+                  <div
+                    key={promo.id}
                     className={`p-4 rounded-xl border-2 ${
-                      promo.isUsed 
-                        ? 'bg-gray-50 border-gray-200' 
+                      promo.isUsed
+                        ? 'bg-gray-50 border-gray-200'
                         : 'bg-brand/5 border-brand/20'
                     }`}
                   >
@@ -187,18 +187,18 @@ export default function ProfilePage() {
                         {promo.code}
                       </span>
                       <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                        promo.isUsed 
-                          ? 'bg-gray-200 text-gray-600' 
+                        promo.isUsed
+                          ? 'bg-gray-200 text-gray-600'
                           : 'bg-brand/10 text-brand'
                       }`}>
                         {promo.isUsed ? 'Использован' : 'Активен'}
                       </span>
                     </div>
-                    
+
                     <p className="text-text-secondary text-sm mb-2">
                       {promo.description}
                     </p>
-                    
+
                     <div className="flex items-center justify-between">
                       <span className="text-lg font-semibold text-brand">
                         Скидка {promo.discount}%
@@ -223,8 +223,8 @@ export default function ProfilePage() {
           </Card>
 
           {/* Back Button */}
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             size="md"
             onClick={handleGoBack}
             className="w-full"

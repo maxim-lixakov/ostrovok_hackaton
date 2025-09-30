@@ -4,8 +4,8 @@ import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 
 // Use environment variable or detect if we're in production
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 
-  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api')
+const API_BASE = import.meta.env.VITE_API_BASE_URL ||
+  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api/v1')
 
 function authHeader() {
   const token = localStorage.getItem('auth_token')
@@ -207,7 +207,7 @@ export default function OngoingReservationPage() {
       const response = await fetch(`${API_BASE}/reservation/${reservationId}/`, {
         headers: { ...authHeader() }
       })
-      
+
       if (!response.ok) {
         throw new Error('Failed to fetch reservation')
       }
@@ -235,32 +235,32 @@ export default function OngoingReservationPage() {
   }
 
   const updateFieldRating = (fieldId: string, rating: number) => {
-    setEstimationFields(prev => 
-      prev.map(field => 
+    setEstimationFields(prev =>
+      prev.map(field =>
         field.id === fieldId ? { ...field, rating } : field
       )
     )
   }
 
   const updateFieldComment = (fieldId: string, comment: string) => {
-    setEstimationFields(prev => 
-      prev.map(field => 
+    setEstimationFields(prev =>
+      prev.map(field =>
         field.id === fieldId ? { ...field, comment } : field
       )
     )
   }
 
   const updateFieldAdditionalInfo = (fieldId: string, additionalInfo: string) => {
-    setEstimationFields(prev => 
-      prev.map(field => 
+    setEstimationFields(prev =>
+      prev.map(field =>
         field.id === fieldId ? { ...field, additionalInfo } : field
       )
     )
   }
 
   const updateFieldCheckbox = (fieldId: string, checkboxValue: boolean) => {
-    setEstimationFields(prev => 
-      prev.map(field => 
+    setEstimationFields(prev =>
+      prev.map(field =>
         field.id === fieldId ? { ...field, checkboxValue } : field
       )
     )
@@ -282,16 +282,16 @@ export default function OngoingReservationPage() {
           finalComment
         })
       })
-      
+
       if (!response.ok) {
         throw new Error('Failed to submit estimation')
       }
-      
+
       const data = await response.json()
       console.log('Estimation submitted:', data)
-      
+
       setShowSuccessPopup(true)
-      
+
     } catch (error) {
       console.error('Error submitting estimation:', error)
       alert('Ошибка при отправке оценки')
@@ -548,7 +548,7 @@ export default function OngoingReservationPage() {
           {/* Final Recommendation */}
           <Card variant="elevated" className="space-y-4">
             <h3 className="text-lg font-semibold text-text-primary">Итоговая рекомендация</h3>
-            
+
             <div>
               <label className="block text-sm font-medium text-text-primary mb-2">
                 Рекомендация: (Текущий выбор: {finalRecommendation})
@@ -624,8 +624,8 @@ export default function OngoingReservationPage() {
           </Button>
 
           {/* Back Button */}
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             size="md"
             onClick={handleGoBack}
             className="w-full"

@@ -4,8 +4,8 @@ import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 
 // Use environment variable or detect if we're in production
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 
-  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api')
+const API_BASE = import.meta.env.VITE_API_BASE_URL ||
+  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api/v1')
 
 function authHeader() {
   const token = localStorage.getItem('auth_token')
@@ -16,8 +16,8 @@ interface VisitHistoryItem {
   id: number
   hotelName: string
   hotelLocation: string
-  visitDate: string
-  visitPeriod: string
+  checkInDate: string
+  checkOutDate: string
   averageRating: number
   status: 'completed' | 'pending' | 'in_progress'
   estimationUrl: string
@@ -35,18 +35,18 @@ export default function VisitHistoryPage() {
   const fetchVisitHistory = async () => {
     try {
       setLoading(true)
-      
-      const response = await fetch(`${API_BASE}/visit-history/`, {
+
+      const response = await fetch(`${API_BASE}/visits/`, {
         headers: { ...authHeader() }
       })
-      
+
       if (!response.ok) {
         throw new Error('Failed to fetch visit history')
       }
       const data = await response.json()
       console.log('Visit history data:', data)
       setVisitHistory(data)
-      
+
     } catch (error) {
       console.error('Error fetching visit history:', error)
       alert('Ошибка при загрузке истории посещений. Попробуйте позже.')
@@ -116,9 +116,9 @@ export default function VisitHistoryPage() {
           {visitHistory.length > 0 ? (
             <div className="space-y-4">
               {visitHistory.map((visit) => (
-                <Card 
-                  key={visit.id} 
-                  variant="elevated" 
+                <Card
+                  key={visit.id}
+                  variant="elevated"
                   className="cursor-pointer hover:shadow-ostrovok-lg transition-all duration-200"
                   onClick={() => handleHotelClick(visit.estimationUrl)}
                 >
@@ -141,13 +141,13 @@ export default function VisitHistoryPage() {
                     {/* Visit Details */}
                     <div className="space-y-2">
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-text-secondary">Период посещения:</span>
-                        <span className="text-text-primary font-medium">{visit.visitPeriod}</span>
+                        <span className="text-text-secondary">Выезд:</span>
+                        <span className="text-text-primary font-medium">{visit.checkOutDate}</span>
                       </div>
-                      
+
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-text-secondary">Дата:</span>
-                        <span className="text-text-primary font-medium">{visit.visitDate}</span>
+                        <span className="text-text-secondary">Заезд:</span>
+                        <span className="text-text-primary font-medium">{visit.checkInDate}</span>
                       </div>
                     </div>
 
@@ -196,8 +196,8 @@ export default function VisitHistoryPage() {
           )}
 
           {/* Back Button */}
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             size="md"
             onClick={handleGoBack}
             className="w-full"

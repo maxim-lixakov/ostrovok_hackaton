@@ -98,7 +98,7 @@ def login(request):
                         "first_name": user.first_name,
                         "last_name": user.last_name,
                     },
-                }
+                },
             )
         else:
             return Response(
@@ -128,7 +128,7 @@ def me(request):
                 "last_name": user.last_name,
             },
             "profile": profile_data,
-        }
+        },
     )
 
 
@@ -149,19 +149,19 @@ def check_eligibility(request):
             {
                 "eligible": True,
                 "message": ('Вы подходите для участия в программе "Секретный гость"!'),
-            }
+            },
         )
     else:
         reasons = []
         if profile_data["ostrovok_rating"] < 4.0:
             reasons.append(
                 f"Рейтинг в Островке должен быть не менее 4.0 "
-                f"(у вас {profile_data['ostrovok_rating']:.1f})"
+                f"(у вас {profile_data['ostrovok_rating']:.1f})",
             )
         if profile_data["booking_count"] < 5:
             reasons.append(
                 f"Количество бронирований должно быть не менее 5 "
-                f"(у вас {profile_data['booking_count']})"
+                f"(у вас {profile_data['booking_count']})",
             )
 
         return Response(
@@ -171,7 +171,7 @@ def check_eligibility(request):
                 "message": (
                     "К сожалению, вы пока не подходите для участия в программе"
                 ),
-            }
+            },
         )
 
 
@@ -194,7 +194,7 @@ def apply_secret_guest(request):
         {
             "message": "Заявка успешно подана",
             "application_id": user.id + 1000,
-        }
+        },
     )
 
 
@@ -275,8 +275,8 @@ def visit_history(request):
             "id": 1,
             "hotelName": "Отель Москва",
             "hotelLocation": "Москва, Россия",
-            "visitDate": "15.09.2024",
-            "visitPeriod": "15-17 сентября 2024",
+            "checkInDate": "15.09.2024",
+            "checkOutDate": "17.09.2024",
             "averageRating": 4.2,
             "status": "completed",
             "estimationUrl": "/estimation/1",
@@ -285,8 +285,8 @@ def visit_history(request):
             "id": 2,
             "hotelName": "Гранд Отель Европа",
             "hotelLocation": "Санкт-Петербург, Россия",
-            "visitDate": "08.09.2024",
-            "visitPeriod": "8-10 сентября 2024",
+            "checkInDate": "08.09.2024",
+            "checkOutDate": "17.09.2024",
             "averageRating": 4.7,
             "status": "completed",
             "estimationUrl": "/estimation/2",
@@ -295,8 +295,8 @@ def visit_history(request):
             "id": 3,
             "hotelName": "Бизнес Отель Центр",
             "hotelLocation": "Екатеринбург, Россия",
-            "visitDate": "01.09.2024",
-            "visitPeriod": "1-3 сентября 2024",
+            "checkInDate": "01.09.2024",
+            "checkOutDate": "17.09.2024",
             "averageRating": 3.8,
             "status": "completed",
             "estimationUrl": "/estimation/3",
@@ -305,8 +305,8 @@ def visit_history(request):
             "id": 4,
             "hotelName": "Отель Урал",
             "hotelLocation": "Челябинск, Россия",
-            "visitDate": "25.08.2024",
-            "visitPeriod": "25-27 августа 2024",
+            "checkInDate": "25.08.2024",
+            "checkOutDate": "17.09.2024",
             "averageRating": 4.5,
             "status": "completed",
             "estimationUrl": "/estimation/4",
@@ -315,8 +315,8 @@ def visit_history(request):
             "id": 5,
             "hotelName": "Гостиница Сибирь",
             "hotelLocation": "Новосибирск, Россия",
-            "visitDate": "18.08.2024",
-            "visitPeriod": "18-20 августа 2024",
+            "checkInDate": "18.08.2024",
+            "checkOutDate": "17.09.2024",
             "averageRating": 4.0,
             "status": "completed",
             "estimationUrl": "/estimation/5",
@@ -570,7 +570,7 @@ def hotels_search(request):
             "hasMore": has_more,
             "page": page,
             "totalPages": total_pages,
-        }
+        },
     )
 
 
@@ -602,7 +602,7 @@ def reserve_hotel(request):
             "city": city,
             "assignedDate": "2024-10-01",
             "status": "confirmed",
-        }
+        },
     )
 
 
@@ -672,7 +672,7 @@ def check_in(request, reservation_id):
             "reservationId": reservation_id,
             "status": "ongoing",
             "checkInTime": "2024-10-15T14:00:00Z",
-        }
+        },
     )
 
 
@@ -711,7 +711,7 @@ def submit_estimation(request):
             "reservationId": reservation_id,
             "submittedAt": "2024-10-15T16:30:00Z",
             "promocode": promocode,  # For now, just return the generated code
-        }
+        },
     )
 
 
@@ -724,8 +724,8 @@ def estimation_detail(request, estimation_id):
         "id": estimation_id,
         "hotelName": "Отель Москва",
         "hotelLocation": "Москва, Россия",
-        "visitDate": "15.09.2024",
-        "visitPeriod": "15-17 сентября 2024",
+        "checkInDate": "15.09.2024",
+        "checkOutDate": "15-17 сентября 2024",
         "averageRating": 4.2,
         "fields": [
             {

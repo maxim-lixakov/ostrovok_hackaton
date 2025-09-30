@@ -4,8 +4,8 @@ import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 
 // Use environment variable or detect if we're in production
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 
-  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api')
+const API_BASE = import.meta.env.VITE_API_BASE_URL ||
+  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api/v1')
 
 function authHeader() {
   const token = localStorage.getItem('auth_token')
@@ -35,10 +35,10 @@ export default function ActiveBookingsPage() {
   const fetchActiveBookings = async () => {
     try {
       setLoading(true)
-      const response = await fetch(`${API_BASE}/active-bookings/`, {
+      const response = await fetch(`${API_BASE}/bookings/`, {
         headers: { ...authHeader() }
       })
-      
+
       if (!response.ok) {
         throw new Error('Failed to fetch active bookings')
       }
@@ -124,7 +124,7 @@ export default function ActiveBookingsPage() {
                       {getStatusText(booking.status)}
                     </span>
                   </div>
-                  
+
                   <div className="space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="text-text-secondary">Заезд:</span>
@@ -145,7 +145,7 @@ export default function ActiveBookingsPage() {
                       </span>
                     </div>
                   </div>
-                  
+
                   <div className="flex space-x-3">
                     <Button
                       variant="outline"
@@ -197,8 +197,8 @@ export default function ActiveBookingsPage() {
           )}
 
           {/* Back Button */}
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             size="md"
             onClick={handleGoBack}
             className="w-full"

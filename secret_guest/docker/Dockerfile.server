@@ -1,0 +1,45 @@
+ARG PYTHON_VERSION=3.13
+FROM python:$PYTHON_VERSION-slim AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+ENV PYTHONPATH=/app \
+    PATH="/app/.venv/bin:$PATH" \
+    POETRY_VIRTUALENVS_IN_PROJECT=1 \
+    POETRY_VIRTUALENVS_CREATE=1
+
+COPY ./docker/entrypoint_server.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
+ENTRYPOINT ["/app/entrypoint.sh"]
+EXPOSE 8000
+
+
+FROM base AS builder
+
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install poetry
+
+COPY ./pyproject.toml ./poetry.lock* ./
+RUN --mount=type=cache,target=/root/.cache/pypoetry \
+    poetry install \
+        --no-root \
+        --extras "server" \
+        --without dev \
+    && python -m compileall -j 4 .venv
+
+
+FROM base AS prod
+
+# We don't need poetry in final image
+COPY --from=builder /app/.venv/ /app/.venv/
+COPY ./secret_guest/ /app/secret_guest/
+RUN python -m compileall -b secret_guest
+
+RUN useradd secret_guest
+USER secret_guest

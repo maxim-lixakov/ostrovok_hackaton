@@ -1,0 +1,29 @@
+[
+  {
+    "email": "guest@example.com",
+    "password": "guest123",
+    "first_name": "Guest",
+    "last_name": "User",
+    "phone": "+10000000001",
+    "dob": "1990-01-01",
+    "role": "secret_guest"
+  },
+  {
+    "email": "manager@example.com",
+    "password": "manager123",
+    "first_name": "Manager",
+    "last_name": "User",
+    "phone": "+10000000002",
+    "dob": "1985-05-05",
+    "role": "manager"
+  },
+  {
+    "email": "user@example.com",
+    "password": "user123",
+    "first_name": "Regular",
+    "last_name": "User",
+    "phone": "+10000000003",
+    "dob": "2000-07-07",
+    "role": "user"
+  }
+]

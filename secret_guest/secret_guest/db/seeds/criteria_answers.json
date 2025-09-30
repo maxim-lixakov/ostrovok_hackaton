@@ -1,0 +1,29 @@
+[
+  {
+    "booking_code": "BOOK001",
+    "criterion_name": "Cleanliness",
+    "rate": 4,
+    "comment": "The hotel was quite clean",
+    "photos": [
+      { "s3_url": "https://s3.example.com/ca1_clean1.jpg" }
+    ]
+  },
+  {
+    "booking_code": "BOOK001",
+    "criterion_name": "Service",
+    "rate": 4,
+    "comment": "Staff was polite but sometimes slow",
+    "photos": [
+      { "s3_url": "https://s3.example.com/ca1_service1.jpg" }
+    ]
+  },
+  {
+    "booking_code": "BOOK001",
+    "criterion_name": "Location",
+    "rate": 5,
+    "comment": "Perfect location near the center",
+    "photos": [
+      { "s3_url": "https://s3.example.com/ca1_location1.jpg" }
+    ]
+  }
+]
