@@ -5,7 +5,7 @@ import { Card } from '../components/Card'
 
 // Use environment variable or detect if we're in production
 const API_BASE = import.meta.env.VITE_API_BASE_URL ||
-  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api' : 'http://localhost:8000/api/v1')
+  (window.location.protocol === 'https:' ? 'https://mtsetl.ru/api/v1' : 'http://localhost:8000/api/v1')
 
 function authHeader() {
   const token = localStorage.getItem('auth_token')
