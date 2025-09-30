@@ -1,6 +1,7 @@
 import logging
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from secret_guest.db.factory import create_session_factory, get_uow
@@ -36,6 +37,13 @@ def application_factory(settings: Settings) -> FastAPI:
     )
 
     application.state.settings = settings
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     application.include_router(api_router)  # TODO: think here
     application.exception_handler(ActionNotAllowedError)(
         action_not_allowed_exception_handler,

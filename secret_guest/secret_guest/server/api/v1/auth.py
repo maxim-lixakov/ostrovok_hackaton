@@ -16,7 +16,6 @@ class LoginRequest(BaseModel):
 
 @router.post("/auth/login/")
 async def login(payload: LoginRequest):
-    # Django-compatible response shape; token can be mocked
     return {
         "token": "mocked-token",
         "user": {
@@ -30,7 +29,6 @@ async def login(payload: LoginRequest):
 
 @router.get("/auth/me/")
 async def me():
-    # Django-compatible response shape with profile fields
     return {
         "user": {
             "id": 1,
@@ -44,5 +42,3 @@ async def me():
             "is_secret_guest": True,
         },
     }
-
-

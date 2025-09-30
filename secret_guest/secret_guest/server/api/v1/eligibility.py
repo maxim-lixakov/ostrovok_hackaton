@@ -15,8 +15,6 @@ class EmptyPayload(BaseModel):
 
 @router.post("/check-eligibility/")
 async def check_eligibility(_: EmptyPayload | None = None):
-    # Mirror Django logic: eligible if rating>=4.0 and bookings>=5
-    # Hardcoded profile like in Django example
     ostrovok_rating = 4.8
     booking_count = 25
 
@@ -46,10 +44,7 @@ async def check_eligibility(_: EmptyPayload | None = None):
 
 @router.post("/apply-secret-guest/")
 async def apply_secret_guest(_: EmptyPayload | None = None):
-    # Hardcode success response similar to Django
     return {
         "message": "Заявка успешно подана",
         "application_id": 1001,
     }
-
-

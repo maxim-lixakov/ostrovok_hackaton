@@ -24,6 +24,6 @@ class UserRepository(Repository[User]):
         result = await self._session.execute(stmt)
         user = result.first()
         if not user:
-            raise NotFoundError("Role not found")
+            raise NotFoundError("User not found")
 
         return user

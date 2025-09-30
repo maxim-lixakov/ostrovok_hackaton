@@ -57,64 +57,63 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
-  # frontend:
-  #   build:
-  #     context: ./frontend
-  #     dockerfile: Dockerfile
-  #     platforms:
-  #       - linux/amd64
-  #   ports:
-  #     - "8080:8080"
-  #   environment:
-  #     - VITE_API_BASE_URL=${VITE_API_BASE_URL:-http://localhost:8000/api/v1}
-  #     - VITE_APP_BASE=${VITE_APP_BASE:-/}
-  #   depends_on:
-  #     backend:
-  #       condition: service_healthy
-  #   healthcheck:
-  #     test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
-  #     interval: 10s
-  #     timeout: 3s
-  #     retries: 5
-  #   restart: unless-stopped
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+    ports:
+      - 8080:8080
+    environment:
+      - VITE_API_BASE_URL=${VITE_API_BASE_URL:-http://localhost:8000/api/v1}
+      - VITE_APP_BASE=${VITE_APP_BASE:-/}
+    depends_on:
+      - secret-guest
+    healthcheck:
+      test: [CMD-SHELL, wget -qO- http://localhost:8080/health || exit 1]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
 
-  # telegram-bot:
-  #   build:
-  #     context: ./telegram-bot
-  #     dockerfile: Dockerfile
-  #     platforms:
-  #       - linux/amd64
-  #   environment:
-  #     - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
-  #     - WEB_APP_URL=${WEB_APP_URL:-https://mtsetl.ru}
-  #   restart: unless-stopped
-  #   healthcheck:
-  #     test: ["CMD-SHELL", "python -c 'import sys; sys.exit(0)'"]
-  #     interval: 30s
-  #     timeout: 10s
-  #     retries: 3
+  telegram-bot:
+    build:
+      context: ./telegram-bot
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - WEB_APP_URL=${WEB_APP_URL:-https://mtsetl.ru}
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, python -c 'import sys; sys.exit(0)']
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
-  # nginx:
-  #   build:
-  #     context: ./nginx
-  #     dockerfile: Dockerfile
-  #     platforms:
-  #       - linux/amd64
-  #   ports:
-  #     - "80:80"
-  #     - "443:443"
-  #   depends_on:
-  #     frontend:
-  #       condition: service_healthy
-  #   volumes:
-  #     - ./nginx/ssl:/etc/nginx/ssl:ro
-  #     - ./logs/nginx:/var/log/nginx
-  #   healthcheck:
-  #     test: ["CMD-SHELL", "curl -f http://localhost/health || exit 1"]
-  #     interval: 30s
-  #     timeout: 10s
-  #     retries: 3
-  #   restart: unless-stopped
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+    ports:
+      - 80:80
+      - 443:443
+    depends_on:
+      frontend:
+        condition: service_healthy
+    volumes:
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - ./logs/nginx:/var/log/nginx
+    healthcheck:
+      test: [CMD-SHELL, curl -f http://localhost/health || exit 1]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
 
 volumes:
   postgres_data:
