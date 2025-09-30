@@ -30,7 +30,7 @@ def simple_health(request):
 
 
 urlpatterns = [
-    path("admin/", admin_index, name="admin:index"),
+    path("admin/", admin_index, name="admin_index"),
     path("admin/analytics/", analytics_view, name="analytics"),
     path(
         "admin/analytics/bookings/", booking_analytics_view, name="analytics_bookings"
