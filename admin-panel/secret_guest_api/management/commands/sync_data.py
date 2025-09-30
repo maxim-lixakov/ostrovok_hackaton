@@ -1,18 +1,19 @@
 from django.core.management.base import BaseCommand
 from django.db import connection
+
 from secret_guest_api.models import (
-    User,
-    Country,
-    City,
-    Hotel,
-    Role,
-    UserRole,
     Booking,
-    Visit,
+    City,
+    Country,
     Criterion,
     CriterionAnswer,
     CriterionAnswerPhoto,
+    Hotel,
     Promocode,
+    Role,
+    User,
+    UserRole,
+    Visit,
 )
 
 

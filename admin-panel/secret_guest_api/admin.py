@@ -1,22 +1,23 @@
 from django.contrib import admin
-from django.db.models import Count, Avg
-from django.utils.html import format_html
-from django.shortcuts import render
 from django.contrib.admin.views.decorators import staff_member_required
+from django.db.models import Avg, Count
 from django.db.models.functions import TruncMonth
+from django.shortcuts import render
+from django.utils.html import format_html
+
 from .models import (
-    User,
-    Country,
-    City,
-    Hotel,
-    Role,
-    UserRole,
     Booking,
-    Visit,
+    City,
+    Country,
     Criterion,
     CriterionAnswer,
     CriterionAnswerPhoto,
+    Hotel,
     Promocode,
+    Role,
+    User,
+    UserRole,
+    Visit,
 )
 
 
