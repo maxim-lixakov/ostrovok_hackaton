@@ -1,3 +1,5 @@
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.http import JsonResponse
 from django.urls import include, path
@@ -6,6 +8,13 @@ from django.views.decorators.clickjacking import xframe_options_exempt
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.gzip import gzip_page
 from django.views.decorators.http import require_http_methods
+
+from secret_guest_api.admin import (
+    analytics_view,
+    booking_analytics_view,
+    hotel_analytics_view,
+    user_analytics_view,
+)
 
 
 @csrf_exempt
@@ -20,6 +29,16 @@ def simple_health(request):
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("admin/analytics/", analytics_view, name="analytics"),
+    path(
+        "admin/analytics/bookings/", booking_analytics_view, name="analytics_bookings"
+    ),
+    path("admin/analytics/hotels/", hotel_analytics_view, name="analytics_hotels"),
+    path("admin/analytics/users/", user_analytics_view, name="analytics_users"),
     path("api/", include("secret_guest_api.urls")),
     path("health/", simple_health),
 ]
+
+# Serve static files in development
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

@@ -16,6 +16,7 @@ ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="localhost,127.0.0.1").split(","
 
 # Application definition
 INSTALLED_APPS = [
+    "grappelli",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -25,6 +26,10 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework.authtoken",
     "corsheaders",
+    "admin_interface",
+    "colorfield",
+    "import_export",
+    "django_celery_beat",
     "secret_guest_api",
 ]
 
@@ -32,6 +37,7 @@ MIDDLEWARE = [
     "secret_guest.middleware.HealthCheckMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -45,7 +51,7 @@ ROOT_URLCONF = "secret_guest.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -64,9 +70,9 @@ WSGI_APPLICATION = "secret_guest.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": config("POSTGRES_DB", default="app"),
-        "USER": config("POSTGRES_USER", default="app"),
-        "PASSWORD": config("POSTGRES_PASSWORD", default="app"),
+        "NAME": config("POSTGRES_DB", default="secret_guest"),
+        "USER": config("POSTGRES_USER", default="secret_guest"),
+        "PASSWORD": config("POSTGRES_PASSWORD", default="your_secure_password_here"),
         "HOST": config("DB_HOST", default="db"),
         "PORT": config("DB_PORT", default="5432"),
     }
@@ -101,8 +107,28 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 
+# Additional static files directories
+# STATICFILES_DIRS = [
+#     os.path.join(BASE_DIR, "static"),
+# ]
+
+# Static files finders
+STATICFILES_FINDERS = [
+    "django.contrib.staticfiles.finders.FileSystemFinder",
+    "django.contrib.staticfiles.finders.AppDirectoriesFinder",
+]
+
 # Default primary key field type
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Custom User model
+AUTH_USER_MODEL = "secret_guest_api.User"
+
+# Disable migration checking for apps that don't need migrations
+MIGRATION_MODULES = {
+    "secret_guest_api": None,
+}
+
 
 # CORS settings
 CORS_ALLOWED_ORIGINS = [
