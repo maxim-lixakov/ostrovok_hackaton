@@ -175,21 +175,13 @@ class PromocodeAdmin(admin.ModelAdmin):
 
 
 # Custom User Admin
-admin.site.unregister(User)
 @admin.register(User)
 class UserAdmin(admin.ModelAdmin):
-    list_display = ['email', 'first_name', 'last_name', 'phone', 'booking_count', 'is_active', 'date_joined']
+    list_display = ['email', 'first_name', 'last_name', 'phone', 'booking_count', 'is_active', 'created_at']
     search_fields = ['email', 'first_name', 'last_name']
-    list_filter = ['is_active', 'is_staff', 'date_joined']
-    date_hierarchy = 'date_joined'
-    ordering = ['-date_joined']
-
-    def phone(self, obj):
-        try:
-            return obj.profile.phone
-        except:
-            return "N/A"
-    phone.short_description = 'Phone'
+    list_filter = ['is_active', 'is_staff', 'created_at']
+    date_hierarchy = 'created_at'
+    ordering = ['-created_at']
 
     def booking_count(self, obj):
         return obj.bookings.count()

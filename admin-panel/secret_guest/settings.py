@@ -120,6 +120,9 @@ STATICFILES_FINDERS = [
 # Default primary key field type
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# Custom User model
+AUTH_USER_MODEL = "secret_guest_api.User"
+
 # CORS settings
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",

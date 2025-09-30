@@ -1,18 +1,37 @@
 from django.db import models
-from django.contrib.auth.models import User
+from django.contrib.auth.models import AbstractUser
 from django.utils import timezone
 
 
-class UserProfile(models.Model):
-    """User profile model for additional user data"""
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
-    phone = models.CharField(max_length=256, default="")
-    dob = models.DateField(null=True, blank=True)
+class User(AbstractUser):
+    """Custom User model that matches the existing user table"""
+    email = models.EmailField(unique=True)
+    password_hash = models.CharField(max_length=256)
+    first_name = models.CharField(max_length=256)
+    last_name = models.CharField(max_length=256, default='')
+    phone = models.CharField(max_length=256)
+    dob = models.DateField()
     created_at = models.DateTimeField(default=timezone.now)
     updated_at = models.DateTimeField(auto_now=True)
 
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = ['first_name', 'last_name', 'phone', 'dob']
+
     def __str__(self):
-        return f"{self.user.first_name} {self.user.last_name} ({self.user.email})"
+        return f"{self.first_name} {self.last_name} ({self.email})"
+    
+    @property
+    def password(self):
+        return self.password_hash
+    
+    @password.setter
+    def password(self, value):
+        self.password_hash = value
+
+    class Meta:
+        db_table = 'user'
+        verbose_name = 'User'
+        verbose_name_plural = 'Users'
 
 
 class Country(models.Model):
@@ -25,6 +44,7 @@ class Country(models.Model):
         return self.name
 
     class Meta:
+        db_table = 'country'
         verbose_name = "Country"
         verbose_name_plural = "Countries"
 
@@ -40,6 +60,7 @@ class City(models.Model):
         return f"{self.name}, {self.country.name}"
 
     class Meta:
+        db_table = 'city'
         verbose_name = "City"
         verbose_name_plural = "Cities"
         unique_together = ['name', 'country']
@@ -58,6 +79,7 @@ class Hotel(models.Model):
         return f"{self.name} ({self.city.name})"
 
     class Meta:
+        db_table = 'hotel'
         verbose_name = "Hotel"
         verbose_name_plural = "Hotels"
 
@@ -72,6 +94,7 @@ class Role(models.Model):
         return self.name
 
     class Meta:
+        db_table = 'role'
         verbose_name = "Role"
         verbose_name_plural = "Roles"
 
@@ -87,6 +110,7 @@ class UserRole(models.Model):
         return f"{self.user.email} - {self.role.name}"
 
     class Meta:
+        db_table = 'user_role'
         verbose_name = "User Role"
         verbose_name_plural = "User Roles"
         unique_together = ['user', 'role']
@@ -114,6 +138,7 @@ class Booking(models.Model):
         return f"Booking {self.code} - {self.hotel.name}"
 
     class Meta:
+        db_table = 'booking'
         verbose_name = "Booking"
         verbose_name_plural = "Bookings"
 
@@ -136,6 +161,7 @@ class Visit(models.Model):
         return f"Visit {self.id} - {self.booking.code}"
 
     class Meta:
+        db_table = 'visit'
         verbose_name = "Visit"
         verbose_name_plural = "Visits"
 
@@ -151,6 +177,7 @@ class Criterion(models.Model):
         return self.name
 
     class Meta:
+        db_table = 'criterion'
         verbose_name = "Criterion"
         verbose_name_plural = "Criteria"
 
@@ -168,6 +195,7 @@ class CriterionAnswer(models.Model):
         return f"{self.criterion.name} - {self.visit.booking.code}"
 
     class Meta:
+        db_table = 'criterion_answer'
         verbose_name = "Criterion Answer"
         verbose_name_plural = "Criterion Answers"
 
@@ -183,6 +211,7 @@ class CriterionAnswerPhoto(models.Model):
         return f"Photo for {self.criterion_answer}"
 
     class Meta:
+        db_table = 'criterion_answer_photo'
         verbose_name = "Criterion Answer Photo"
         verbose_name_plural = "Criterion Answer Photos"
 
@@ -204,5 +233,6 @@ class Promocode(models.Model):
         return f"Promocode {self.code}"
 
     class Meta:
+        db_table = 'promocode'
         verbose_name = "Promocode"
         verbose_name_plural = "Promocodes"
