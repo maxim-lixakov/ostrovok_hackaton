@@ -6,9 +6,9 @@ from django.utils import timezone
 class UserProfile(models.Model):
     """User profile model for additional user data"""
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
-    phone = models.CharField(max_length=256)
+    phone = models.CharField(max_length=256, default="")
     dob = models.DateField(null=True, blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(default=timezone.now)
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
