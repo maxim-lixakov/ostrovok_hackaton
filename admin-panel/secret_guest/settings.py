@@ -124,6 +124,11 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Custom User model
 AUTH_USER_MODEL = "secret_guest_api.User"
 
+# Disable migration checking for apps that don't need migrations
+MIGRATION_MODULES = {
+    'secret_guest_api': None,
+}
+
 
 # CORS settings
 CORS_ALLOWED_ORIGINS = [
