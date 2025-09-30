@@ -126,7 +126,7 @@ AUTH_USER_MODEL = "secret_guest_api.User"
 
 # Disable migration checking for apps that don't need migrations
 MIGRATION_MODULES = {
-    'secret_guest_api': None,
+    "secret_guest_api": None,
 }
 
 
