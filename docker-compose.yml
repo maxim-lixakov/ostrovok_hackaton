@@ -14,8 +14,6 @@ services:
       timeout: 5s
       retries: 5
     restart: unless-stopped
-    ports:  # TODO: create .test file & rm this
-      - 5432:5432
 
   secret-guest:
     build:
