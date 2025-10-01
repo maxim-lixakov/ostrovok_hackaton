@@ -48,7 +48,7 @@ export default function EstimationPage() {
     try {
       setLoading(true)
 
-      const response = await fetch(`${API_BASE}/estimation/${estimationId}/`, {
+      const response = await fetch(`${API_BASE}/visits/${estimationId}/`, {
         headers: { ...authHeader() }
       })
 

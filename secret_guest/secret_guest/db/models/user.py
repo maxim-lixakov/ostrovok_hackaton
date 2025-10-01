@@ -27,15 +27,10 @@ class User(Base, TimestampMixin):
     is_staff: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     date_joined: Mapped[datetime] = mapped_column(
-        DateTime, nullable=False, default=datetime.utcnow
+        DateTime,
+        nullable=False,
+        default=datetime.utcnow,
     )
-
-    def __repr__(self) -> str:
-        return (
-            f"User(email={self.email}, password_hash={self.password_hash}, "
-            f"first_name={self.first_name}, last_name={self.last_name}, "
-            f"phone={self.phone}, dob={self.dob})"
-        )
 
 
 class UserRole(Base, TimestampMixin):

@@ -13,10 +13,7 @@ class VisitRepository(Repository[Visit]):
 
     async def get_all(self) -> list[dict]:
         stmt = select(Visit).options(
-            joinedload(Visit.booking)
-            .joinedload(Booking.hotel)
-            .joinedload(Hotel.city)
-            .joinedload(City.country),
+            joinedload(Visit.booking).joinedload(Booking.hotel).joinedload(Hotel.city).joinedload(City.country),
         )
         result = await self._session.execute(stmt)
         visits = result.scalars().all()
@@ -35,7 +32,7 @@ class VisitRepository(Repository[Visit]):
                     "checkOutDate": v.booking.until.strftime("%d.%m.%Y"),
                     "averageRating": float(hotel.rating) if hotel.rating else None,
                     "status": "completed",
-                    "estimationUrl": f"/estimation/{v.id}",
+                    "estimationUrl": f"/visits/{v.id}",
                 },
             )
         return formatted
@@ -45,11 +42,8 @@ class VisitRepository(Repository[Visit]):
             select(Visit)
             .where(Visit.id == visit_id)
             .options(
-                joinedload(Visit.booking)
-                .joinedload(Booking.hotel)
-                .joinedload(Hotel.city)
-                .joinedload(City.country),
-                joinedload(Visit.criteria_answers).joinedload(CriterionAnswer.photos),
+                joinedload(Visit.booking).joinedload(Booking.hotel).joinedload(Hotel.city).joinedload(City.country),
+                joinedload(Visit.criteria_answers).joinedload(CriterionAnswer.criterion),
             )
         )
         result = await self._session.execute(stmt)
@@ -63,16 +57,26 @@ class VisitRepository(Repository[Visit]):
         country = city.country
 
         fields = []
+        rates = []
         for answer in visit.criteria_answers:
+            ans_rate = answer.rate
             fields.append(
                 {
-                    "id": f"criterion_{answer.criterion_id}",
-                    "name": "Соответствие фото и описания",
-                    "rating": answer.rate or 0,
+                    "id": str(answer.criterion_id),
+                    "name": answer.criterion.name,
+                    "rating": ans_rate,
                     "comment": answer.comment,
-                    "additionalInfo": "Фото приложены",
                 },
             )
+            if ans_rate is not None:
+                rates.append(ans_rate)
+
+        rating = sum(rates) / len(rates)
+        recommendation = "not_recommended"
+        if rating > 4.5:
+            recommendation = "approved"
+        elif 3.5 < rating <= 4.5:
+            recommendation = "needs_improvement"
 
         return {
             "id": visit.id,
@@ -80,12 +84,7 @@ class VisitRepository(Repository[Visit]):
             "hotelLocation": f"{city.name}, {country.name}",
             "checkInDate": booking.since.strftime("%d.%m.%Y"),
             "checkOutDate": booking.until.strftime("%d.%m.%Y"),
-            "averageRating": float(hotel.rating) if hotel.rating else None,
+            "averageRating": round(rating, 2),
             "fields": fields,
-            "finalComment": (
-                "В целом отель хороший, но есть несколько моментов для улучшения. "
-                "Персонал отличный, номера чистые, но техническое состояние можно "
-                "улучшить. Рекомендую для деловых поездок."
-            ),
-            "recommendation": "approved",
+            "recommendation": recommendation,
         }

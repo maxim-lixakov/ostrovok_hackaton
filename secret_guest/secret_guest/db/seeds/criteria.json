@@ -1,362 +1,123 @@
 [
   {
     "name": "Соответствие фото и описания",
-    "description": "Насколько номер/общие зоны совпадают с фото и текстом на карточке. Доказательства: фото «как есть».",
-    "weight": 0.15,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": true,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Насколько номер/общие зоны совпадают с фото и текстом на карточке. Доказательства: фото «как есть»."
   },
   {
     "name": "Чистота номера при заезде",
-    "description": "Пыль, пятна, постель, запахи. Фото/видео.",
-    "weight": 0.20,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": true,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Пыль, пятна, постель, запахи. Фото/видео."
   },
   {
     "name": "Чистота санузла",
-    "description": "Плесень, налёт, расходники (мыло, бумага). Фото.",
-    "weight": 0.18,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": true,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Плесень, налёт, расходники (мыло, бумага). Фото."
   },
   {
     "name": "Техническое состояние номера",
-    "description": "Работоспособность замков, света, розеток, ТВ, кондиционера, холодильника. Список неисправностей.",
-    "weight": 0.12,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": true,
-    "is_active": true
+    "description": "Работоспособность замков, света, розеток, ТВ, кондиционера, холодильника. Список неисправностей."
   },
-  {
+    {
     "name": "Шум и звукоизоляция",
-    "description": "Уровень шума из коридора/улицы/соседей (субъективно; при возможности — дБ замер).",
-    "weight": 0.10,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": true,
-    "measurement_unit": "дБ",
-    "is_checklist": false,
-    "is_active": true
+    "description": "Уровень шума из коридора/улицы/соседей (субъективно; при возможности — дБ замер)."
   },
   {
     "name": "Кровать и постельные принадлежности",
-    "description": "Матрас, подушки, бельё (чистота/качество).",
-    "weight": 0.15,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Матрас, подушки, бельё (чистота/качество)."
   },
   {
     "name": "Температура и вентиляция",
-    "description": "Настраиваемость, стабильность температуры/сквозняки/запахи.",
-    "weight": 0.08,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": "°C",
-    "is_checklist": false,
-    "is_active": true
+    "description": "Настраиваемость, стабильность температуры/сквозняки/запахи."
   },
   {
     "name": "Освещение",
-    "description": "Достаточность/локальное освещение (рабочая зона, прикроватные), затемнение штор.",
-    "weight": 0.05,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Достаточность/локальное освещение (рабочая зона, прикроватные), затемнение штор."
   },
   {
     "name": "Интернет (Wi-Fi)",
-    "description": "Скорость (замер Mbps), стабильность, качество покрытия в номере/лобби.",
-    "weight": 0.08,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": true,
-    "measurement_unit": "Mbps",
-    "is_checklist": false,
-    "is_active": true
+    "description": "Скорость (замер Mbps), стабильность, качество покрытия в номере/лобби."
   },
   {
     "name": "Вода и сантехника",
-    "description": "Давление, температура, стабильность, отсутствие протечек/запахов.",
-    "weight": 0.10,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Давление, температура, стабильность, отсутствие протечек/запахов."
   },
   {
     "name": "Удобства в номере",
-    "description": "Чайник/кофе, сейф, утюг, фен, мини-бар, вода, халаты/тапочки. Чек-бокс наличия.",
-    "weight": 0.06,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": true,
-    "is_active": true
+    "description": "Чайник/кофе, сейф, утюг, фен, мини-бар, вода, халаты/тапочки. Чек-бокс наличия."
   },
   {
     "name": "Уборка во время проживания",
-    "description": "Частота/качество/соблюдение просьб «не беспокоить».",
-    "weight": 0.08,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Частота/качество/соблюдение просьб «не беспокоить»."
   },
   {
     "name": "Заселение (Check-in)",
-    "description": "Скорость, приветливость, информирование, соблюдение запроса по типу кровати/этажу. Время в минутах.",
-    "weight": 0.10,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": true,
-    "measurement_unit": "минуты",
-    "is_checklist": false,
-    "is_active": true
+    "description": "Скорость, приветливость, информирование, соблюдение запроса по типу кровати/этажу. Время в минутах."
   },
   {
     "name": "Выселение (Check-out)",
-    "description": "Скорость, корректность счёта/депозита. Время в минутах.",
-    "weight": 0.08,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": true,
-    "measurement_unit": "минуты",
-    "is_checklist": false,
-    "is_active": true
+    "description": "Скорость, корректность счёта/депозита. Время в минутах."
   },
   {
     "name": "Работа с запросами/проблемами",
-    "description": "Реакция на жалобу/поломку: время до ответа/решения, итог. Время в мин/час.",
-    "weight": 0.12,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": true,
-    "measurement_unit": "минуты",
-    "is_checklist": false,
-    "is_active": true
+    "description": "Реакция на жалобу/поломку: время до ответа/решения, итог. Время в мин/час."
   },
   {
     "name": "Персонал и сервис",
-    "description": "Доброжелательность, компетентность, язык, проактивность. Примеры.",
-    "weight": 0.15,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Доброжелательность, компетентность, язык, проактивность. Примеры."
   },
   {
     "name": "Завтрак/питание",
-    "description": "Вкус/разнообразие/свежесть/чистота зоны питания/время работы. Фото линии.",
-    "weight": 0.12,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": true,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Вкус/разнообразие/свежесть/чистота зоны питания/время работы. Фото линии."
   },
   {
     "name": "Общие зоны",
-    "description": "Лобби, коридоры, лифты: чистота/состояние/навигация.",
-    "weight": 0.08,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Лобби, коридоры, лифты: чистота/состояние/навигация."
   },
   {
     "name": "Безопасность",
-    "description": "Освещение вокруг, камеры, работа охраны/ресепшена 24/7, пожарные выходы/планы.",
-    "weight": 0.10,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Освещение вокруг, камеры, работа охраны/ресепшена 24/7, пожарные выходы/планы."
   },
   {
     "name": "Доступность для маломобильных",
-    "description": "Пандусы, лифты, ширина дверей, доступный номер/санузел. Чек-лист.",
-    "weight": 0.05,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": true,
-    "is_active": true
+    "description": "Пандусы, лифты, ширина дверей, доступный номер/санузел. Чек-лист."
   },
   {
     "name": "Локация и транспортная доступность",
-    "description": "Близость к транспорту/шум магистралей/удобство подходов.",
-    "weight": 0.08,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Близость к транспорту/шум магистралей/удобство подходов."
   },
   {
     "name": "Парковка",
-    "description": "Наличие/стоимость/безопасность/доступность места.",
-    "weight": 0.05,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Наличие/стоимость/безопасность/доступность места."
   },
   {
     "name": "SPA/фитнес/бассейн",
-    "description": "Наличие/состояние/чистота/работа оборудования/часы.",
-    "weight": 0.06,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Наличие/состояние/чистота/работа оборудования/часы."
   },
   {
     "name": "Бизнес-сервисы",
-    "description": "Коворкинг/переговорки/принтеры/розетки/тихие зоны.",
-    "weight": 0.05,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Коворкинг/переговорки/принтеры/розетки/тихие зоны."
   },
   {
     "name": "Политики и прозрачность",
-    "description": "Депозиты, доплаты, налоги, поздний чек-аут; соответствие обещанному.",
-    "weight": 0.08,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Депозиты, доплаты, налоги, поздний чек-аут; соответствие обещанному."
   },
   {
     "name": "Приватность",
-    "description": "Шумоизоляция двери, плотность штор, отсутствие «сюрпризов» (камера/детекторы с подсветкой), корректность входов горничных.",
-    "weight": 0.10,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Шумоизоляция двери, плотность штор, отсутствие «сюрпризов» (камера/детекторы с подсветкой), корректность входов горничных."
   },
   {
     "name": "Запахи",
-    "description": "В номере/санузле/коридорах (дым, канализация, химия).",
-    "weight": 0.08,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "В номере/санузле/коридорах (дым, канализация, химия)."
   },
   {
     "name": "Экология/устойчивость",
-    "description": "Раздельный сбор, смена полотенец по запросу, дозаторы вместо мини-бутылок. Чек-лист.",
-    "weight": 0.03,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": true,
-    "is_active": true
+    "description": "Раздельный сбор, смена полотенец по запросу, дозаторы вместо мини-бутылок. Чек-лист."
   },
   {
     "name": "Соотношение цена/качество",
-    "description": "Впечатление от набора услуг за уплаченную цену.",
-    "weight": 0.15,
-    "scale_min": 1,
-    "scale_max": 5,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Впечатление от набора услуг за уплаченную цену."
+
   },
   {
     "name": "Итоговая рекомендация",
-    "description": "Рекомендует ли секретный гость этот объект для Островка (показывать как «проверенный»/«нужны улучшения»/«не рекомендовать»). Три состояния + краткий комментарий.",
-    "weight": 0.25,
-    "scale_min": 1,
-    "scale_max": 3,
-    "requires_photo": false,
-    "requires_measurement": false,
-    "measurement_unit": null,
-    "is_checklist": false,
-    "is_active": true
+    "description": "Рекомендует ли секретный гость этот объект для Островка (показывать как «проверенный»/«нужны улучшения»/«не рекомендовать»). Три состояния + краткий комментарий."
   }
 ]
