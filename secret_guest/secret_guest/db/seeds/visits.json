@@ -1,6 +1,6 @@
 [
   {
-    "user_email": "guest@example.com",
+    "user_email": "alex.petrov@ostrovok.ru",
     "hotel_name": "Отель Вега Измайлово",
     "booking_code": "BK000001",
     "visit_date": "2025-01-15",
@@ -12,7 +12,7 @@
     "status": "completed"
   },
   {
-    "user_email": "manager@example.com",
+    "user_email": "elena.smirnova@ostrovok.ru",
     "hotel_name": "Radisson Blu Olympiyskiy Hotel",
     "visit_date": "2025-01-20",
     "purpose": "business",
@@ -24,7 +24,7 @@
     "status": "completed"
   },
   {
-    "user_email": "user@example.com",
+    "user_email": "ivanovdm@ostrovok.ru",
     "hotel_name": "Отель Птица-Синица",
     "visit_date": "2025-02-01",
     "purpose": "leisure",
@@ -36,7 +36,7 @@
     "status": "completed"
   },
   {
-    "user_email": "guest@example.com",
+    "user_email": "alex.petrov@ostrovok.ru",
     "hotel_name": "Отель Измайлово Бета",
     "visit_date": "2025-02-10",
     "purpose": "business",
@@ -48,7 +48,7 @@
     "status": "completed"
   },
   {
-    "user_email": "manager@example.com",
+    "user_email": "elena.smirnova@ostrovok.ru",
     "hotel_name": "Отель Москва Красносельская",
     "visit_date": "2025-02-15",
     "purpose": "business",
@@ -60,7 +60,7 @@
     "status": "completed"
   },
   {
-    "user_email": "user@example.com",
+    "user_email": "ivanovdm@ostrovok.ru",
     "hotel_name": "Апарт-отель Шерстон",
     "visit_date": "2025-02-20",
     "purpose": "leisure",
@@ -72,7 +72,7 @@
     "status": "completed"
   },
   {
-    "user_email": "guest@example.com",
+    "user_email": "alex.petrov@ostrovok.ru",
     "hotel_name": "Отель Эрмитаж",
     "visit_date": "2025-03-01",
     "purpose": "business",
@@ -84,7 +84,7 @@
     "status": "completed"
   },
   {
-    "user_email": "manager@example.com",
+    "user_email": "elena.smirnova@ostrovok.ru",
     "hotel_name": "Отель Palmira Art",
     "visit_date": "2025-03-05",
     "purpose": "business",
@@ -96,7 +96,7 @@
     "status": "completed"
   },
   {
-    "user_email": "user@example.com",
+    "user_email": "ivanovdm@ostrovok.ru",
     "hotel_name": "Отель Восход",
     "visit_date": "2025-03-10",
     "purpose": "leisure",
@@ -108,7 +108,7 @@
     "status": "completed"
   },
   {
-    "user_email": "guest@example.com",
+    "user_email": "alex.petrov@ostrovok.ru",
     "hotel_name": "Plaza Garden Moscow WTC Hotel",
     "visit_date": "2025-03-15",
     "purpose": "business",
