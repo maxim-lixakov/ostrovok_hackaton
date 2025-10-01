@@ -7,7 +7,7 @@
 
 | | | |
 |---|---|---|
-| ![Screenshot 1](https://drive.google.com/uc?export=view&id=1lXbRDUYrha2EhF1LVX1b_u5hgBTkUopi) | ![Screenshot 2](https://drive.google.com/file/d/1hOgfxhrRbWhLDl0u2UyrHZcku49_oyCX/view?usp=sharing) | ![Screenshot 3](https://drive.google.com/uc?export=view&id=1lXbRDUYrha2EhF1LVX1b_u5hgBTkUopi) |
+| ![Screenshot 1](https://drive.google.com/uc?export=view&id=1lXbRDUYrha2EhF1LVX1b_u5hgBTkUopi) | ![Screenshot 2](https://drive.google.com/file/d/1hOgfxhrRbWhLDl0u2UyrHZcku49_oyCX/view?usp=sharing) | ![Screenshot 3](https://drive.google.com/file/d/1ACPDPbN_4GZZ2PhzkW28SRdOz_arJCHx/view?usp=sharing) |
 
 ## Быстрый старт
 
