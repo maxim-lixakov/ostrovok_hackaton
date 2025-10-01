@@ -237,6 +237,10 @@ def booking_analytics_view(request):
                         if b[0] == 'cancelled')}</div>
                 </div>
             </div>
+            
+            <div class="back-link">
+                <a href="/admin/">← Назад к панели администратора</a>
+            </div>
 
             <div class="charts-grid">
                 <div class="chart-container">
@@ -455,10 +459,6 @@ def booking_analytics_view(request):
                     }}
                 }});
             </script>
-
-            <div class="back-link">
-                <a href="/admin/">← Назад к панели администратора</a>
-            </div>
         </body>
         </html>
         """

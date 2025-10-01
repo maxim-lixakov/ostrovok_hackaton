@@ -75,12 +75,12 @@ def admin_index(request):
             </div>
             <h2>Доступные разделы:</h2>
             <div class="model">
-                <a href="/admin/analytics/bookings/">📅 Аналитика бронирований</a>
-                <p>Статистика и тренды бронирований</p>
-            </div>
-            <div class="model">
                 <a href="/admin/analytics/hotels/">🏨 Аналитика отелей</a>
                 <p>Метрики производительности отелей</p>
+            </div>
+            <div class="model">
+                <a href="/admin/analytics/bookings/">📅 Аналитика бронирований</a>
+                <p>Статистика и тренды бронирований</p>
             </div>
             <div class="model">
                 <a href="/admin/analytics/users/">👥 Аналитика пользователей</a>
