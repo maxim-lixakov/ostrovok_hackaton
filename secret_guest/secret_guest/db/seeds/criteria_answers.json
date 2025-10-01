@@ -1,82 +1,62 @@
 [
   {
-    "user_email": "guest@example.com",
-    "hotel_name": "Отель Вега Измайлово",
-    "criterion_name": "Чистота номеров",
-    "rating": 9,
-    "comment": "Номер был очень чистый, уборка проводилась ежедневно",
-    "created_at": "2025-01-18T10:30:00Z"
+    "criterion_id": 1,
+    "visit_id": 1,
+    "rate": 4,
+    "comment": "Номер полностью соответствует фотографиям на сайте. Все детали интерьера, мебель и планировка точно как на карточке отеля.",
+    "measurement_value": null,
+    "measurement_unit": null,
+    "time_value": null,
+    "checklist_items": null,
+    "is_positive": null,
+    "evidence_photos": "[\"https://example.com/photo1.jpg\", \"https://example.com/photo2.jpg\"]"
   },
   {
-    "user_email": "guest@example.com",
-    "hotel_name": "Отель Вега Измайлово",
-    "criterion_name": "Качество сервиса",
-    "rating": 8,
-    "comment": "Персонал вежливый и отзывчивый",
-    "created_at": "2025-01-18T10:30:00Z"
+    "criterion_id": 2,
+    "visit_id": 1,
+    "rate": 5,
+    "comment": "Номер был идеально чистым при заезде. Никаких пятен, пыли или неприятных запахов. Постельное бельё свежее и аккуратно застелено.",
+    "measurement_value": null,
+    "measurement_unit": null,
+    "time_value": null,
+    "checklist_items": null,
+    "is_positive": null,
+    "evidence_photos": "[\"https://example.com/clean_room1.jpg\", \"https://example.com/clean_room2.jpg\"]"
   },
   {
-    "user_email": "guest@example.com",
-    "hotel_name": "Отель Вега Измайлово",
-    "criterion_name": "Состояние мебели",
-    "rating": 7,
-    "comment": "Мебель в хорошем состоянии, но есть небольшие потертости",
-    "created_at": "2025-01-18T10:30:00Z"
+    "criterion_id": 3,
+    "visit_id": 1,
+    "rate": 4,
+    "comment": "Санузел в отличном состоянии. Все расходники на месте, никаких следов плесени или налёта. Вода горячая, хорошее давление.",
+    "measurement_value": null,
+    "measurement_unit": null,
+    "time_value": null,
+    "checklist_items": null,
+    "is_positive": null,
+    "evidence_photos": "[\"https://example.com/bathroom1.jpg\"]"
   },
   {
-    "user_email": "guest@example.com",
-    "hotel_name": "Отель Вега Измайлово",
-    "criterion_name": "Шумность",
-    "rating": 6,
-    "comment": "Слышен шум с улицы, особенно в утренние часы",
-    "created_at": "2025-01-18T10:30:00Z"
+    "criterion_id": 4,
+    "visit_id": 1,
+    "rate": 3,
+    "comment": "Большинство техники работает нормально, но кондиционер шумит и не очень эффективно охлаждает. Остальное в порядке.",
+    "measurement_value": null,
+    "measurement_unit": null,
+    "time_value": null,
+    "checklist_items": "{\"работающие\": [\"свет\", \"розетки\", \"ТВ\", \"холодильник\"], \"неисправные\": [\"кондиционер - шум\"], \"частично\": [\"замки - туго открываются\"]}",
+    "is_positive": null,
+    "evidence_photos": null
   },
   {
-    "user_email": "guest@example.com",
-    "hotel_name": "Отель Вега Измайлово",
-    "criterion_name": "Качество завтрака",
-    "rating": 8,
-    "comment": "Завтрак разнообразный и вкусный",
-    "created_at": "2025-01-18T10:30:00Z"
-  },
-  {
-    "user_email": "manager@example.com",
-    "hotel_name": "Radisson Blu Olympiyskiy Hotel",
-    "criterion_name": "Чистота номеров",
-    "rating": 10,
-    "comment": "Идеальная чистота, все безупречно",
-    "created_at": "2025-01-22T14:20:00Z"
-  },
-  {
-    "user_email": "manager@example.com",
-    "hotel_name": "Radisson Blu Olympiyskiy Hotel",
-    "criterion_name": "Качество сервиса",
-    "rating": 9,
-    "comment": "Профессиональный сервис на высшем уровне",
-    "created_at": "2025-01-22T14:20:00Z"
-  },
-  {
-    "user_email": "manager@example.com",
-    "hotel_name": "Radisson Blu Olympiyskiy Hotel",
-    "criterion_name": "Состояние мебели",
-    "rating": 9,
-    "comment": "Мебель новая и в отличном состоянии",
-    "created_at": "2025-01-22T14:20:00Z"
-  },
-  {
-    "user_email": "manager@example.com",
-    "hotel_name": "Radisson Blu Olympiyskiy Hotel",
-    "criterion_name": "Шумность",
-    "rating": 8,
-    "comment": "Тихий номер, хорошая звукоизоляция",
-    "created_at": "2025-01-22T14:20:00Z"
-  },
-  {
-    "user_email": "manager@example.com",
-    "hotel_name": "Radisson Blu Olympiyskiy Hotel",
-    "criterion_name": "Качество завтрака",
-    "rating": 9,
-    "comment": "Отличный завтрак с широким выбором",
-    "created_at": "2025-01-22T14:20:00Z"
+    "criterion_id": 5,
+    "visit_id": 1,
+    "rate": 4,
+    "comment": "Хорошая звукоизоляция, слышны только шаги в коридоре. Уличный шум практически не проникает.",
+    "measurement_value": 35.0,
+    "measurement_unit": "дБ",
+    "time_value": null,
+    "checklist_items": null,
+    "is_positive": null,
+    "evidence_photos": null
   }
 ]
