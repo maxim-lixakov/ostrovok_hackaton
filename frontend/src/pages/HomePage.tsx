@@ -2,31 +2,26 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
-import { checkEligibility } from '../lib/api'
+import { me } from '../lib/api'
 
 export default function HomePage() {
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
 
   async function becomeGuest() {
-    setLoading(true)
+    setLoading(true);
     try {
-      const response = await checkEligibility()
-      if (response.eligible) {
-        navigate('/secret-guest')
+      await me();
+      navigate('/secret-guest');
+    } catch (err: unknown) {
+      const message = (err as Error).message.toLowerCase();
+      if (message.includes('forbidden')) {
+        navigate('/low-rating-guest', { state: { reasons: [], message: 'Forbidden' } });
       } else {
-        navigate('/low-rating-guest', { 
-          state: { 
-            reasons: response.reasons,
-            message: response.message 
-          } 
-        })
+        alert(message);
       }
-    } catch (error) {
-      console.error('Error checking eligibility:', error)
-      alert('Ошибка при проверке. Попробуйте позже.')
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
   }
 
@@ -36,27 +31,27 @@ export default function HomePage() {
         <div className="space-y-6">
           {/* Header */}
           <div className="text-center space-y-2">
-            <div 
+            <div
               className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4"
               style={{ backgroundColor: 'rgba(172, 239, 129, 0.1)' }}
             >
-              <svg 
-                className="w-8 h-8" 
-                fill="none" 
-                stroke="currentColor" 
+              <svg
+                className="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
                 viewBox="0 0 24 24"
                 style={{ color: 'rgb(25, 72, 196)' }}
               >
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
               </svg>
             </div>
-            <h1 
+            <h1
               className="text-3xl font-bold"
               style={{ color: 'rgb(25, 72, 196)' }}
             >
               Островок
             </h1>
-            <p 
+            <p
               className="text-lg"
               style={{ color: 'rgb(60, 100, 200)' }}
             >
@@ -67,39 +62,39 @@ export default function HomePage() {
           {/* Main Card */}
           <Card variant="elevated" className="text-center space-y-6">
             <div className="space-y-4">
-              <h2 
+              <h2
                 className="text-xl font-semibold"
                 style={{ color: 'rgb(25, 72, 196)' }}
               >
                 Станьте секретным гостем
               </h2>
-              <p 
+              <p
                 className="leading-relaxed"
                 style={{ color: 'rgb(60, 100, 200)' }}
               >
                 Помогайте улучшать качество отелей и получайте скидки или бесплатное проживание.
               </p>
             </div>
-            
+
             <div className="space-y-4">
-              <Button 
-                full 
+              <Button
+                full
                 size="lg"
-                onClick={becomeGuest} 
+                onClick={becomeGuest}
                 disabled={loading}
                 className="text-base font-semibold"
               >
                 {loading ? 'Проверяем...' : 'Стать секретным гостем'}
               </Button>
-              
-              <div 
+
+              <div
                 className="flex items-center justify-center space-x-4 text-sm"
                 style={{ color: 'rgb(100, 130, 220)' }}
               >
                 <div className="flex items-center space-x-1">
-                  <svg 
-                    className="w-4 h-4" 
-                    fill="currentColor" 
+                  <svg
+                    className="w-4 h-4"
+                    fill="currentColor"
                     viewBox="0 0 20 20"
                     style={{ color: 'rgb(25, 72, 196)' }}
                   >
@@ -108,9 +103,9 @@ export default function HomePage() {
                   <span>Бесплатно</span>
                 </div>
                 <div className="flex items-center space-x-1">
-                  <svg 
-                    className="w-4 h-4" 
-                    fill="currentColor" 
+                  <svg
+                    className="w-4 h-4"
+                    fill="currentColor"
                     viewBox="0 0 20 20"
                     style={{ color: 'rgb(25, 72, 196)' }}
                   >

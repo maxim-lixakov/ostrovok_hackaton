@@ -5,7 +5,7 @@ import { Card } from '../components/Card'
 export default function LowRatingGuestPage() {
   const location = useLocation()
   const navigate = useNavigate()
-  const { reasons = [], message = '' } = location.state || {}
+  const { reasons = [] } = location.state || {}
 
   const handleGoBack = () => {
     navigate('/')
@@ -20,7 +20,7 @@ export default function LowRatingGuestPage() {
             <h1 className="text-3xl font-bold text-text-primary">Островок</h1>
             <p className="text-text-secondary text-lg">Программа «Секретный гость»</p>
           </div>
-          
+
           <Card variant="elevated" className="space-y-6">
             <div className="text-center space-y-4">
               <div className="mx-auto w-20 h-20 bg-yellow-100 rounded-2xl flex items-center justify-center">
@@ -28,13 +28,13 @@ export default function LowRatingGuestPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
                 </svg>
               </div>
-              
+
               <div className="space-y-3">
                 <h2 className="text-2xl font-bold text-text-primary">
                   Пока не подходите
                 </h2>
                 <p className="text-text-secondary leading-relaxed">
-                  {message || 'К сожалению, вы пока не подходите для участия в программе'}
+                  К сожалению, вы пока не подходите для участия в программе. Завершите как минимум 5 бронирований.
                 </p>
               </div>
             </div>
@@ -58,10 +58,12 @@ export default function LowRatingGuestPage() {
               </div>
             )}
 
-            <div className="space-y-3">
-              <Button variant="outline" size="md" onClick={handleGoBack}>
-                Вернуться на главную
-              </Button>
+            <div className="text-center">
+              <div className="space-y-3">
+                <Button variant="outline" size="md" onClick={handleGoBack}>
+                  Вернуться на главную
+                </Button>
+              </div>
             </div>
           </Card>
 

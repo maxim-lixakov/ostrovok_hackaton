@@ -2,12 +2,13 @@ import logging
 
 from fastapi import APIRouter, Depends, Query
 
+from secret_guest.server.middlewares.auth import RoleJWTBearer
 from secret_guest.server.services.unit_of_work import UnitOfWork
 
 logger = logging.getLogger(__name__)
 
 
-router = APIRouter(tags=["Cities"])
+router = APIRouter(tags=["Cities"], dependencies=[Depends(RoleJWTBearer(allowed_roles=["manager", "secret_guest"]))])
 
 
 @router.get("/cities/")

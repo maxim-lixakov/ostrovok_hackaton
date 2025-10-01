@@ -11,7 +11,7 @@ class ReadPromocodeSchema(BaseModel):
     discount: int = Field(validation_alias="discount_rate")
     isUsed: bool = False
 
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True, populate_by_name=True)
 
 
 class PromocodeListSchema(BaseModel):

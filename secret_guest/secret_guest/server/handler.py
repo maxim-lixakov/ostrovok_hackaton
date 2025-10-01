@@ -1,3 +1,4 @@
+from async_fastapi_jwt_auth.exceptions import AuthJWTException
 from fastapi import HTTPException, Request, status
 from fastapi.responses import JSONResponse
 
@@ -42,3 +43,7 @@ def http_exception_handler(request: Request, exc: HTTPException):
         status_code=exc.status_code,
         content={"message": str(exc.detail)},
     )
+
+
+def authjwt_exception_handler(request: Request, exc: AuthJWTException):
+    return JSONResponse(status_code=exc.status_code, content={"message": exc.message})

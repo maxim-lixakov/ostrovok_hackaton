@@ -1,7 +1,7 @@
 from datetime import date, datetime
 
 from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from secret_guest.db.mixins import TimestampMixin
 from secret_guest.db.models.base import Base
@@ -45,6 +45,8 @@ class UserRole(Base, TimestampMixin):
         ForeignKey("role.id", ondelete="CASCADE"),
         primary_key=True,
     )
+
+    role = relationship("Role")
 
     def __repr__(self) -> str:
         return f"UserRole(user_id={self.user_id}, role_id={self.role_id})"

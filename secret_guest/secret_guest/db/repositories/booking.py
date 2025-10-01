@@ -1,5 +1,6 @@
 from typing import Any
 
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from secret_guest.db.models import Booking
@@ -22,3 +23,9 @@ class BookingRepository(Repository[Booking]):
             raise NotFoundError("Booking not found")
 
         return booking
+
+    async def get_user_bookings(self, user_id: int) -> list[Booking]:
+        result = await self._session.scalars(
+            select(self._model).where(self._model.user_id == user_id).order_by(self._model.since),
+        )
+        return result.all()

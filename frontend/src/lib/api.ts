@@ -4,27 +4,21 @@ export type LoginRequest = {
 }
 
 export type LoginResponse = {
-  token: string
-  user: {
-    id: number
-    email: string
-    first_name?: string
-    last_name?: string
-  }
+  access_token: string
+  token_type: string
+  expires_in: number
 }
 
 export type MeResponse = {
-  user: {
-    id: number
-    email: string
-    first_name?: string
-    last_name?: string
-  }
-  profile: {
-    ostrovok_rating: number
-    booking_count: number
-    is_secret_guest: boolean
-  }
+  id: number;
+  firstName: string;
+  lastName: string;
+  middleName: string;
+  email: string;
+  phone: string;
+  dateOfBirth: string;
+  registrationDate: string;
+  secretGuestStatus: string;
 }
 
 export type EligibilityResponse = {
@@ -50,7 +44,6 @@ function authHeader() {
 
 export async function login(body: LoginRequest): Promise<LoginResponse> {
   console.log('Attempting login to:', `${API_BASE}/auth/login/`)
-  console.log('Request body:', body)
 
   const res = await fetch(`${API_BASE}/auth/login/`, {
     method: 'POST',
@@ -68,47 +61,30 @@ export async function login(body: LoginRequest): Promise<LoginResponse> {
   }
 
   const response = await res.json()
-  console.log('Login successful:', response)
   // Store token for future requests
-  localStorage.setItem('auth_token', response.token)
+  localStorage.setItem('auth_token', response.access_token)
   return response
 }
 
 export async function me(): Promise<MeResponse> {
-  const res = await fetch(`${API_BASE}/auth/me/`, {
+  const res = await fetch(`${API_BASE}/profile/`, {
     headers: { ...authHeader() }
-  })
-
-  if (!res.ok) throw new Error('Unauthorized')
-  return res.json()
-}
-
-export async function checkEligibility(): Promise<EligibilityResponse> {
-  const res = await fetch(`${API_BASE}/check-eligibility/`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...authHeader() }
-  })
+  });
 
   if (!res.ok) {
-    const text = await res.text()
-    throw new Error(text || 'Failed to check eligibility')
+    let message = res.statusText;
+    try {
+      const data = await res.json();
+      if (data?.detail) message = data.detail;
+      else if (data?.message) message = data.message;
+    } catch {
+      // ignore
+    }
+
+    throw new Error(message); // 403, 401 или другие ошибки
   }
 
-  return res.json()
-}
-
-export async function applySecretGuest(): Promise<ApplicationResponse> {
-  const res = await fetch(`${API_BASE}/apply-secret-guest/`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...authHeader() }
-  })
-
-  if (!res.ok) {
-    const text = await res.text()
-    throw new Error(text || 'Failed to apply for secret guest')
-  }
-
-  return res.json()
+  return res.json();
 }
 
 export async function getHotels() {

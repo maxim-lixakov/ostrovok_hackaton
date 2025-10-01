@@ -6,7 +6,7 @@ const AUTH_DISABLED = (import.meta.env.VITE_AUTH_DISABLED === 'true')
 /**
  * Возвращает true, если:
  *  - авторизация отключена через VITE_AUTH_DISABLED=true
- *  - либо в localStorage есть валидный токен, подтверждённый /auth/me
+ *  - либо в localStorage есть валидный токен, подтверждённый /profile
  */
 export async function isAuthenticated(): Promise<boolean> {
   if (AUTH_DISABLED) return true
