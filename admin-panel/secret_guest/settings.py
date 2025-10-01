@@ -34,11 +34,11 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "csp.middleware.CSPMiddleware",
     "secret_guest.middleware.HealthCheckMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
-    "csp.middleware.CSPMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -206,8 +206,17 @@ CSP_DEFAULT_SRC = ("'self'",)
 CSP_SCRIPT_SRC = (
     "'self'",
     "'unsafe-inline'",
+    "'unsafe-eval'",
     "https://cdn.jsdelivr.net",
     "https://cdnjs.cloudflare.com",
+    "https://telegram.org",
+)
+CSP_SCRIPT_SRC_ELEM = (
+    "'self'",
+    "'unsafe-inline'",
+    "https://cdn.jsdelivr.net",
+    "https://cdnjs.cloudflare.com",
+    "https://telegram.org",
 )
 CSP_STYLE_SRC = (
     "'self'",
@@ -228,3 +237,6 @@ CSP_FONT_SRC = (
 )
 CSP_CONNECT_SRC = ("'self'",)
 CSP_FRAME_SRC = ("'self'",)
+
+# CSP reporting (optional, for debugging)
+CSP_REPORT_ONLY = DEBUG
