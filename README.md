@@ -6,9 +6,13 @@
 - [Развернутый сервис](https://mtsetl.ru/)
 - [Telegram App](https://t.me/ostrovok_secret_guest_bot)
 
-| | | |
-|---|---|---|
-| ![Screenshot 1](https://drive.google.com/uc?export=view&id=1lXbRDUYrha2EhF1LVX1b_u5hgBTkUopi) | ![Screenshot 2](https://drive.google.com/uc?export=view&id=1hOgfxhrRbWhLDl0u2UyrHZcku49_oyCX) | ![Screenshot 3](https://drive.google.com/uc?export=view&id=18DiFehzQ89OakayNb1VpPAWz-jWSMKkG) |
+<table>
+  <tr>
+    <td><img src="https://drive.google.com/uc?export=view&id=1lXbRDUYrha2EhF1LVX1b_u5hgBTkUopi" height="400"></td>
+    <td><img src="https://drive.google.com/uc?export=view&id=1hOgfxhrRbWhLDl0u2UyrHZcku49_oyCX" height="400"></td>
+    <td><img src="https://drive.google.com/uc?export=view&id=18DiFehzQ89OakayNb1VpPAWz-jWSMKkG" height="400"></td>
+  </tr>
+</table>
 
 
 ## Быстрый старт
