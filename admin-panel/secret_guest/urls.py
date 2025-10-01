@@ -9,9 +9,9 @@ from django.views.decorators.gzip import gzip_page
 from django.views.decorators.http import require_http_methods
 
 from secret_guest_api.views import admin_index, simple_analytics_view
-from secret_guest_api.hotel_analytics import hotel_analytics_view
-from secret_guest_api.users_analytics import users_analytics_view
-from secret_guest_api.booking_analytics import booking_analytics_view
+from secret_guest_api.analytics.hotel_analytics import hotel_analytics_view
+from secret_guest_api.analytics.users_analytics import users_analytics_view
+from secret_guest_api.analytics.booking_analytics import booking_analytics_view
 
 from .csrf import csrf_token_view
 
