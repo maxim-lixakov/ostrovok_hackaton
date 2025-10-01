@@ -5,7 +5,7 @@ class ReadCriterionAnswerSchema(BaseModel):
     id: int
     criterion_id: int
     visit_id: int
-    rate: int | None = None  # TODO: think here & fix all optional fields
+    rate: int | None = None
     comment: str
 
     model_config = ConfigDict(from_attributes=True)

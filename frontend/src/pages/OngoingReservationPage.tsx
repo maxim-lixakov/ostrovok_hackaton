@@ -190,8 +190,6 @@ export default function OngoingReservationPage() {
   const [loading, setLoading] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [estimationFields, setEstimationFields] = useState<EstimationField[]>([])
-  const [finalRecommendation, setFinalRecommendation] = useState<'approved' | 'needs_improvement' | 'not_recommended'>('approved')
-  const [finalComment, setFinalComment] = useState('')
   const [showSuccessPopup, setShowSuccessPopup] = useState(false)
 
   useEffect(() => {
@@ -269,7 +267,7 @@ export default function OngoingReservationPage() {
   const handleSubmitEstimation = async () => {
     try {
       setSubmitting(true)
-      const response = await fetch(`${API_BASE}/estimation/submit/`, {
+      const response = await fetch(`${API_BASE}/visits/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -278,8 +276,6 @@ export default function OngoingReservationPage() {
         body: JSON.stringify({
           reservationId: id,
           fields: estimationFields,
-          finalRecommendation,
-          finalComment
         })
       })
 
@@ -544,74 +540,6 @@ export default function OngoingReservationPage() {
               </Card>
             ))}
           </div>
-
-          {/* Final Recommendation */}
-          <Card variant="elevated" className="space-y-4">
-            <h3 className="text-lg font-semibold text-text-primary">Итоговая рекомендация</h3>
-
-            <div>
-              <label className="block text-sm font-medium text-text-primary mb-2">
-                Рекомендация: (Текущий выбор: {finalRecommendation})
-              </label>
-              <div className="space-y-2">
-                <label className="flex items-center cursor-pointer">
-                  <input
-                    type="radio"
-                    name="recommendation"
-                    value="approved"
-                    checked={finalRecommendation === 'approved'}
-                    onChange={(e) => {
-                      console.log('Radio button changed to:', e.target.value)
-                      setFinalRecommendation(e.target.value as 'approved' | 'needs_improvement' | 'not_recommended')
-                    }}
-                    className="mr-3 w-4 h-4 text-brand focus:ring-brand cursor-pointer"
-                  />
-                  <span className="text-sm text-text-primary">Рекомендую</span>
-                </label>
-                <label className="flex items-center cursor-pointer">
-                  <input
-                    type="radio"
-                    name="recommendation"
-                    value="needs_improvement"
-                    checked={finalRecommendation === 'needs_improvement'}
-                    onChange={(e) => {
-                      console.log('Radio button changed to:', e.target.value)
-                      setFinalRecommendation(e.target.value as 'approved' | 'needs_improvement' | 'not_recommended')
-                    }}
-                    className="mr-3 w-4 h-4 text-brand focus:ring-brand cursor-pointer"
-                  />
-                  <span className="text-sm text-text-primary">Нужны улучшения</span>
-                </label>
-                <label className="flex items-center cursor-pointer">
-                  <input
-                    type="radio"
-                    name="recommendation"
-                    value="not_recommended"
-                    checked={finalRecommendation === 'not_recommended'}
-                    onChange={(e) => {
-                      console.log('Radio button changed to:', e.target.value)
-                      setFinalRecommendation(e.target.value as 'approved' | 'needs_improvement' | 'not_recommended')
-                    }}
-                    className="mr-3 w-4 h-4 text-brand focus:ring-brand cursor-pointer"
-                  />
-                  <span className="text-sm text-text-primary">Не рекомендую</span>
-                </label>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-text-primary mb-2">
-                Итоговый комментарий:
-              </label>
-              <textarea
-                value={finalComment}
-                onChange={(e) => setFinalComment(e.target.value)}
-                placeholder="Краткий комментарий к вашей рекомендации..."
-                rows={3}
-                className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand"
-              />
-            </div>
-          </Card>
 
           {/* Submit Button */}
           <Button

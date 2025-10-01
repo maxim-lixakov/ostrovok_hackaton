@@ -1,8 +1,10 @@
 import logging
+from datetime import date, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException
 
 from secret_guest.schemas.v1.visit import (
+    CreateVisitSchema,
     VisitDetailSchema,
 )
 from secret_guest.server.services.unit_of_work import UnitOfWork
@@ -21,7 +23,7 @@ async def get_visits(
     return visits
 
 
-@router.get("/estimation/{visit_id}/", response_model=VisitDetailSchema)
+@router.get("/visits/{visit_id}/", response_model=VisitDetailSchema)
 async def get_visit(
     visit_id: int,
     unit_of_work: UnitOfWork = Depends(UnitOfWork),
@@ -30,3 +32,39 @@ async def get_visit(
     if not visit:
         raise HTTPException(status_code=404, detail="Visit not found")
     return VisitDetailSchema(**visit)
+
+
+@router.post("/visits/")
+async def post_visit(
+    visit: CreateVisitSchema,
+    unit_of_work: UnitOfWork = Depends(UnitOfWork),
+):
+    async with unit_of_work:
+        new_visit = await unit_of_work.visit._create(
+            {
+                "booking_id": visit.reservationId,
+                "status": "completed",
+            },
+        )
+        for field in visit.fields:
+            criterion = await unit_of_work.criterion.get_by_name(field.name)
+            if criterion:
+                await unit_of_work.criterion_answer._create(
+                    {
+                        "criterion_id": criterion.id,
+                        "visit_id": new_visit.id,
+                        "rate": field.rating,
+                        "comment": field.comment or "",
+                    },
+                )
+
+        await unit_of_work.promocode._create(
+            {
+                "code": f"SECRET2024_{new_visit.id}",
+                "description": "Бонус за подробный отчет об отеле",
+                "expiration_date": date.today() + timedelta(days=90),
+                "discount_rate": 10,
+            },
+        )
+
+    return {"success": True, "visit_id": new_visit.id}

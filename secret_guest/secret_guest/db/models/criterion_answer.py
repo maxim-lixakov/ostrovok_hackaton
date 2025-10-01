@@ -1,4 +1,4 @@
-from sqlalchemy import Boolean, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from secret_guest.db.mixins import TimestampMixin
@@ -13,19 +13,7 @@ class CriterionAnswer(Base, TimestampMixin):
     )
     visit_id: Mapped[int] = mapped_column(ForeignKey("visit.id"), nullable=False)
     rate: Mapped[int] = mapped_column(Integer, nullable=True)
-    comment: Mapped[str] = mapped_column(Text, nullable=True)
-    measurement_value: Mapped[float] = mapped_column(Float, nullable=True)
-    measurement_unit: Mapped[str] = mapped_column(String(50), nullable=True)
-    time_value: Mapped[int] = mapped_column(Integer, nullable=True)  # Time in minutes
-    checklist_items: Mapped[str] = mapped_column(
-        Text, nullable=True
-    )  # JSON string for checklist
-    is_positive: Mapped[bool] = mapped_column(
-        Boolean, nullable=True
-    )  # For yes/no questions
-    evidence_photos: Mapped[str] = mapped_column(
-        Text, nullable=True
-    )  # JSON string of photo URLs
+    comment: Mapped[str] = mapped_column(Text)
 
     visit = relationship("Visit", back_populates="criteria_answers", uselist=False)
     photos = relationship(
@@ -33,6 +21,7 @@ class CriterionAnswer(Base, TimestampMixin):
         back_populates="criterion_answer",
         cascade="all, delete-orphan",
     )
+    criterion = relationship("Criterion")
 
     def __repr__(self) -> str:
         return (

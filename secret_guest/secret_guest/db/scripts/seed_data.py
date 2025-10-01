@@ -151,17 +151,12 @@ async def seed_criteria(session: AsyncSession):
         criterion_data = {
             "name": c["name"],
             "description": c.get("description"),
-            "weight": c.get("weight", 1.0),
-            "scale_min": c.get("scale_min", 1),
-            "scale_max": c.get("scale_max", 5),
-            "requires_photo": c.get("requires_photo", False),
-            "requires_measurement": c.get("requires_measurement", False),
-            "measurement_unit": c.get("measurement_unit"),
-            "is_checklist": c.get("is_checklist", False),
-            "is_active": c.get("is_active", True),
         }
         _, created = await get_or_create(
-            session, Criterion, name=c["name"], defaults=criterion_data
+            session,
+            Criterion,
+            name=c["name"],
+            defaults=criterion_data,
         )
         if created:
             logging.info("Created criteria: %s", c["name"])
@@ -177,7 +172,10 @@ async def seed_promocodes(session: AsyncSession):
             "discount_rate": p["discount_percent"],
         }
         _, created = await get_or_create(
-            session, Promocode, code=p["code"], defaults=promocode_data
+            session,
+            Promocode,
+            code=p["code"],
+            defaults=promocode_data,
         )
         if created:
             logging.info("Created promocode: %s", p["code"])
@@ -213,7 +211,7 @@ async def seed_bookings(session: AsyncSession):
         hotel = hotel
 
         # Generate a unique booking code
-        booking_code = f"BK{i+1:06d}"
+        booking_code = f"BK{i + 1:06d}"
 
         _, created = await get_or_create(
             session,
@@ -265,12 +263,6 @@ async def seed_criteria_answers(session: AsyncSession):
         answer_data = {
             "rate": r.get("rate"),
             "comment": r.get("comment"),
-            "measurement_value": r.get("measurement_value"),
-            "measurement_unit": r.get("measurement_unit"),
-            "time_value": r.get("time_value"),
-            "checklist_items": r.get("checklist_items"),
-            "is_positive": r.get("is_positive"),
-            "evidence_photos": r.get("evidence_photos"),
         }
 
         criterion_answer, criterion_answer_created = await get_or_create(
@@ -314,24 +306,23 @@ async def main():
     )
 
     async with SessionLocal() as session:
+        result = await session.execute(select(User).limit(1))
+        user_exists = result.scalar_one_or_none() is not None
+        if user_exists:
+            logging.info("Database already seeded, skipping...")
+            return
+
+        logging.info("Starting database seeding...")
+
         await seed_roles(session)
-        await session.flush()
         await seed_users(session)
-        await session.flush()
         await seed_countries(session)
-        await session.flush()
         await seed_cities(session)
-        await session.flush()
         await seed_hotels(session)
-        await session.flush()
         await seed_criteria(session)
-        await session.flush()
         await seed_promocodes(session)
-        await session.flush()
         await seed_bookings(session)
-        await session.flush()
         await seed_visits(session)
-        await session.flush()
         await seed_criteria_answers(session)
         await session.commit()
 
