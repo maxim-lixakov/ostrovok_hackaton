@@ -53,18 +53,19 @@ docker compose --profile production up --build
 - `SECRET_GUEST__DATABASE__URL` (по умолчанию `postgresql+asyncpg://secret_guest:your_secure_password_here@db:5432/secret_guest`)
 
 # Конфигурация Django
-`TZ` (по умолчанию `Europe/Moscow`)
-`SECRET_KEY` (по умолчанию `your_django_secret_key_here_change_this_in_production`)
-`DEBUG` (по умолчанию `False`)
-`ALLOWED_HOSTS` (по умолчанию `localhost,127.0.0.1,example.com,www.example.com,your_server_ip`)
+`TZ` (таймзона, по умолчанию `Europe/Moscow`)
+`SECRET_KEY` (секретный ключ Django, по умолчанию `your_django_secret_key_here_change_this_in_production`)
+`DEBUG` (дебаг режим для разработки, по умолчанию `False`)
+`ALLOWED_HOSTS` (разрешенный хосты для работы CORS, по умолчанию `localhost,127.0.0.1,example.com,www.example.com,your_server_ip`)
 
-## Маршруты/доступ
+## Маршруты
 
 - / — UI (React frontend) - http://localhost:8080
 - /admin — Админ панель с аналитикой - http://localhost:8001/admin
 - /api/ — FastAPI endpoints - http://localhost:8000/api/v1
-- /health — endpoint для проверки "здоровья" сервиса
-- **Database:** PostgreSQL with existing data from FastAPI backend
+- /health — endpoint для проверки "здоровья" сервиса - (http://localhost:8080/health, http://localhost:8001/health/) 
+
+## Важные замечания
 
 ## Структура проекта
 
@@ -73,11 +74,15 @@ docker compose --profile production up --build
 - `admin-panel/` - Django Админ панель с аналитикой и дашбордами для менеджеров Островка
 - `telegram-bot/` - Telegram бот (не работает локально без токена)
 
-
-## Важные замечания
-
 ### Telegram Bot
 Telegram бот не будет работать при локальном развертывании, так как отсутствует токен бота в переменных окружения
+
+### Порты сервисов:
+- **Frontend**: 8080 (React приложение)
+- **FastAPI Backend**: 8000 (основной API)
+- **Django Admin**: 8001 (админ панель с аналитикой)
+- **PostgreSQL**: 5432 (база данных)
+- **Nginx**: 80/443 (прокси и SSL)
 
 ### Порты сервисов:
 - **Frontend**: 8080 (React приложение)
