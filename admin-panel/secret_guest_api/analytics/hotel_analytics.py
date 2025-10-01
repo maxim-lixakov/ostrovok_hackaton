@@ -198,6 +198,9 @@ def hotel_analytics_view(request):
                     <button type="button" id="downloadBtn" class="download-btn">
                         📥 Скачать данные (JSON)
                     </button>
+                    <button type="button" id="downloadExcelBtn" class="download-btn">
+                        📊 Скачать данные (Excel)
+                    </button>
                 </div>
             </form>
         </div>
@@ -320,6 +323,40 @@ def hotel_analytics_view(request):
                     btn.disabled = false;
                     btn.textContent = originalText;
                 }}, 1000);
+            }});
+
+            document.getElementById('downloadExcelBtn').addEventListener(
+                'click', function() {{
+                const btn = this;
+                const originalText = btn.textContent;
+
+                // Disable button and show loading
+                btn.disabled = true;
+                btn.textContent = '⏳ Загрузка...';
+
+                // Get current filter values
+                const form = document.getElementById('filterForm');
+                const formData = new FormData(form);
+                const params = new URLSearchParams(formData);
+
+                // Create download URL
+                const downloadUrl = '/admin/analytics/hotels/export/excel/?' +
+                    params.toString();
+
+                // Create temporary link and trigger download
+                const link = document.createElement('a');
+                link.href = downloadUrl;
+                const dateStr = new Date().toISOString().split('T')[0];
+                link.download = 'hotels_analytics_' + dateStr + '.xlsx';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // Re-enable button
+                setTimeout(() => {{
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                }}, 2000);
             }});
         </script>
     """

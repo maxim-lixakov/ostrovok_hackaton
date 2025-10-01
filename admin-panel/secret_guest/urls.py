@@ -9,6 +9,7 @@ from django.views.decorators.gzip import gzip_page
 from django.views.decorators.http import require_http_methods
 
 from secret_guest_api.analytics.booking_analytics import booking_analytics_view
+from secret_guest_api.analytics.excel_export import hotel_analytics_export_excel
 from secret_guest_api.analytics.hotel_analytics import (
     hotel_analytics_export_json,
     hotel_analytics_view,
@@ -50,6 +51,11 @@ urlpatterns = [
         "admin/analytics/hotels/export/",
         hotel_analytics_export_json,
         name="analytics_hotels_export",
+    ),
+    path(
+        "admin/analytics/hotels/export/excel/",
+        hotel_analytics_export_excel,
+        name="analytics_hotels_export_excel",
     ),
     path(
         "admin/analytics/users/",

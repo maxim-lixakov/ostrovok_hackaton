@@ -11,3 +11,4 @@ celery==5.3.4
 whitenoise==6.6.0
 django-grappelli==2.15.7
 django-csp==3.7
+openpyxl==3.1.2
