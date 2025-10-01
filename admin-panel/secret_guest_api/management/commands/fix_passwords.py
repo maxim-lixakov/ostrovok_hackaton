@@ -21,9 +21,7 @@ class Command(BaseCommand):
                     "guest@example.com",
                 ],
             )
-            self.stdout.write(
-                "Updated guest@example.com password"
-            )
+            self.stdout.write("Updated guest@example.com password")
 
             # Update manager user
             cursor.execute(
@@ -33,9 +31,7 @@ class Command(BaseCommand):
                     "manager@example.com",
                 ],
             )
-            self.stdout.write(
-                "Updated manager@example.com password"
-            )
+            self.stdout.write("Updated manager@example.com password")
 
             # Update regular user
             cursor.execute(
@@ -45,9 +41,7 @@ class Command(BaseCommand):
                     "user@example.com",
                 ],
             )
-            self.stdout.write(
-                "Updated user@example.com password"
-            )
+            self.stdout.write("Updated user@example.com password")
 
         self.stdout.write(
             self.style.SUCCESS(

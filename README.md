@@ -16,6 +16,7 @@ cp .env.example .env
 docker compose up --build
 # открыть http://localhost:8080 (frontend)
 # открыть http://localhost:8001/admin (admin panel)
+# либо открыть http://localhost (frontend) и http://localhost/admin (admin panel), так как в проекте настроен nginx
 ```
 
 ### Production (с Telegram ботом)
@@ -23,22 +24,6 @@ docker compose up --build
 ```bash
 # Запуск всех сервисов включая Telegram бота
 docker compose --profile production up --build
-
-# Или запуск только Telegram бота
-docker compose up -d telegram-bot
-```
-
-### Команды для управления Telegram ботом
-
-```bash
-# Запуск только Telegram бота (для production)
-docker compose up -d telegram-bot
-
-# Остановка Telegram бота
-docker compose stop telegram-bot
-
-# Просмотр логов Telegram бота
-docker compose logs telegram-bot
 ```
 
 ## Зависимости и переменные окружения
@@ -46,60 +31,57 @@ docker compose logs telegram-bot
 Рекомендованные ресурсы:
 - 2 CPU cores
 - 4GB RAM
-- PostgreSQL 16 (в docker-compose.yml как db)
-- Redis (опционально)
+- PostgreSQL 16 
 
-Переменные окружения:
-- APP_PORT (по умолчанию 8080)
-- DB_URL (пример: postgres://secret_guest:your_secure_password_here@db:5432/secret_guest)
-- SECRET_KEY (Django secret key)
-- DEBUG (по умолчанию True)
+Настройка UI:
+- `VITE_API_BASE_URL` (по умолчанию `http://localhost:8000/api/v1`) - Базовый URL-адрес серверного API
+- `VITE_APP_BASE` (по умолчанию `/`) - Необязательно: если вы размещаете сервер по другому пути, установите базовый для маршрутизатора, например, /app
+- `VITE_AUTH_DISABLED` (по умолчанию `true`, для разработки используйте `false`) - Переключатель: отключите проверку авторизации и разрешите любому пользователю авторизоваться в UI 
+true  -> фронт НЕ вызывает /auth/login, пускает всех, false -> нормальная авторизация
+
+Настройка Telegram-бота:
+- `TELEGRAM_BOT_TOKEN` (ваш токен телеграм бота, для локального запуска надо создать нового бота в телеграмме и положить сюда токен, иначе локально не заработает)
+- `WEB_APP_URL` (ссылка на развернутый сервис, по умолчанию `http://localhost:8080`)
+
+Конфигурация базы данных:
+- `POSTGRES_DB` (по умолчанию `secret_guest`)
+- `POSTGRES_USER` (по умолчанию `secret_guest`)
+- `POSTGRES_PASSWORD` (по умолчанию `your_secure_password_here`)
+- `SECRET_GUEST__DATABASE__URL` (по умолчанию `postgresql+asyncpg://secret_guest:your_secure_password_here@db:5432/secret_guest`)
+
+Конфигурация Django:
+- `TZ` (таймзона, по умолчанию `Europe/Moscow`)
+- `SECRET_KEY` (секретный ключ Django, по умолчанию `your_django_secret_key_here_change_this_in_production`)
+- `DEBUG` (дебаг режим для разработки, по умолчанию `False`)
+- `ALLOWED_HOSTS` (разрешенный хосты для работы CORS, по умолчанию `localhost,127.0.0.1,example.com,www.example.com,your_server_ip`)
 
 ## Сидирование
 
+Тестовые данные находятся внутри проекта `secret_guest/secret_guest/db/seeds` и заполнение базы данными происходит
+при старте контейнера с бэкендом - `secret_guest/secret_guest/db/scripts`.
+
 ```bash
-# создаем таблицы/данные
-docker compose exec secret-guest python -m secret_guest.db.migrations
-docker compose exec admin-panel python manage.py migrate
+# если сервис был запущен до этого
+docker compose down -v
+# стартанет контейнер и запустить процесс по заполнению тестовых данных
+docker compose up -d --build
 ```
 
-## Маршруты/доступ
+## Маршруты
 
 - / — UI (React frontend) - http://localhost:8080
-- /admin — Django Admin Panel с аналитикой - http://localhost:8001/admin
-- /health — 200 OK, JSON { "status": "ok" }
+- /admin — Админ панель с аналитикой - http://localhost:8001/admin
 - /api/ — FastAPI endpoints - http://localhost:8000/api/v1
-- **Admin Panel Credentials:**
-  - Email: `guest@example.com` / Password: `guest123`
-  - Email: `manager@example.com` / Password: `manager123`
-  - Email: `user@example.com` / Password: `user123`
-- **Database:** PostgreSQL with existing data from FastAPI backend
+- /health — endpoint для проверки "здоровья" сервиса - (http://localhost:8080/health, http://localhost:8001/health/) 
 
-## Структура проекта
+## Важные замечания
+
+### Структура проекта
 
 - `frontend/` - React приложение с Telegram WebApp поддержкой
 - `secret_guest/` - FastAPI сервер (основной backend)
-- `admin-panel/` - Django Admin Panel с аналитикой и дашбордами
+- `admin-panel/` - Django Админ панель с аналитикой и дашбордами для менеджеров Островка
 - `telegram-bot/` - Telegram бот (не работает локально без токена)
-- `docker-compose.yml` - Production конфигурация
-
-## Админ панель
-
-Django Admin Panel включает:
-- Управление пользователями, отелями, бронированиями
-- Аналитические дашборды с графиками
-- Фильтры и поиск по всем моделям
-- Экспорт данных в различных форматах
-- Статистика по критериям оценки и рейтингам
-
-### Особенности админ панели:
-- **Аналитика**: Дашборды с графиками по статусам бронирований и визитов
-- **Фильтрация**: Расширенные фильтры для всех моделей
-- **Экспорт**: Возможность экспорта данных в CSV/Excel
-- **Поиск**: Полнотекстовый поиск по всем полям
-- **Статистика**: Средние рейтинги, топ отели, активность пользователей
-
-## Важные замечания
 
 ### Telegram Bot
 Telegram бот не будет работать при локальном развертывании, так как отсутствует токен бота в переменных окружения

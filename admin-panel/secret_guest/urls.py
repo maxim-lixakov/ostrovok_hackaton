@@ -3,19 +3,15 @@ from django.conf.urls.static import static
 from django.http import JsonResponse
 from django.urls import include, path
 from django.views.decorators.cache import never_cache
-from django.views.decorators.clickjacking import (
-    xframe_options_exempt,
-)
+from django.views.decorators.clickjacking import xframe_options_exempt
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.gzip import gzip_page
-from django.views.decorators.http import (
-    require_http_methods,
-)
+from django.views.decorators.http import require_http_methods
 
-from secret_guest_api.views import (
-    admin_index,
-    simple_analytics_view,
-)
+from secret_guest_api.analytics.booking_analytics import booking_analytics_view
+from secret_guest_api.analytics.hotel_analytics import hotel_analytics_view
+from secret_guest_api.analytics.users_analytics import users_analytics_view
+from secret_guest_api.views import admin_index, simple_analytics_view
 
 from .csrf import csrf_token_view
 
@@ -39,17 +35,17 @@ urlpatterns = [
     ),
     path(
         "admin/analytics/bookings/",
-        simple_analytics_view,
+        booking_analytics_view,
         name="analytics_bookings",
     ),
     path(
         "admin/analytics/hotels/",
-        simple_analytics_view,
+        hotel_analytics_view,
         name="analytics_hotels",
     ),
     path(
         "admin/analytics/users/",
-        simple_analytics_view,
+        users_analytics_view,
         name="analytics_users",
     ),
     path("api/", include("secret_guest_api.urls")),

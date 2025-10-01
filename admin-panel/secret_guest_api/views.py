@@ -55,39 +55,35 @@ def admin_index(request):
     <body>
         <div class="header">
             <h1>Ostrovok Secret Guest</h1>
-            <p>Welcome to the admin panel.</p>
+            <p>Добро пожаловать в панель администратора.</p>
         </div>
         <div class="content">
             <div class="stats">
                 <div class="stat">
-                    <h3>Users</h3>
+                    <h3>Пользователи</h3>
                     <p>{user_count}</p>
                 </div>
                 <div class="stat">
-                    <h3>Bookings</h3>
+                    <h3>Бронирования</h3>
                     <p>{booking_count}</p>
                 </div>
                 <div class="stat">
-                    <h3>Hotels</h3>
+                    <h3>Отели</h3>
                     <p>{hotel_count}</p>
                 </div>
             </div>
-            <h2>Available Models:</h2>
+            <h2>Доступные разделы:</h2>
             <div class="model">
-                <a href="/admin/analytics/">📊 Analytics Dashboard</a>
-                <p>View analytics and reports</p>
+                <a href="/admin/analytics/hotels/">🏨 Аналитика отелей</a>
+                <p>Метрики производительности отелей</p>
             </div>
             <div class="model">
-                <a href="/admin/analytics/bookings/">📅 Booking Analytics</a>
-                <p>Booking statistics and trends</p>
+                <a href="/admin/analytics/bookings/">📅 Аналитика бронирований</a>
+                <p>Статистика и тренды бронирований</p>
             </div>
             <div class="model">
-                <a href="/admin/analytics/hotels/">🏨 Hotel Analytics</a>
-                <p>Hotel performance metrics</p>
-            </div>
-            <div class="model">
-                <a href="/admin/analytics/users/">👥 User Analytics</a>
-                <p>User behavior and statistics</p>
+                <a href="/admin/analytics/users/">👥 Аналитика пользователей</a>
+                <p>Поведение и статистика пользователей</p>
             </div>
         </div>
     </body>
@@ -117,7 +113,7 @@ def simple_analytics_view(request):
     <!DOCTYPE html>
     <html>
     <head>
-        <title>Analytics Dashboard</title>
+        <title>Панель аналитики</title>
         <style>
             body {{ font-family: Arial, sans-serif; margin: 40px; }}
             .header {{
@@ -143,26 +139,26 @@ def simple_analytics_view(request):
     </head>
     <body>
         <div class="header">
-            <h1>📊 Analytics Dashboard</h1>
-            <p>Real-time statistics and analytics</p>
+            <h1>📊 Панель аналитики</h1>
+            <p>Статистика и аналитика в реальном времени</p>
         </div>
         <div class="content">
             <div class="stats">
                 <div class="stat">
-                    <h3>Users</h3>
+                    <h3>Пользователи</h3>
                     <p>{user_count}</p>
                 </div>
                 <div class="stat">
-                    <h3>Bookings</h3>
+                    <h3>Бронирования</h3>
                     <p>{booking_count}</p>
                 </div>
                 <div class="stat">
-                    <h3>Hotels</h3>
+                    <h3>Отели</h3>
                     <p>{hotel_count}</p>
                 </div>
             </div>
             <div class="back-link">
-                <a href="/admin/">← Back to Admin Panel</a>
+                <a href="/admin/">← Назад к панели администратора</a>
             </div>
         </div>
     </body>

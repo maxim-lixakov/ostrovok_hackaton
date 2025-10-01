@@ -21,16 +21,12 @@ class Command(BaseCommand):
     help = "Sync data from existing tables to Django models"
 
     def handle(self, *args, **options):
-        self.stdout.write(
-            "Starting data synchronization..."
-        )
+        self.stdout.write("Starting data synchronization...")
 
         with connection.cursor() as cursor:
             # Sync Countries
             self.stdout.write("Syncing countries...")
-            cursor.execute(
-                "SELECT id, name, created_at, updated_at FROM country"
-            )
+            cursor.execute("SELECT id, name, created_at, updated_at FROM country")
             countries_data = cursor.fetchall()
 
             for (
@@ -63,9 +59,7 @@ class Command(BaseCommand):
                 updated_at,
             ) in cities_data:
                 try:
-                    country = Country.objects.get(
-                        id=country_id
-                    )
+                    country = Country.objects.get(id=country_id)
                     City.objects.get_or_create(
                         id=city_id,
                         defaults={
@@ -117,9 +111,7 @@ class Command(BaseCommand):
 
             # Sync Roles
             self.stdout.write("Syncing roles...")
-            cursor.execute(
-                "SELECT id, name, created_at, updated_at FROM role"
-            )
+            cursor.execute("SELECT id, name, created_at, updated_at FROM role")
             roles_data = cursor.fetchall()
 
             for (
@@ -264,9 +256,7 @@ class Command(BaseCommand):
                 updated_at,
             ) in visits_data:
                 try:
-                    booking = Booking.objects.get(
-                        id=booking_id
-                    )
+                    booking = Booking.objects.get(id=booking_id)
                     Visit.objects.get_or_create(
                         id=visit_id,
                         defaults={
@@ -306,9 +296,7 @@ class Command(BaseCommand):
                 )
 
             # Sync CriterionAnswers
-            self.stdout.write(
-                "Syncing criterion answers..."
-            )
+            self.stdout.write("Syncing criterion answers...")
             cursor.execute(
                 "SELECT id, criterion_id, visit_id, rate, comment, "
                 "created_at, updated_at FROM criterion_answer"
@@ -325,9 +313,7 @@ class Command(BaseCommand):
                 updated_at,
             ) in criterion_answers_data:
                 try:
-                    criterion = Criterion.objects.get(
-                        id=criterion_id
-                    )
+                    criterion = Criterion.objects.get(id=criterion_id)
                     visit = Visit.objects.get(id=visit_id)
                     CriterionAnswer.objects.get_or_create(
                         id=answer_id,
@@ -350,9 +336,7 @@ class Command(BaseCommand):
                     )
 
             # Sync CriterionAnswerPhotos
-            self.stdout.write(
-                "Syncing criterion answer photos..."
-            )
+            self.stdout.write("Syncing criterion answer photos...")
             cursor.execute(
                 "SELECT id, criterion_answer_id, s3_url, created_at, updated_at "
                 "FROM criterion_answer_photo"
@@ -367,10 +351,8 @@ class Command(BaseCommand):
                 updated_at,
             ) in photos_data:
                 try:
-                    criterion_answer = (
-                        CriterionAnswer.objects.get(
-                            id=criterion_answer_id
-                        )
+                    criterion_answer = CriterionAnswer.objects.get(
+                        id=criterion_answer_id
                     )
                     CriterionAnswerPhoto.objects.get_or_create(
                         id=photo_id,
@@ -425,8 +407,4 @@ class Command(BaseCommand):
                     },
                 )
 
-        self.stdout.write(
-            self.style.SUCCESS(
-                "Data synchronization completed!"
-            )
-        )
+        self.stdout.write(self.style.SUCCESS("Data synchronization completed!"))

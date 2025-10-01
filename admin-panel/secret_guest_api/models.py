@@ -203,9 +203,7 @@ class Visit(models.Model):
         on_delete=models.CASCADE,
         related_name="visits",
     )
-    status = models.CharField(
-        max_length=32, choices=STATUS_CHOICES
-    )
+    status = models.CharField(max_length=32, choices=STATUS_CHOICES)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -301,9 +299,7 @@ class Promocode(models.Model):
     )
     is_active = models.BooleanField(default=True)
     valid_from = models.DateTimeField(null=True, blank=True)
-    valid_until = models.DateTimeField(
-        null=True, blank=True
-    )
+    valid_until = models.DateTimeField(null=True, blank=True)
     usage_limit = models.IntegerField(null=True, blank=True)
     used_count = models.IntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
