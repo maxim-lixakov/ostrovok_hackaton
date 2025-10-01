@@ -5,6 +5,10 @@
 - [Демо-видео](#) (будет добавлено)
 - [Развернутый сервис](#) (опционально)
 
+| | | |
+|---|---|---|
+| ![Screenshot 1](https://drive.google.com/uc?export=view&id=1lXbRDUYrha2EhF1LVX1b_u5hgBTkUopi) | ![Screenshot 2](https://drive.google.com/uc?export=view&id=1lXbRDUYrha2EhF1LVX1b_u5hgBTkUopi) | ![Screenshot 3](https://drive.google.com/uc?export=view&id=1lXbRDUYrha2EhF1LVX1b_u5hgBTkUopi) |
+
 ## Быстрый старт
 
 ### Локальная разработка (без Telegram бота)
