@@ -168,6 +168,10 @@ def users_analytics_view(request):
                     <div class="number">{sum(u[4] for u in users_with_bookings)}</div>
                 </div>
             </div>
+            
+            <div class="back-link">
+                <a href="/admin/">← Назад к панели администратора</a>
+            </div>
 
             <div class="chart-container">
                 <h3>Статусы бронирований</h3>
@@ -256,10 +260,6 @@ def users_analytics_view(request):
                     }}
                 }});
             </script>
-
-            <div class="back-link">
-                <a href="/admin/">← Назад к панели администратора</a>
-            </div>
         </body>
         </html>
         """
