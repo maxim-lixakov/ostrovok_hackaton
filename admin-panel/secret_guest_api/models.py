@@ -16,7 +16,12 @@ class User(AbstractUser):
     updated_at = models.DateTimeField(auto_now=True)
 
     USERNAME_FIELD = "email"
-    REQUIRED_FIELDS = ["first_name", "last_name", "phone", "dob"]
+    REQUIRED_FIELDS = [
+        "first_name",
+        "last_name",
+        "phone",
+        "dob",
+    ]
 
     def __str__(self):
         return f"{self.first_name} {self.last_name} ({self.email})"
@@ -56,7 +61,9 @@ class City(models.Model):
 
     name = models.CharField(max_length=128)
     country = models.ForeignKey(
-        Country, on_delete=models.CASCADE, related_name="cities"
+        Country,
+        on_delete=models.CASCADE,
+        related_name="cities",
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -75,9 +82,18 @@ class Hotel(models.Model):
     """Hotel model"""
 
     name = models.CharField(max_length=128, unique=True)
-    rating = models.DecimalField(max_digits=4, decimal_places=2, null=True, blank=True)
+    rating = models.DecimalField(
+        max_digits=4,
+        decimal_places=2,
+        null=True,
+        blank=True,
+    )
     url = models.URLField(max_length=255)
-    city = models.ForeignKey(City, on_delete=models.CASCADE, related_name="hotels")
+    city = models.ForeignKey(
+        City,
+        on_delete=models.CASCADE,
+        related_name="hotels",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -109,8 +125,16 @@ class Role(models.Model):
 class UserRole(models.Model):
     """User-Role relationship model"""
 
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="user_roles")
-    role = models.ForeignKey(Role, on_delete=models.CASCADE, related_name="user_roles")
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="user_roles",
+    )
+    role = models.ForeignKey(
+        Role,
+        on_delete=models.CASCADE,
+        related_name="user_roles",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -134,12 +158,24 @@ class Booking(models.Model):
         ("completed", "Completed"),
     ]
 
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="bookings")
-    hotel = models.ForeignKey(Hotel, on_delete=models.CASCADE, related_name="bookings")
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="bookings",
+    )
+    hotel = models.ForeignKey(
+        Hotel,
+        on_delete=models.CASCADE,
+        related_name="bookings",
+    )
     since = models.DateField()
     until = models.DateField()
     code = models.CharField(max_length=64, unique=True)
-    status = models.CharField(max_length=64, choices=STATUS_CHOICES, default="pending")
+    status = models.CharField(
+        max_length=64,
+        choices=STATUS_CHOICES,
+        default="pending",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -163,9 +199,13 @@ class Visit(models.Model):
     ]
 
     booking = models.ForeignKey(
-        Booking, on_delete=models.CASCADE, related_name="visits"
+        Booking,
+        on_delete=models.CASCADE,
+        related_name="visits",
     )
-    status = models.CharField(max_length=32, choices=STATUS_CHOICES)
+    status = models.CharField(
+        max_length=32, choices=STATUS_CHOICES
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -199,10 +239,14 @@ class CriterionAnswer(models.Model):
     """Criterion Answer model"""
 
     criterion = models.ForeignKey(
-        Criterion, on_delete=models.CASCADE, related_name="answers"
+        Criterion,
+        on_delete=models.CASCADE,
+        related_name="answers",
     )
     visit = models.ForeignKey(
-        Visit, on_delete=models.CASCADE, related_name="criteria_answers"
+        Visit,
+        on_delete=models.CASCADE,
+        related_name="criteria_answers",
     )
     rate = models.IntegerField()
     comment = models.TextField(blank=True, null=True)
@@ -222,7 +266,9 @@ class CriterionAnswerPhoto(models.Model):
     """Criterion Answer Photo model"""
 
     criterion_answer = models.ForeignKey(
-        CriterionAnswer, on_delete=models.CASCADE, related_name="photos"
+        CriterionAnswer,
+        on_delete=models.CASCADE,
+        related_name="photos",
     )
     s3_url = models.URLField(max_length=255)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -242,14 +288,22 @@ class Promocode(models.Model):
 
     code = models.CharField(max_length=128, unique=True)
     discount_percentage = models.DecimalField(
-        max_digits=5, decimal_places=2, null=True, blank=True
+        max_digits=5,
+        decimal_places=2,
+        null=True,
+        blank=True,
     )
     discount_amount = models.DecimalField(
-        max_digits=10, decimal_places=2, null=True, blank=True
+        max_digits=10,
+        decimal_places=2,
+        null=True,
+        blank=True,
     )
     is_active = models.BooleanField(default=True)
     valid_from = models.DateTimeField(null=True, blank=True)
-    valid_until = models.DateTimeField(null=True, blank=True)
+    valid_until = models.DateTimeField(
+        null=True, blank=True
+    )
     usage_limit = models.IntegerField(null=True, blank=True)
     used_count = models.IntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)

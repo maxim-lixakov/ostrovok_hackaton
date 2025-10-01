@@ -7,12 +7,16 @@ from decouple import config
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config("SECRET_KEY", default="django-insecure-change-me")
+SECRET_KEY = config(
+    "SECRET_KEY", default="django-insecure-change-me"
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config("DEBUG", default=True, cast=bool)
 
-ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="localhost,127.0.0.1").split(",")
+ALLOWED_HOSTS = config(
+    "ALLOWED_HOSTS", default="localhost,127.0.0.1"
+).split(",")
 
 # Application definition
 INSTALLED_APPS = [
@@ -70,9 +74,16 @@ WSGI_APPLICATION = "secret_guest.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": config("POSTGRES_DB", default="secret_guest"),
-        "USER": config("POSTGRES_USER", default="secret_guest"),
-        "PASSWORD": config("POSTGRES_PASSWORD", default="your_secure_password_here"),
+        "NAME": config(
+            "POSTGRES_DB", default="secret_guest"
+        ),
+        "USER": config(
+            "POSTGRES_USER", default="secret_guest"
+        ),
+        "PASSWORD": config(
+            "POSTGRES_PASSWORD",
+            default="your_secure_password_here",
+        ),
         "HOST": config("DB_HOST", default="db"),
         "PORT": config("DB_PORT", default="5432"),
     }
@@ -87,13 +98,22 @@ AUTH_PASSWORD_VALIDATORS = [
         ),
     },
     {
-        "NAME": ("django.contrib.auth.password_validation." "MinimumLengthValidator"),
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "MinimumLengthValidator"
+        ),
     },
     {
-        "NAME": ("django.contrib.auth.password_validation." "CommonPasswordValidator"),
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "CommonPasswordValidator"
+        ),
     },
     {
-        "NAME": ("django.contrib.auth.password_validation." "NumericPasswordValidator"),
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "NumericPasswordValidator"
+        ),
     },
 ]
 
@@ -143,7 +163,9 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 CORS_ALLOW_CREDENTIALS = True
-CORS_ALLOW_ALL_ORIGINS = DEBUG  # Allow all origins in debug mode
+CORS_ALLOW_ALL_ORIGINS = (
+    DEBUG  # Allow all origins in debug mode
+)
 
 # Additional CORS settings for production
 CORS_ALLOW_HEADERS = [
@@ -178,11 +200,15 @@ CSRF_TRUSTED_ORIGINS = [
 
 # CSRF settings
 CSRF_COOKIE_SECURE = not DEBUG  # Only secure in production
-CSRF_COOKIE_HTTPONLY = False  # Allow JavaScript access for AJAX
+CSRF_COOKIE_HTTPONLY = (
+    False  # Allow JavaScript access for AJAX
+)
 CSRF_COOKIE_SAMESITE = "Lax"  # Allow cross-site requests
 
 # Session settings
-SESSION_COOKIE_SECURE = not DEBUG  # Only secure in production
+SESSION_COOKIE_SECURE = (
+    not DEBUG
+)  # Only secure in production
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 

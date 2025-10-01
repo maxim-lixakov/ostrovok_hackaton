@@ -2,9 +2,8 @@
 Custom views for the admin panel.
 """
 
-import json
 from django.db import connection
-from django.http import HttpResponse, JsonResponse
+from django.http import HttpResponse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
 

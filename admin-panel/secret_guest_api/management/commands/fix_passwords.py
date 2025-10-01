@@ -16,23 +16,38 @@ class Command(BaseCommand):
             # Update guest user
             cursor.execute(
                 'UPDATE "user" SET password_hash = %s WHERE email = %s',
-                [make_password("guest123"), "guest@example.com"],
+                [
+                    make_password("guest123"),
+                    "guest@example.com",
+                ],
             )
-            self.stdout.write("Updated guest@example.com password")
+            self.stdout.write(
+                "Updated guest@example.com password"
+            )
 
             # Update manager user
             cursor.execute(
                 'UPDATE "user" SET password_hash = %s WHERE email = %s',
-                [make_password("manager123"), "manager@example.com"],
+                [
+                    make_password("manager123"),
+                    "manager@example.com",
+                ],
             )
-            self.stdout.write("Updated manager@example.com password")
+            self.stdout.write(
+                "Updated manager@example.com password"
+            )
 
             # Update regular user
             cursor.execute(
                 'UPDATE "user" SET password_hash = %s WHERE email = %s',
-                [make_password("user123"), "user@example.com"],
+                [
+                    make_password("user123"),
+                    "user@example.com",
+                ],
             )
-            self.stdout.write("Updated user@example.com password")
+            self.stdout.write(
+                "Updated user@example.com password"
+            )
 
         self.stdout.write(
             self.style.SUCCESS(
