@@ -1,55 +1,32 @@
 import logging
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 
+from secret_guest.schemas.v1.booking import BookingDetailSchema, BookingListSchema
 from secret_guest.server.middlewares.auth import RoleJWTBearer
 from secret_guest.server.services.unit_of_work import UnitOfWork
 
 logger = logging.getLogger(__name__)
 
 
-router = APIRouter(tags=["Bookings"])
+router = APIRouter(tags=["Bookings"], dependencies=[Depends(RoleJWTBearer(allowed_roles=["manager", "secret_guest"]))])
 
 
-@router.get("/bookings/")
+@router.get("/bookings/", response_model=list[BookingListSchema])
 async def get_bookings(
     unit_of_work: UnitOfWork = Depends(UnitOfWork),
     token: dict = Depends(RoleJWTBearer(allowed_roles=["manager", "secret_guest"])),
 ):
     bookings = await unit_of_work.booking.get_user_bookings(user_id=int(token["user_id"]))
-    hotels_rows = await unit_of_work.hotel.get_all()
-    # Build lookup: hotel_id -> {name, city, country, url}
-    hotel_by_id: dict[int, dict] = {}
-    for row in hotels_rows:
-        # row supports attribute access (selected columns)
-        hotel_by_id[getattr(row, "id")] = {
-            "name": getattr(row, "name"),
-            "city": getattr(row, "city"),
-            "country": getattr(row, "country"),
-            "url": getattr(row, "url", None),
-        }
+    return [BookingListSchema.from_orm_obj(b) for b in bookings]
 
-    def map_status(status: str) -> str:
-        if status == "pending":
-            return "confirmed"
-        if status == "ongoing":
-            return "pending"
-        return status
 
-    result: list[dict] = []
-    for b in bookings:
-        hotel_info = hotel_by_id.get(getattr(b, "hotel_id"), {})
-        result.append(
-            {
-                "id": getattr(b, "id"),
-                "hotelName": hotel_info.get("name", ""),
-                "hotelLocation": (f"{hotel_info.get('city', '')}, " f"{hotel_info.get('country', '')}"),
-                "checkInDate": str(getattr(b, "since")),
-                "checkOutDate": str(getattr(b, "until")),
-                "status": map_status(getattr(b, "status", "pending")),
-                "bookingReference": getattr(b, "code"),
-                "reservationUrl": hotel_info.get("url", ""),
-            },
-        )
-
-    return result
+@router.get("/bookings/{booking_id}/", response_model=BookingDetailSchema)
+async def reservation_detail(
+    booking_id: int,
+    unit_of_work: UnitOfWork = Depends(UnitOfWork),
+):
+    booking = await unit_of_work.booking.get_booking_with_hotel(booking_id)
+    if not booking:
+        raise HTTPException(status_code=404, detail="Booking not found")
+    return BookingDetailSchema.from_orm_obj(booking)

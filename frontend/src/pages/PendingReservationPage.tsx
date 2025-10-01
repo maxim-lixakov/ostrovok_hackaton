@@ -39,7 +39,7 @@ export default function PendingReservationPage() {
   const fetchReservation = async (reservationId: number) => {
     try {
       setLoading(true)
-      const response = await fetch(`${API_BASE}/reservation/${reservationId}/`, {
+      const response = await fetch(`${API_BASE}/bookings/${reservationId}/`, {
         headers: { ...authHeader() }
       })
 
@@ -59,18 +59,6 @@ export default function PendingReservationPage() {
   const handleCheckIn = async () => {
     try {
       setCheckingIn(true)
-      const response = await fetch(`${API_BASE}/reservation/${id}/check-in/`, {
-        method: 'POST',
-        headers: { ...authHeader() }
-      })
-
-      if (!response.ok) {
-        throw new Error('Failed to check in')
-      }
-
-      const data = await response.json()
-      console.log('Check-in successful:', data)
-
       // Redirect to ongoing reservation page
       navigate(`/ongoing-reservation/${id}`)
 
