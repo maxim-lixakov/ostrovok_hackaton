@@ -6,7 +6,11 @@ from pathlib import Path
 
 import bcrypt
 from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import (
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
 
 from secret_guest.db.models import (
     Booking,
@@ -141,7 +145,20 @@ async def seed_hotels(session: AsyncSession):
 
 async def seed_criteria(session: AsyncSession):
     for c in load_json("criteria"):
-        _, created = await get_or_create(session, Criterion, name=c["name"], defaults=c)
+        # Extract only the fields that exist in the Criterion model
+        criterion_data = {
+            "name": c["name"],
+            "description": c.get("description"),
+            "weight": c.get("weight", 1.0),
+            "scale_min": c.get("scale_min", 1),
+            "scale_max": c.get("scale_max", 5),
+            "requires_photo": c.get("requires_photo", False),
+            "requires_measurement": c.get("requires_measurement", False),
+            "measurement_unit": c.get("measurement_unit"),
+            "is_checklist": c.get("is_checklist", False),
+            "is_active": c.get("is_active", True),
+        }
+        _, created = await get_or_create(session, Criterion, name=c["name"], defaults=criterion_data)
         if created:
             logging.info("Created criteria: %s", c["name"])
 
@@ -200,37 +217,37 @@ async def seed_visits(session: AsyncSession):
 
 async def seed_criteria_answers(session: AsyncSession):
     for r in load_json("criteria_answers"):
-        booking_stmt = select(Booking).where(Booking.code == r["booking_code"])
-        booking = (await session.execute(booking_stmt)).scalar_one()
+        # Find visit by visit_id instead of booking_code
+        visit_stmt = select(Visit).where(Visit.id == r["visit_id"])
+        visit = (await session.execute(visit_stmt)).scalar_one()
 
-        visit, visit_created = await get_or_create(
-            session,
-            Visit,
-            booking_id=booking.id,
-            defaults=dict(status="completed"),
-        )
-        if visit_created:
-            logging.info("Created visit for booking %s", r["booking_code"])
-
-        criterion_stmt = select(Criterion).where(Criterion.name == r["criterion_name"])
+        criterion_stmt = select(Criterion).where(Criterion.id == r["criterion_id"])
         criterion = (await session.execute(criterion_stmt)).scalar_one()
+
+        # Extract only the fields that exist in the CriterionAnswer model
+        answer_data = {
+            "rate": r.get("rate"),
+            "comment": r.get("comment"),
+            "measurement_value": r.get("measurement_value"),
+            "measurement_unit": r.get("measurement_unit"),
+            "time_value": r.get("time_value"),
+            "checklist_items": r.get("checklist_items"),
+            "is_positive": r.get("is_positive"),
+            "evidence_photos": r.get("evidence_photos"),
+        }
 
         criterion_answer, criterion_answer_created = await get_or_create(
             session,
             CriterionAnswer,
             visit_id=visit.id,
             criterion_id=criterion.id,
-            defaults=dict(
-                rate=r["rate"],
-                comment=r["comment"],
-            ),
+            defaults=answer_data,
         )
         if criterion_answer_created:
             logging.info(
-                "Created criterion_answer for visit %s (booking=%s, criterion=%s)",
+                "Created criterion_answer for visit %s (criterion=%s)",
                 visit.id,
-                r["booking_code"],
-                r["criterion_name"],
+                criterion.name,
             )
 
         for photo in r.get("photos", []):
