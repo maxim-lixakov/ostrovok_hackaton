@@ -5,7 +5,7 @@ Hotel analytics view for comprehensive hotel performance analysis.
 import json
 
 from django.db import connection
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
 
@@ -121,6 +121,23 @@ def hotel_analytics_view(request):
             .back-link {{ margin: 20px 0; }}
             .back-link a {{ color: #007cba; text-decoration: none; }}
             .back-link a:hover {{ text-decoration: underline; }}
+            .download-btn {{
+                background: #28a745;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 14px;
+                margin-top: 10px;
+            }}
+            .download-btn:hover {{
+                background: #218838;
+            }}
+            .download-btn:disabled {{
+                background: #6c757d;
+                cursor: not-allowed;
+            }}
         </style>
     </head>
     <body>
@@ -131,7 +148,7 @@ def hotel_analytics_view(request):
 
         <div class="filters">
             <h3>Фильтры</h3>
-            <form method="GET">
+            <form method="GET" id="filterForm">
                 <div class="filter-group">
                     <label for="country_id">Страна:</label>
                     <select name="country_id" id="country_id"
@@ -176,6 +193,11 @@ def hotel_analytics_view(request):
                             ) for h in hotels
                         ])}
                     </select>
+                </div>
+                <div class="filter-group">
+                    <button type="button" id="downloadBtn" class="download-btn">
+                        📥 Скачать данные (JSON)
+                    </button>
                 </div>
             </form>
         </div>
@@ -263,9 +285,168 @@ def hotel_analytics_view(request):
         """
         )
 
+    # Add download functionality JavaScript
+    html += """
+        <script>
+            document.getElementById('downloadBtn').addEventListener(
+                'click', function() {{
+                const btn = this;
+                const originalText = btn.textContent;
+
+                // Disable button and show loading
+                btn.disabled = true;
+                btn.textContent = '⏳ Загрузка...';
+
+                // Get current filter values
+                const form = document.getElementById('filterForm');
+                const formData = new FormData(form);
+                const params = new URLSearchParams(formData);
+
+                // Create download URL
+                const downloadUrl = '/admin/analytics/hotels/export/?' +
+                    params.toString();
+
+                // Create temporary link and trigger download
+                const link = document.createElement('a');
+                link.href = downloadUrl;
+                const dateStr = new Date().toISOString().split('T')[0];
+                link.download = 'hotels_export_' + dateStr + '.json';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // Re-enable button
+                setTimeout(() => {{
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                }}, 1000);
+            }});
+        </script>
+    """
+
     html += """
     </body>
     </html>
     """
 
     return HttpResponse(html)
+
+
+@csrf_exempt
+@never_cache
+def hotel_analytics_export_json(request):
+    """Export filtered hotel data as JSON for Ostrovok integration."""
+    # Get filter parameters
+    country_id = request.GET.get("country_id")
+    city_id = request.GET.get("city_id")
+    hotel_id = request.GET.get("hotel_id")
+
+    # Build the base query
+    base_query = """
+        SELECT
+            h.id,
+            h.name,
+            h.rating,
+            h.url,
+            c.name as city_name,
+            c.id as city_id,
+            co.name as country_name,
+            co.code as country_code,
+            co.id as country_id,
+            COUNT(DISTINCT b.id) as booking_count,
+            AVG(ca.rate) as avg_criterion_rating,
+            COUNT(DISTINCT ca.id) as criterion_answers_count
+        FROM hotel h
+        LEFT JOIN city c ON h.city_id = c.id
+        LEFT JOIN country co ON c.country_id = co.id
+        LEFT JOIN booking b ON h.id = b.hotel_id
+        LEFT JOIN visit v ON b.id = v.booking_id
+        LEFT JOIN criterion_answer ca ON v.id = ca.visit_id
+    """
+
+    # Add WHERE conditions based on filters
+    where_conditions = []
+    params = []
+
+    if country_id:
+        where_conditions.append("co.id = %s")
+        params.append(country_id)
+
+    if city_id:
+        where_conditions.append("c.id = %s")
+        params.append(city_id)
+
+    if hotel_id:
+        where_conditions.append("h.id = %s")
+        params.append(hotel_id)
+
+    # Complete the query
+    query = base_query
+    if where_conditions:
+        query += " WHERE " + " AND ".join(where_conditions)
+
+    query += """
+        GROUP BY h.id, h.name, h.rating, h.url, c.name, c.id, co.name, co.code, co.id
+        ORDER BY h.name
+    """
+
+    # Execute query and fetch results
+    with connection.cursor() as cursor:
+        cursor.execute(query, params)
+        columns = [col[0] for col in cursor.description]
+        hotels_data = cursor.fetchall()
+
+    # Convert to list of dictionaries
+    hotels_list = []
+    for hotel in hotels_data:
+        hotel_dict = dict(zip(columns, hotel))
+
+        # Ensure URL is valid for Ostrovok
+        url = hotel_dict.get("url", "")
+        if not url.startswith("http"):
+            # If URL doesn't start with http, assume it's an Ostrovok path
+            url = (
+                f"https://ostrovok.ru{url}"
+                if url.startswith("/")
+                else f"https://ostrovok.ru/{url}"
+            )
+            hotel_dict["url"] = url
+
+        # Clean up the data for JSON serialization
+        hotel_dict["rating"] = (
+            float(hotel_dict["rating"]) if hotel_dict["rating"] else None
+        )
+        hotel_dict["avg_criterion_rating"] = (
+            float(hotel_dict["avg_criterion_rating"])
+            if hotel_dict["avg_criterion_rating"]
+            else None
+        )
+        hotel_dict["booking_count"] = (
+            int(hotel_dict["booking_count"]) if hotel_dict["booking_count"] else 0
+        )
+        hotel_dict["criterion_answers_count"] = (
+            int(hotel_dict["criterion_answers_count"])
+            if hotel_dict["criterion_answers_count"]
+            else 0
+        )
+
+        hotels_list.append(hotel_dict)
+
+    # Create response data
+    response_data = {
+        "export_info": {
+            "timestamp": str(connection.cursor().execute("SELECT NOW()").fetchone()[0]),
+            "filters_applied": {
+                "country_id": country_id,
+                "city_id": city_id,
+                "hotel_id": hotel_id,
+            },
+            "total_hotels": len(hotels_list),
+        },
+        "hotels": hotels_list,
+    }
+
+    # Return JSON response
+    return JsonResponse(
+        response_data, json_dumps_params={"indent": 2, "ensure_ascii": False}
+    )
