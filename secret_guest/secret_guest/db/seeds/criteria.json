@@ -1,5 +1,182 @@
 [
-  { "name": "Cleanliness", "description": "Hotel cleanliness" },
-  { "name": "Service", "description": "Quality of service" },
-  { "name": "Location", "description": "Convenience of location" }
+  {
+    "name": "Чистота номеров",
+    "description": "Оценка чистоты и уборки в номерах",
+    "weight": 0.25,
+    "is_active": true
+  },
+  {
+    "name": "Качество сервиса",
+    "description": "Оценка качества обслуживания персонала",
+    "weight": 0.20,
+    "is_active": true
+  },
+  {
+    "name": "Состояние мебели",
+    "description": "Оценка состояния мебели и оборудования",
+    "weight": 0.15,
+    "is_active": true
+  },
+  {
+    "name": "Шумность",
+    "description": "Уровень шума в номере и отеле",
+    "weight": 0.10,
+    "is_active": true
+  },
+  {
+    "name": "Качество завтрака",
+    "description": "Оценка качества и разнообразия завтрака",
+    "weight": 0.15,
+    "is_active": true
+  },
+  {
+    "name": "Расположение",
+    "description": "Удобство расположения отеля",
+    "weight": 0.10,
+    "is_active": true
+  },
+  {
+    "name": "Wi-Fi качество",
+    "description": "Качество и скорость интернет-соединения",
+    "weight": 0.05,
+    "is_active": true
+  },
+  {
+    "name": "Температура в номере",
+    "description": "Комфортная температура воздуха",
+    "weight": 0.05,
+    "is_active": true
+  },
+  {
+    "name": "Качество сантехники",
+    "description": "Состояние ванной комнаты и сантехники",
+    "weight": 0.10,
+    "is_active": true
+  },
+  {
+    "name": "Безопасность",
+    "description": "Уровень безопасности в отеле",
+    "weight": 0.08,
+    "is_active": true
+  },
+  {
+    "name": "Скорость регистрации",
+    "description": "Скорость и удобство заселения",
+    "weight": 0.05,
+    "is_active": true
+  },
+  {
+    "name": "Качество постельного белья",
+    "description": "Чистота и качество постельного белья",
+    "weight": 0.08,
+    "is_active": true
+  },
+  {
+    "name": "Освещение",
+    "description": "Достаточность и качество освещения",
+    "weight": 0.03,
+    "is_active": true
+  },
+  {
+    "name": "Вентиляция",
+    "description": "Качество вентиляции и свежесть воздуха",
+    "weight": 0.05,
+    "is_active": true
+  },
+  {
+    "name": "Доступность",
+    "description": "Доступность для людей с ограниченными возможностями",
+    "weight": 0.03,
+    "is_active": true
+  },
+  {
+    "name": "Качество ресторана",
+    "description": "Качество ресторана и меню",
+    "weight": 0.07,
+    "is_active": true
+  },
+  {
+    "name": "Фитнес-центр",
+    "description": "Качество и доступность фитнес-центра",
+    "weight": 0.04,
+    "is_active": true
+  },
+  {
+    "name": "Бассейн",
+    "description": "Качество и чистота бассейна",
+    "weight": 0.06,
+    "is_active": true
+  },
+  {
+    "name": "Спа-услуги",
+    "description": "Качество спа-услуг и массажа",
+    "weight": 0.05,
+    "is_active": true
+  },
+  {
+    "name": "Парковка",
+    "description": "Доступность и удобство парковки",
+    "weight": 0.04,
+    "is_active": true
+  },
+  {
+    "name": "Трансфер",
+    "description": "Качество трансферных услуг",
+    "weight": 0.03,
+    "is_active": true
+  },
+  {
+    "name": "Консьерж-сервис",
+    "description": "Качество консьерж-сервиса",
+    "weight": 0.04,
+    "is_active": true
+  },
+  {
+    "name": "Бизнес-центр",
+    "description": "Качество бизнес-центра и деловых услуг",
+    "weight": 0.03,
+    "is_active": true
+  },
+  {
+    "name": "Детские услуги",
+    "description": "Качество услуг для детей",
+    "weight": 0.04,
+    "is_active": true
+  },
+  {
+    "name": "Экологичность",
+    "description": "Экологическая ответственность отеля",
+    "weight": 0.02,
+    "is_active": true
+  },
+  {
+    "name": "Ценность за деньги",
+    "description": "Соотношение цены и качества",
+    "weight": 0.12,
+    "is_active": true
+  },
+  {
+    "name": "Рекомендация",
+    "description": "Готовность рекомендовать отель друзьям",
+    "weight": 0.15,
+    "is_active": true
+  },
+  {
+    "name": "Общее впечатление",
+    "description": "Общее впечатление от пребывания",
+    "weight": 0.20,
+    "is_active": true
+  },
+  {
+    "name": "Повторное посещение",
+    "description": "Готовность вернуться в этот отель",
+    "weight": 0.10,
+    "is_active": true
+  },
+  {
+    "name": "Жалобы и проблемы",
+    "description": "Наличие жалоб и проблем во время пребывания",
+    "weight": 0.08,
+    "is_active": true
+  }
 ]

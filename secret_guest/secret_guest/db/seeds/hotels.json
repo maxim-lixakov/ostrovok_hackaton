@@ -1,16 +1,625 @@
 [
   {
-    "name": "Москва Сити Отель",
-    "rating": 4.7,
-    "url": "https://moscow-hotel.example.com",
+    "name": "Отель Вега Измайлово",
+    "rating": 9.2,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/vega-izmaylovo/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
-    "name": "Анталия Резорт",
-    "rating": 4.5,
-    "url": "https://antalya-resort.example.com",
+    "name": "Отель Измайлово Бета",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/izmaylovo-beta/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Измайлово Гамма",
+    "rating": 8.5,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/izmaylovo-gamma/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Radisson Blu Olympiyskiy Hotel",
+    "rating": 9.0,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/radisson-blu-olympiyskiy/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Москва Красносельская",
+    "rating": 8.6,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/moscow-krasnoselskaya/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Апарт-отель Шерстон",
+    "rating": 8.3,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/sherston/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Амай-отель на Первомайской",
+    "rating": 7.8,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/amay-pervomayskaya/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Птица-Синица",
+    "rating": 8.7,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/ptitsa-sinitsa/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Эрмитаж Отель",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/ermitazh/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Palmira Art",
+    "rating": 8.4,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/palmira-art/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Восход",
+    "rating": 7.2,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/voskhod/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Plaza Garden Moscow WTC Hotel",
+    "rating": 9.0,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/plaza-garden-wtc/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Апарт-отель Измайловский парк",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/izmaylovskiy-park/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Элизиум",
+    "rating": 7.8,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/elizium/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Pentahotel Moscow Arbat",
+    "rating": 8.7,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/pentahotel-arbat/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Капсульный отель TIMELAPSE",
+    "rating": 8.2,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/timelapse/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Radisson Blu Белорусская Москва",
+    "rating": 8.6,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/radisson-blu-belorusskaya/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Хостел Good Mood",
+    "rating": 9.0,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/good-mood/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Hyatt Regency Moscow Petrovsky Park",
+    "rating": 9.3,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/hyatt-regency-petrovsky/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Гранд Отель Европа",
+    "rating": 9.1,
+    "url": "https://ostrovok.ru/hotel/russia/st-petersburg/grand-hotel-europe/",
+    "city_name": "Санкт-Петербург",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Астория",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/russia/st-petersburg/astoria/",
+    "city_name": "Санкт-Петербург",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Коринтия Невский Палас",
+    "rating": 8.7,
+    "url": "https://ostrovok.ru/hotel/russia/st-petersburg/corinthia-nevsky/",
+    "city_name": "Санкт-Петербург",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Парк Инн Прибалтийская",
+    "rating": 8.3,
+    "url": "https://ostrovok.ru/hotel/russia/st-petersburg/park-inn-pribaltiyskaya/",
+    "city_name": "Санкт-Петербург",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Доменик",
+    "rating": 8.5,
+    "url": "https://ostrovok.ru/hotel/russia/st-petersburg/domenic/",
+    "city_name": "Санкт-Петербург",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Атмосфера",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/russia/st-petersburg/atmosfera/",
+    "city_name": "Санкт-Петербург",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Пулковская",
+    "rating": 8.1,
+    "url": "https://ostrovok.ru/hotel/russia/st-petersburg/pulkovskaya/",
+    "city_name": "Санкт-Петербург",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Амбассадор",
+    "rating": 8.4,
+    "url": "https://ostrovok.ru/hotel/russia/st-petersburg/ambassador/",
+    "city_name": "Санкт-Петербург",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Парк Инн Екатеринбург",
+    "rating": 8.6,
+    "url": "https://ostrovok.ru/hotel/russia/ekaterinburg/park-inn/",
+    "city_name": "Екатеринбург",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Атриум Палас",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/russia/ekaterinburg/atrium-palace/",
+    "city_name": "Екатеринбург",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Хилтон Екатеринбург",
+    "rating": 9.0,
+    "url": "https://ostrovok.ru/hotel/russia/ekaterinburg/hilton/",
+    "city_name": "Екатеринбург",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Маринс Парк Отель",
+    "rating": 8.2,
+    "url": "https://ostrovok.ru/hotel/russia/ekaterinburg/marins-park/",
+    "city_name": "Екатеринбург",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Новосибирск",
+    "rating": 8.3,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/novosibirsk-hotel/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Маринс Парк Отель Новосибирск",
+    "rating": 8.7,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/marins-park/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Хилтон Гарден Инн",
+    "rating": 8.5,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/hilton-garden-inn/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Казань Палас",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/russia/kazan/kazan-palace/",
+    "city_name": "Казань",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Шератон Казань",
+    "rating": 9.1,
+    "url": "https://ostrovok.ru/hotel/russia/kazan/sheraton/",
+    "city_name": "Казань",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Хилтон Казань",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/russia/kazan/hilton/",
+    "city_name": "Казань",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Европа Минск",
+    "rating": 8.4,
+    "url": "https://ostrovok.ru/hotel/belarus/minsk/europe/",
+    "city_name": "Минск",
+    "country_code": "BY"
+  },
+  {
+    "name": "Отель Виктория Минск",
+    "rating": 8.6,
+    "url": "https://ostrovok.ru/hotel/belarus/minsk/victoria/",
+    "city_name": "Минск",
+    "country_code": "BY"
+  },
+  {
+    "name": "Отель Планета Минск",
+    "rating": 8.1,
+    "url": "https://ostrovok.ru/hotel/belarus/minsk/planeta/",
+    "city_name": "Минск",
+    "country_code": "BY"
+  },
+  {
+    "name": "Отель Ренессанс Минск",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/belarus/minsk/renaissance/",
+    "city_name": "Минск",
+    "country_code": "BY"
+  },
+  {
+    "name": "Отель Астана",
+    "rating": 8.7,
+    "url": "https://ostrovok.ru/hotel/kazakhstan/astana/astana-hotel/",
+    "city_name": "Астана",
+    "country_code": "KZ"
+  },
+  {
+    "name": "Отель Рахат Палас",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/kazakhstan/astana/rakhat-palace/",
+    "city_name": "Астана",
+    "country_code": "KZ"
+  },
+  {
+    "name": "Отель Хилтон Астана",
+    "rating": 9.0,
+    "url": "https://ostrovok.ru/hotel/kazakhstan/astana/hilton/",
+    "city_name": "Астана",
+    "country_code": "KZ"
+  },
+  {
+    "name": "Отель Алматы",
+    "rating": 8.5,
+    "url": "https://ostrovok.ru/hotel/kazakhstan/almaty/almaty-hotel/",
+    "city_name": "Алматы",
+    "country_code": "KZ"
+  },
+  {
+    "name": "Отель Рахат Алматы",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/kazakhstan/almaty/rakhat/",
+    "city_name": "Алматы",
+    "country_code": "KZ"
+  },
+  {
+    "name": "Отель Хилтон Алматы",
+    "rating": 9.2,
+    "url": "https://ostrovok.ru/hotel/kazakhstan/almaty/hilton/",
+    "city_name": "Алматы",
+    "country_code": "KZ"
+  },
+  {
+    "name": "Отель Конрад Стамбул",
+    "rating": 9.1,
+    "url": "https://ostrovok.ru/hotel/turkey/istanbul/conrad/",
+    "city_name": "Стамбул",
+    "country_code": "TR"
+  },
+  {
+    "name": "Отель Чираган Палас",
+    "rating": 9.3,
+    "url": "https://ostrovok.ru/hotel/turkey/istanbul/ciragan-palace/",
+    "city_name": "Стамбул",
+    "country_code": "TR"
+  },
+  {
+    "name": "Отель Фур Сизонс Стамбул",
+    "rating": 9.0,
+    "url": "https://ostrovok.ru/hotel/turkey/istanbul/four-seasons/",
+    "city_name": "Стамбул",
+    "country_code": "TR"
+  },
+  {
+    "name": "Отель Пера Палас",
+    "rating": 8.7,
+    "url": "https://ostrovok.ru/hotel/turkey/istanbul/pera-palace/",
+    "city_name": "Стамбул",
+    "country_code": "TR"
+  },
+  {
+    "name": "Отель Ритц Карлтон Стамбул",
+    "rating": 9.2,
+    "url": "https://ostrovok.ru/hotel/turkey/istanbul/ritz-carlton/",
+    "city_name": "Стамбул",
+    "country_code": "TR"
+  },
+  {
+    "name": "Отель Анталия Резорт",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/turkey/antalya/antalya-resort/",
     "city_name": "Анталья",
     "country_code": "TR"
+  },
+  {
+    "name": "Отель Рамда Плаза Анталья",
+    "rating": 8.5,
+    "url": "https://ostrovok.ru/hotel/turkey/antalya/ramada-plaza/",
+    "city_name": "Анталья",
+    "country_code": "TR"
+  },
+  {
+    "name": "Отель Лара Бич Резорт",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/turkey/antalya/lara-beach/",
+    "city_name": "Анталья",
+    "country_code": "TR"
+  },
+  {
+    "name": "Отель Каир Марриотт",
+    "rating": 8.6,
+    "url": "https://ostrovok.ru/hotel/egypt/cairo/marriott/",
+    "city_name": "Каир",
+    "country_code": "EG"
+  },
+  {
+    "name": "Отель Нил Хилтон",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/egypt/cairo/nile-hilton/",
+    "city_name": "Каир",
+    "country_code": "EG"
+  },
+  {
+    "name": "Отель Софитель Каир",
+    "rating": 8.7,
+    "url": "https://ostrovok.ru/hotel/egypt/cairo/sofitel/",
+    "city_name": "Каир",
+    "country_code": "EG"
+  },
+  {
+    "name": "Отель Хургада Марриотт",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/egypt/hurghada/marriott/",
+    "city_name": "Хургада",
+    "country_code": "EG"
+  },
+  {
+    "name": "Отель Шарм-эль-Шейх Марриотт",
+    "rating": 9.0,
+    "url": "https://ostrovok.ru/hotel/egypt/sharm-el-sheikh/marriott/",
+    "city_name": "Шарм-эль-Шейх",
+    "country_code": "EG"
+  },
+  {
+    "name": "Отель Бурдж Аль Араб",
+    "rating": 9.5,
+    "url": "https://ostrovok.ru/hotel/uae/dubai/burj-al-arab/",
+    "city_name": "Дубай",
+    "country_code": "AE"
+  },
+  {
+    "name": "Отель Атлантис Палм",
+    "rating": 9.2,
+    "url": "https://ostrovok.ru/hotel/uae/dubai/atlantis-palm/",
+    "city_name": "Дубай",
+    "country_code": "AE"
+  },
+  {
+    "name": "Отель Бурдж Халифа",
+    "rating": 9.4,
+    "url": "https://ostrovok.ru/hotel/uae/dubai/burj-khalifa/",
+    "city_name": "Дубай",
+    "country_code": "AE"
+  },
+  {
+    "name": "Отель Эмирейтс Палас",
+    "rating": 9.1,
+    "url": "https://ostrovok.ru/hotel/uae/dubai/emirates-palace/",
+    "city_name": "Дубай",
+    "country_code": "AE"
+  },
+  {
+    "name": "Отель Абу-Даби Марриотт",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/uae/abu-dhabi/marriott/",
+    "city_name": "Абу-Даби",
+    "country_code": "AE"
+  },
+  {
+    "name": "Отель Шангра-Ла Абу-Даби",
+    "rating": 9.0,
+    "url": "https://ostrovok.ru/hotel/uae/abu-dhabi/shangri-la/",
+    "city_name": "Абу-Даби",
+    "country_code": "AE"
+  },
+  {
+    "name": "Отель Бангкок Марриотт",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/thailand/bangkok/marriott/",
+    "city_name": "Бангкок",
+    "country_code": "TH"
+  },
+  {
+    "name": "Отель Шератон Бангкок",
+    "rating": 8.7,
+    "url": "https://ostrovok.ru/hotel/thailand/bangkok/sheraton/",
+    "city_name": "Бангкок",
+    "country_code": "TH"
+  },
+  {
+    "name": "Отель Хилтон Бангкок",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/thailand/bangkok/hilton/",
+    "city_name": "Бангкок",
+    "country_code": "TH"
+  },
+  {
+    "name": "Отель Паттайя Марриотт",
+    "rating": 8.6,
+    "url": "https://ostrovok.ru/hotel/thailand/pattaya/marriott/",
+    "city_name": "Паттайя",
+    "country_code": "TH"
+  },
+  {
+    "name": "Отель Пхукет Марриотт",
+    "rating": 9.1,
+    "url": "https://ostrovok.ru/hotel/thailand/phuket/marriott/",
+    "city_name": "Пхукет",
+    "country_code": "TH"
+  },
+  {
+    "name": "Отель Мадрид Марриотт",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/spain/madrid/marriott/",
+    "city_name": "Мадрид",
+    "country_code": "ES"
+  },
+  {
+    "name": "Отель Хилтон Мадрид",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/spain/madrid/hilton/",
+    "city_name": "Мадрид",
+    "country_code": "ES"
+  },
+  {
+    "name": "Отель Барселона Марриотт",
+    "rating": 8.7,
+    "url": "https://ostrovok.ru/hotel/spain/barcelona/marriott/",
+    "city_name": "Барселона",
+    "country_code": "ES"
+  },
+  {
+    "name": "Отель Рим Марриотт",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/italy/rome/marriott/",
+    "city_name": "Рим",
+    "country_code": "IT"
+  },
+  {
+    "name": "Отель Хилтон Рим",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/italy/rome/hilton/",
+    "city_name": "Рим",
+    "country_code": "IT"
+  },
+  {
+    "name": "Отель Милан Марриотт",
+    "rating": 8.6,
+    "url": "https://ostrovok.ru/hotel/italy/milan/marriott/",
+    "city_name": "Милан",
+    "country_code": "IT"
+  },
+  {
+    "name": "Отель Париж Марриотт",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/france/paris/marriott/",
+    "city_name": "Париж",
+    "country_code": "FR"
+  },
+  {
+    "name": "Отель Хилтон Париж",
+    "rating": 9.0,
+    "url": "https://ostrovok.ru/hotel/france/paris/hilton/",
+    "city_name": "Париж",
+    "country_code": "FR"
+  },
+  {
+    "name": "Отель Берлин Марриотт",
+    "rating": 8.7,
+    "url": "https://ostrovok.ru/hotel/germany/berlin/marriott/",
+    "city_name": "Берлин",
+    "country_code": "DE"
+  },
+  {
+    "name": "Отель Хилтон Берлин",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/germany/berlin/hilton/",
+    "city_name": "Берлин",
+    "country_code": "DE"
+  },
+  {
+    "name": "Отель Лондон Марриотт",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/uk/london/marriott/",
+    "city_name": "Лондон",
+    "country_code": "GB"
+  },
+  {
+    "name": "Отель Хилтон Лондон",
+    "rating": 9.0,
+    "url": "https://ostrovok.ru/hotel/uk/london/hilton/",
+    "city_name": "Лондон",
+    "country_code": "GB"
+  },
+  {
+    "name": "Отель Нью-Йорк Марриотт",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/usa/new-york/marriott/",
+    "city_name": "Нью-Йорк",
+    "country_code": "US"
+  },
+  {
+    "name": "Отель Хилтон Нью-Йорк",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/usa/new-york/hilton/",
+    "city_name": "Нью-Йорк",
+    "country_code": "US"
+  },
+  {
+    "name": "Отель Лос-Анджелес Марриотт",
+    "rating": 8.7,
+    "url": "https://ostrovok.ru/hotel/usa/los-angeles/marriott/",
+    "city_name": "Лос-Анджелес",
+    "country_code": "US"
+  },
+  {
+    "name": "Отель Майами Марриотт",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/usa/miami/marriott/",
+    "city_name": "Майами",
+    "country_code": "US"
+  },
+  {
+    "name": "Отель Пекин Марриотт",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/china/beijing/marriott/",
+    "city_name": "Пекин",
+    "country_code": "CN"
+  },
+  {
+    "name": "Отель Шанхай Марриотт",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/china/shanghai/marriott/",
+    "city_name": "Шанхай",
+    "country_code": "CN"
   }
 ]

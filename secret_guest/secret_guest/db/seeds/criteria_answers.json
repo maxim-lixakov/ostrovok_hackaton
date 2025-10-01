@@ -1,29 +1,82 @@
 [
   {
-    "booking_code": "BOOK001",
-    "criterion_name": "Cleanliness",
-    "rate": 4,
-    "comment": "The hotel was quite clean",
-    "photos": [
-      { "s3_url": "https://s3.example.com/ca1_clean1.jpg" }
-    ]
+    "user_email": "guest@example.com",
+    "hotel_name": "Отель Вега Измайлово",
+    "criterion_name": "Чистота номеров",
+    "rating": 9,
+    "comment": "Номер был очень чистый, уборка проводилась ежедневно",
+    "created_at": "2025-01-18T10:30:00Z"
   },
   {
-    "booking_code": "BOOK001",
-    "criterion_name": "Service",
-    "rate": 4,
-    "comment": "Staff was polite but sometimes slow",
-    "photos": [
-      { "s3_url": "https://s3.example.com/ca1_service1.jpg" }
-    ]
+    "user_email": "guest@example.com",
+    "hotel_name": "Отель Вега Измайлово",
+    "criterion_name": "Качество сервиса",
+    "rating": 8,
+    "comment": "Персонал вежливый и отзывчивый",
+    "created_at": "2025-01-18T10:30:00Z"
   },
   {
-    "booking_code": "BOOK001",
-    "criterion_name": "Location",
-    "rate": 5,
-    "comment": "Perfect location near the center",
-    "photos": [
-      { "s3_url": "https://s3.example.com/ca1_location1.jpg" }
-    ]
+    "user_email": "guest@example.com",
+    "hotel_name": "Отель Вега Измайлово",
+    "criterion_name": "Состояние мебели",
+    "rating": 7,
+    "comment": "Мебель в хорошем состоянии, но есть небольшие потертости",
+    "created_at": "2025-01-18T10:30:00Z"
+  },
+  {
+    "user_email": "guest@example.com",
+    "hotel_name": "Отель Вега Измайлово",
+    "criterion_name": "Шумность",
+    "rating": 6,
+    "comment": "Слышен шум с улицы, особенно в утренние часы",
+    "created_at": "2025-01-18T10:30:00Z"
+  },
+  {
+    "user_email": "guest@example.com",
+    "hotel_name": "Отель Вега Измайлово",
+    "criterion_name": "Качество завтрака",
+    "rating": 8,
+    "comment": "Завтрак разнообразный и вкусный",
+    "created_at": "2025-01-18T10:30:00Z"
+  },
+  {
+    "user_email": "manager@example.com",
+    "hotel_name": "Radisson Blu Olympiyskiy Hotel",
+    "criterion_name": "Чистота номеров",
+    "rating": 10,
+    "comment": "Идеальная чистота, все безупречно",
+    "created_at": "2025-01-22T14:20:00Z"
+  },
+  {
+    "user_email": "manager@example.com",
+    "hotel_name": "Radisson Blu Olympiyskiy Hotel",
+    "criterion_name": "Качество сервиса",
+    "rating": 9,
+    "comment": "Профессиональный сервис на высшем уровне",
+    "created_at": "2025-01-22T14:20:00Z"
+  },
+  {
+    "user_email": "manager@example.com",
+    "hotel_name": "Radisson Blu Olympiyskiy Hotel",
+    "criterion_name": "Состояние мебели",
+    "rating": 9,
+    "comment": "Мебель новая и в отличном состоянии",
+    "created_at": "2025-01-22T14:20:00Z"
+  },
+  {
+    "user_email": "manager@example.com",
+    "hotel_name": "Radisson Blu Olympiyskiy Hotel",
+    "criterion_name": "Шумность",
+    "rating": 8,
+    "comment": "Тихий номер, хорошая звукоизоляция",
+    "created_at": "2025-01-22T14:20:00Z"
+  },
+  {
+    "user_email": "manager@example.com",
+    "hotel_name": "Radisson Blu Olympiyskiy Hotel",
+    "criterion_name": "Качество завтрака",
+    "rating": 9,
+    "comment": "Отличный завтрак с широким выбором",
+    "created_at": "2025-01-22T14:20:00Z"
   }
 ]
