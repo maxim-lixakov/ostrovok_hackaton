@@ -135,12 +135,14 @@ async def seed_hotels(session: AsyncSession):
         )
         city = (await session.execute(city_stmt)).scalar_one()
 
-        await get_or_create(
+        _, created = await get_or_create(
             session,
             Hotel,
             name=h["name"],
             defaults=dict(rating=h["rating"], url=h["url"], city_id=city.id),
         )
+        if created:
+            logging.info("Created hotel: %s", h["name"])
 
 
 async def seed_criteria(session: AsyncSession):
