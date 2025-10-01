@@ -29,7 +29,6 @@ INSTALLED_APPS = [
     "admin_interface",
     "colorfield",
     "import_export",
-    "django_celery_beat",
     "secret_guest_api",
 ]
 
