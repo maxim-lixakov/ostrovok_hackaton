@@ -2,140 +2,252 @@
   {
     "name": "Отель Вега Измайлово",
     "rating": 9.2,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/vega-izmaylovo/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid7467768/best_western_vega_hotel/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Отель Измайлово Бета",
     "rating": 8.8,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/izmaylovo-beta/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid7819740/otel_izmailovo_beta/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Отель Измайлово Гамма",
     "rating": 8.5,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/izmaylovo-gamma/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid7402135/otel_izmailovo_gamma/",
+    "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Измайлово Дельта",
+    "rating": 8.3,
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid7402133/otel_izmailovo_delta/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Radisson Blu Olympiyskiy Hotel",
     "rating": 9.0,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/radisson-blu-olympiyskiy/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid8869780/radisson_blu_olympiyskiy_hotel/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Отель Москва Красносельская",
     "rating": 8.6,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/moscow-krasnoselskaya/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid9751449/hilton_garden_inn_moscow_krasnoselskaya_hotel/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Апарт-отель Шерстон",
     "rating": 8.3,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/sherston/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid10440368/sherston_okruzhnaya_apart_hotel/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Амай-отель на Первомайской",
     "rating": 7.8,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/amay-pervomayskaya/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid9079357/na_pervomajskoj_hotel/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Отель Птица-Синица",
     "rating": 8.7,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/ptitsa-sinitsa/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid9987566/ptitsasinitsa_hotel/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Эрмитаж Отель",
     "rating": 8.9,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/ermitazh/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid7853735/ermitazh_otel/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Отель Palmira Art",
     "rating": 8.4,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/palmira-art/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid13287330/palmira_art_hotel/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Отель Восход",
     "rating": 7.2,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/voskhod/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid10006615/hotel_voshod/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Plaza Garden Moscow WTC Hotel",
     "rating": 9.0,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/plaza-garden-wtc/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid8075994/crowne_plaza_moscow_world_trade_centre/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Апарт-отель Измайловский парк",
     "rating": 8.8,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/izmaylovskiy-park/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid9761076/izmajlovskij_park_aparthotel/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Отель Элизиум",
     "rating": 7.8,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/elizium/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid9990818/elizium_na_pushkinskoj/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Отель Pentahotel Moscow Arbat",
     "rating": 8.7,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/pentahotel-arbat/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid8869717/pentahotel_moscow_arbat/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Капсульный отель TIMELAPSE",
     "rating": 8.2,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/timelapse/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid10852758/timelapse/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Отель Radisson Blu Белорусская Москва",
     "rating": 8.6,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/radisson-blu-belorusskaya/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid7858838/redisson_belorusskaia_moskva/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Хостел Good Mood",
     "rating": 9.0,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/good-mood/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid6585049/goodmood_hostel/",
     "city_name": "Москва",
     "country_code": "RU"
   },
   {
     "name": "Отель Hyatt Regency Moscow Petrovsky Park",
     "rating": 9.3,
-    "url": "https://ostrovok.ru/hotel/russia/moscow/hyatt-regency-petrovsky/",
+    "url": "https://ostrovok.ru/hotel/russia/moscow/mid10001298/petrovskij_park_congress_hotel/",
     "city_name": "Москва",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель ESENIN-LocuS",
+    "rating": 8.5,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid9763410/elocus_hotel/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Marins Park Hotel Novosibirsk",
+    "rating": 8.7,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid7401889/novosibirsk_kongress_hotel/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Гранд Автограф Отель Новосибирск",
+    "rating": 8.9,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid6540962/novosibirsk_marriott_hotel/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Cosmos Novosibirsk Hotel",
+    "rating": 8.3,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid10329836/cosmos_novosibirsk_hotel/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Апарт-отель Гостиниц.NET на Ядринцевской",
+    "rating": 7.9,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid9988671/gostinits_net_yadrintsevskaya/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель River Park",
+    "rating": 8.1,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid7821212/river_park_hotel_/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Апарт-отель BonApart",
+    "rating": 8.0,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid9993045/bonapart_aparthotel/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Апарт-Отель IQ Aparts",
+    "rating": 8.2,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid11290861/apartotel_iq_aparts/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель DoubleTree by Hilton Novosibirsk",
+    "rating": 8.8,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid7818027/doubletree_by_hilton_novosibirsk/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Гостиница Комфорт_Нск",
+    "rating": 7.5,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid6392099/comfort_hotel_10/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Хостел Авитель",
+    "rating": 7.8,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid10008593/hostel_avitel/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Отель Авитель",
+    "rating": 8.0,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid10656660/avitel_hotel_3/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Апартаменты Как дома 1",
+    "rating": 7.6,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid13392147/kak_doma_1_apartments_7/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "AZIMUT Отель Новосибирск",
+    "rating": 8.4,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid7821624/azimut_hotel_sibir/",
+    "city_name": "Новосибирск",
+    "country_code": "RU"
+  },
+  {
+    "name": "Апартаменты Соня",
+    "rating": 7.9,
+    "url": "https://ostrovok.ru/hotel/russia/novosibirsk/mid13297570/sonya_apartments/",
+    "city_name": "Новосибирск",
     "country_code": "RU"
   },
   {
     "name": "Гранд Отель Европа",
     "rating": 9.1,
-    "url": "https://ostrovok.ru/hotel/russia/st-petersburg/grand-hotel-europe/",
+    "url": "https://ostrovok.ru/hotel/russia/st-petersburg/grand_hotel_europe/",
     "city_name": "Санкт-Петербург",
     "country_code": "RU"
   },
