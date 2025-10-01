@@ -12,12 +12,18 @@ class Command(BaseCommand):
 
         try:
             # Mark all migrations as applied without running them
-            self.stdout.write("Marking migrations as applied...")
-            call_command("migrate", "--fake-initial", verbosity=0)
+            self.stdout.write(
+                "Marking migrations as applied..."
+            )
+            call_command(
+                "migrate", "--fake-initial", verbosity=0
+            )
 
             # Collect static files
             self.stdout.write("Collecting static files...")
-            call_command("collectstatic", "--noinput", verbosity=0)
+            call_command(
+                "collectstatic", "--noinput", verbosity=0
+            )
 
             # Create superuser if it doesn't exist
             self.stdout.write("Creating superuser...")
@@ -31,14 +37,22 @@ class Command(BaseCommand):
                     "admin@example.com",
                     verbosity=0,
                 )
-                self.stdout.write("Superuser created successfully")
+                self.stdout.write(
+                    "Superuser created successfully"
+                )
             except Exception:
-                self.stdout.write("Superuser already exists or error occurred")
+                self.stdout.write(
+                    "Superuser already exists or error occurred"
+                )
 
             self.stdout.write(
-                self.style.SUCCESS("Admin panel setup completed successfully!")
+                self.style.SUCCESS(
+                    "Admin panel setup completed successfully!"
+                )
             )
 
         except Exception as e:
-            self.stdout.write(self.style.ERROR(f"Error during setup: {e}"))
+            self.stdout.write(
+                self.style.ERROR(f"Error during setup: {e}")
+            )
             sys.exit(1)

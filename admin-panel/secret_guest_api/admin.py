@@ -22,7 +22,12 @@ from .models import (
 
 @admin.register(Country)
 class CountryAdmin(admin.ModelAdmin):
-    list_display = ["name", "city_count", "hotel_count", "created_at"]
+    list_display = [
+        "name",
+        "city_count",
+        "hotel_count",
+        "created_at",
+    ]
     search_fields = ["name"]
     list_filter = ["created_at"]
     ordering = ["name"]
@@ -33,14 +38,21 @@ class CountryAdmin(admin.ModelAdmin):
     city_count.short_description = "Cities"
 
     def hotel_count(self, obj):
-        return Hotel.objects.filter(city__country=obj).count()
+        return Hotel.objects.filter(
+            city__country=obj
+        ).count()
 
     hotel_count.short_description = "Hotels"
 
 
 @admin.register(City)
 class CityAdmin(admin.ModelAdmin):
-    list_display = ["name", "country", "hotel_count", "created_at"]
+    list_display = [
+        "name",
+        "country",
+        "hotel_count",
+        "created_at",
+    ]
     search_fields = ["name", "country__name"]
     list_filter = ["country", "created_at"]
     ordering = ["country__name", "name"]
@@ -61,7 +73,11 @@ class HotelAdmin(admin.ModelAdmin):
         "avg_rating",
         "created_at",
     ]
-    search_fields = ["name", "city__name", "city__country__name"]
+    search_fields = [
+        "name",
+        "city__name",
+        "city__country__name",
+    ]
     list_filter = ["city__country", "city", "created_at"]
     ordering = ["name"]
 
@@ -72,9 +88,9 @@ class HotelAdmin(admin.ModelAdmin):
 
     def avg_rating(self, obj):
         # Calculate average rating from criterion answers
-        avg = CriterionAnswer.objects.filter(visit__booking__hotel=obj).aggregate(
-            avg_rating=Avg("rate")
-        )["avg_rating"]
+        avg = CriterionAnswer.objects.filter(
+            visit__booking__hotel=obj
+        ).aggregate(avg_rating=Avg("rate"))["avg_rating"]
         return f"{avg:.2f}" if avg else "N/A"
 
     avg_rating.short_description = "Avg Rating"
@@ -95,7 +111,12 @@ class RoleAdmin(admin.ModelAdmin):
 @admin.register(UserRole)
 class UserRoleAdmin(admin.ModelAdmin):
     list_display = ["user", "role", "created_at"]
-    search_fields = ["user__email", "user__first_name", "user__last_name", "role__name"]
+    search_fields = [
+        "user__email",
+        "user__first_name",
+        "user__last_name",
+        "role__name",
+    ]
     list_filter = ["role", "created_at"]
     autocomplete_fields = ["user", "role"]
 
@@ -119,7 +140,12 @@ class BookingAdmin(admin.ModelAdmin):
         "user__last_name",
         "hotel__name",
     ]
-    list_filter = ["status", "hotel__city__country", "hotel__city", "created_at"]
+    list_filter = [
+        "status",
+        "hotel__city__country",
+        "hotel__city",
+        "created_at",
+    ]
     autocomplete_fields = ["user", "hotel"]
     date_hierarchy = "created_at"
 
@@ -139,8 +165,16 @@ class VisitAdmin(admin.ModelAdmin):
         "avg_rating",
         "created_at",
     ]
-    search_fields = ["booking__code", "booking__user__email", "booking__hotel__name"]
-    list_filter = ["status", "booking__hotel__city__country", "created_at"]
+    search_fields = [
+        "booking__code",
+        "booking__user__email",
+        "booking__hotel__name",
+    ]
+    list_filter = [
+        "status",
+        "booking__hotel__city__country",
+        "created_at",
+    ]
     autocomplete_fields = ["booking"]
     date_hierarchy = "created_at"
 
@@ -150,7 +184,9 @@ class VisitAdmin(admin.ModelAdmin):
     criteria_count.short_description = "Criteria"
 
     def avg_rating(self, obj):
-        avg = obj.criteria_answers.aggregate(avg_rating=Avg("rate"))["avg_rating"]
+        avg = obj.criteria_answers.aggregate(
+            avg_rating=Avg("rate")
+        )["avg_rating"]
         return f"{avg:.2f}" if avg else "N/A"
 
     avg_rating.short_description = "Avg Rating"
@@ -158,7 +194,12 @@ class VisitAdmin(admin.ModelAdmin):
 
 @admin.register(Criterion)
 class CriterionAdmin(admin.ModelAdmin):
-    list_display = ["name", "answer_count", "avg_rating", "created_at"]
+    list_display = [
+        "name",
+        "answer_count",
+        "avg_rating",
+        "created_at",
+    ]
     search_fields = ["name", "description"]
     list_filter = ["created_at"]
 
@@ -168,7 +209,9 @@ class CriterionAdmin(admin.ModelAdmin):
     answer_count.short_description = "Answers"
 
     def avg_rating(self, obj):
-        avg = obj.answers.aggregate(avg_rating=Avg("rate"))["avg_rating"]
+        avg = obj.answers.aggregate(avg_rating=Avg("rate"))[
+            "avg_rating"
+        ]
         return f"{avg:.2f}" if avg else "N/A"
 
     avg_rating.short_description = "Avg Rating"
@@ -184,7 +227,11 @@ class CriterionAnswerAdmin(admin.ModelAdmin):
         "photo_count",
         "created_at",
     ]
-    search_fields = ["criterion__name", "visit__booking__code", "comment"]
+    search_fields = [
+        "criterion__name",
+        "visit__booking__code",
+        "comment",
+    ]
     list_filter = [
         "criterion",
         "rate",
@@ -208,13 +255,23 @@ class CriterionAnswerAdmin(admin.ModelAdmin):
 
 @admin.register(CriterionAnswerPhoto)
 class CriterionAnswerPhotoAdmin(admin.ModelAdmin):
-    list_display = ["criterion_answer", "s3_url_link", "created_at"]
-    search_fields = ["criterion_answer__criterion__name", "s3_url"]
+    list_display = [
+        "criterion_answer",
+        "s3_url_link",
+        "created_at",
+    ]
+    search_fields = [
+        "criterion_answer__criterion__name",
+        "s3_url",
+    ]
     list_filter = ["created_at"]
     autocomplete_fields = ["criterion_answer"]
 
     def s3_url_link(self, obj):
-        return format_html('<a href="{}" target="_blank">View Photo</a>', obj.s3_url)
+        return format_html(
+            '<a href="{}" target="_blank">View Photo</a>',
+            obj.s3_url,
+        )
 
     s3_url_link.short_description = "Photo"
 
@@ -289,17 +346,22 @@ def analytics_view(request):
     }
 
     # Booking status distribution
-    booking_status = Booking.objects.values("status").annotate(count=Count("id"))
+    booking_status = Booking.objects.values(
+        "status"
+    ).annotate(count=Count("id"))
     context["booking_status"] = list(booking_status)
 
     # Visit status distribution
-    visit_status = Visit.objects.values("status").annotate(count=Count("id"))
+    visit_status = Visit.objects.values("status").annotate(
+        count=Count("id")
+    )
     context["visit_status"] = list(visit_status)
 
     # Average ratings by criterion
     criterion_ratings = (
         Criterion.objects.annotate(
-            avg_rating=Avg("answers__rate"), answer_count=Count("answers")
+            avg_rating=Avg("answers__rate"),
+            answer_count=Count("answers"),
         )
         .filter(answer_count__gt=0)
         .order_by("-avg_rating")
@@ -307,15 +369,15 @@ def analytics_view(request):
     context["criterion_ratings"] = criterion_ratings
 
     # Top hotels by bookings
-    top_hotels = Hotel.objects.annotate(booking_count=Count("bookings")).order_by(
-        "-booking_count"
-    )[:10]
+    top_hotels = Hotel.objects.annotate(
+        booking_count=Count("bookings")
+    ).order_by("-booking_count")[:10]
     context["top_hotels"] = top_hotels
 
     # Recent activity
-    recent_bookings = Booking.objects.select_related("user", "hotel").order_by(
-        "-created_at"
-    )[:10]
+    recent_bookings = Booking.objects.select_related(
+        "user", "hotel"
+    ).order_by("-created_at")[:10]
     context["recent_bookings"] = recent_bookings
 
     return render(request, "admin/analytics.html", context)
@@ -326,16 +388,26 @@ def booking_analytics_view(request):
     context = {
         "title": "Booking Analytics",
         "total_bookings": Booking.objects.count(),
-        "pending_bookings": Booking.objects.filter(status="pending").count(),
-        "confirmed_bookings": Booking.objects.filter(status="confirmed").count(),
-        "completed_bookings": Booking.objects.filter(status="completed").count(),
-        "cancelled_bookings": Booking.objects.filter(status="cancelled").count(),
+        "pending_bookings": Booking.objects.filter(
+            status="pending"
+        ).count(),
+        "confirmed_bookings": Booking.objects.filter(
+            status="confirmed"
+        ).count(),
+        "completed_bookings": Booking.objects.filter(
+            status="completed"
+        ).count(),
+        "cancelled_bookings": Booking.objects.filter(
+            status="cancelled"
+        ).count(),
     }
 
     # Booking trends by month
 
     monthly_bookings = (
-        Booking.objects.annotate(month=TruncMonth("created_at"))
+        Booking.objects.annotate(
+            month=TruncMonth("created_at")
+        )
         .values("month")
         .annotate(count=Count("id"))
         .order_by("month")
@@ -343,12 +415,14 @@ def booking_analytics_view(request):
     context["monthly_bookings"] = list(monthly_bookings)
 
     # Bookings by hotel
-    hotel_bookings = Hotel.objects.annotate(booking_count=Count("bookings")).order_by(
-        "-booking_count"
-    )[:10]
+    hotel_bookings = Hotel.objects.annotate(
+        booking_count=Count("bookings")
+    ).order_by("-booking_count")[:10]
     context["hotel_bookings"] = hotel_bookings
 
-    return render(request, "admin/analytics_bookings.html", context)
+    return render(
+        request, "admin/analytics_bookings.html", context
+    )
 
 
 def hotel_analytics_view(request):
@@ -361,17 +435,21 @@ def hotel_analytics_view(request):
     # Hotels with most bookings
     top_hotels = Hotel.objects.annotate(
         booking_count=Count("bookings"),
-        avg_rating=Avg("bookings__visits__criteria_answers__rate"),
+        avg_rating=Avg(
+            "bookings__visits__criteria_answers__rate"
+        ),
     ).order_by("-booking_count")[:10]
     context["top_hotels"] = top_hotels
 
     # Hotels by city
-    city_hotels = City.objects.annotate(hotel_count=Count("hotels")).order_by(
-        "-hotel_count"
-    )[:10]
+    city_hotels = City.objects.annotate(
+        hotel_count=Count("hotels")
+    ).order_by("-hotel_count")[:10]
     context["city_hotels"] = city_hotels
 
-    return render(request, "admin/analytics_hotels.html", context)
+    return render(
+        request, "admin/analytics_hotels.html", context
+    )
 
 
 def user_analytics_view(request):
@@ -379,24 +457,32 @@ def user_analytics_view(request):
     context = {
         "title": "User Statistics Analytics",
         "total_users": User.objects.count(),
-        "active_users": User.objects.filter(is_active=True).count(),
-        "staff_users": User.objects.filter(is_staff=True).count(),
+        "active_users": User.objects.filter(
+            is_active=True
+        ).count(),
+        "staff_users": User.objects.filter(
+            is_staff=True
+        ).count(),
     }
 
     # Users with most bookings
-    top_users = User.objects.annotate(booking_count=Count("bookings")).order_by(
-        "-booking_count"
-    )[:10]
+    top_users = User.objects.annotate(
+        booking_count=Count("bookings")
+    ).order_by("-booking_count")[:10]
     context["top_users"] = top_users
 
     # User registration trends
 
     monthly_users = (
-        User.objects.annotate(month=TruncMonth("created_at"))
+        User.objects.annotate(
+            month=TruncMonth("created_at")
+        )
         .values("month")
         .annotate(count=Count("id"))
         .order_by("month")
     )
     context["monthly_users"] = list(monthly_users)
 
-    return render(request, "admin/analytics_users.html", context)
+    return render(
+        request, "admin/analytics_users.html", context
+    )

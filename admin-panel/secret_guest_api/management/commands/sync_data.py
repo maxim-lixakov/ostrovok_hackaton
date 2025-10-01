@@ -21,15 +21,24 @@ class Command(BaseCommand):
     help = "Sync data from existing tables to Django models"
 
     def handle(self, *args, **options):
-        self.stdout.write("Starting data synchronization...")
+        self.stdout.write(
+            "Starting data synchronization..."
+        )
 
         with connection.cursor() as cursor:
             # Sync Countries
             self.stdout.write("Syncing countries...")
-            cursor.execute("SELECT id, name, created_at, updated_at FROM country")
+            cursor.execute(
+                "SELECT id, name, created_at, updated_at FROM country"
+            )
             countries_data = cursor.fetchall()
 
-            for country_id, name, created_at, updated_at in countries_data:
+            for (
+                country_id,
+                name,
+                created_at,
+                updated_at,
+            ) in countries_data:
                 Country.objects.get_or_create(
                     id=country_id,
                     defaults={
@@ -46,9 +55,17 @@ class Command(BaseCommand):
             )
             cities_data = cursor.fetchall()
 
-            for city_id, name, country_id, created_at, updated_at in cities_data:
+            for (
+                city_id,
+                name,
+                country_id,
+                created_at,
+                updated_at,
+            ) in cities_data:
                 try:
-                    country = Country.objects.get(id=country_id)
+                    country = Country.objects.get(
+                        id=country_id
+                    )
                     City.objects.get_or_create(
                         id=city_id,
                         defaults={
@@ -100,10 +117,17 @@ class Command(BaseCommand):
 
             # Sync Roles
             self.stdout.write("Syncing roles...")
-            cursor.execute("SELECT id, name, created_at, updated_at FROM role")
+            cursor.execute(
+                "SELECT id, name, created_at, updated_at FROM role"
+            )
             roles_data = cursor.fetchall()
 
-            for role_id, name, created_at, updated_at in roles_data:
+            for (
+                role_id,
+                name,
+                created_at,
+                updated_at,
+            ) in roles_data:
                 Role.objects.get_or_create(
                     id=role_id,
                     defaults={
@@ -156,16 +180,27 @@ class Command(BaseCommand):
             )
             user_roles_data = cursor.fetchall()
 
-            for user_id, role_id, created_at, updated_at in user_roles_data:
+            for (
+                user_id,
+                role_id,
+                created_at,
+                updated_at,
+            ) in user_roles_data:
                 try:
                     user = User.objects.get(id=user_id)
                     role = Role.objects.get(id=role_id)
                     UserRole.objects.get_or_create(
                         user=user,
                         role=role,
-                        defaults={"created_at": created_at, "updated_at": updated_at},
+                        defaults={
+                            "created_at": created_at,
+                            "updated_at": updated_at,
+                        },
                     )
-                except (User.DoesNotExist, Role.DoesNotExist):
+                except (
+                    User.DoesNotExist,
+                    Role.DoesNotExist,
+                ):
                     self.stdout.write(
                         f"Warning: User {user_id} or Role {role_id} not found"
                     )
@@ -205,7 +240,10 @@ class Command(BaseCommand):
                             "updated_at": updated_at,
                         },
                     )
-                except (User.DoesNotExist, Hotel.DoesNotExist):
+                except (
+                    User.DoesNotExist,
+                    Hotel.DoesNotExist,
+                ):
                     self.stdout.write(
                         f"Warning: User {user_id} or Hotel {hotel_id} "
                         f"not found for booking {code}"
@@ -218,9 +256,17 @@ class Command(BaseCommand):
             )
             visits_data = cursor.fetchall()
 
-            for visit_id, booking_id, status, created_at, updated_at in visits_data:
+            for (
+                visit_id,
+                booking_id,
+                status,
+                created_at,
+                updated_at,
+            ) in visits_data:
                 try:
-                    booking = Booking.objects.get(id=booking_id)
+                    booking = Booking.objects.get(
+                        id=booking_id
+                    )
                     Visit.objects.get_or_create(
                         id=visit_id,
                         defaults={
@@ -260,7 +306,9 @@ class Command(BaseCommand):
                 )
 
             # Sync CriterionAnswers
-            self.stdout.write("Syncing criterion answers...")
+            self.stdout.write(
+                "Syncing criterion answers..."
+            )
             cursor.execute(
                 "SELECT id, criterion_id, visit_id, rate, comment, "
                 "created_at, updated_at FROM criterion_answer"
@@ -277,7 +325,9 @@ class Command(BaseCommand):
                 updated_at,
             ) in criterion_answers_data:
                 try:
-                    criterion = Criterion.objects.get(id=criterion_id)
+                    criterion = Criterion.objects.get(
+                        id=criterion_id
+                    )
                     visit = Visit.objects.get(id=visit_id)
                     CriterionAnswer.objects.get_or_create(
                         id=answer_id,
@@ -290,14 +340,19 @@ class Command(BaseCommand):
                             "updated_at": updated_at,
                         },
                     )
-                except (Criterion.DoesNotExist, Visit.DoesNotExist):
+                except (
+                    Criterion.DoesNotExist,
+                    Visit.DoesNotExist,
+                ):
                     self.stdout.write(
                         f"Warning: Criterion {criterion_id} or Visit {visit_id} "
                         f"not found for answer {answer_id}"
                     )
 
             # Sync CriterionAnswerPhotos
-            self.stdout.write("Syncing criterion answer photos...")
+            self.stdout.write(
+                "Syncing criterion answer photos..."
+            )
             cursor.execute(
                 "SELECT id, criterion_answer_id, s3_url, created_at, updated_at "
                 "FROM criterion_answer_photo"
@@ -312,8 +367,10 @@ class Command(BaseCommand):
                 updated_at,
             ) in photos_data:
                 try:
-                    criterion_answer = CriterionAnswer.objects.get(
-                        id=criterion_answer_id
+                    criterion_answer = (
+                        CriterionAnswer.objects.get(
+                            id=criterion_answer_id
+                        )
                     )
                     CriterionAnswerPhoto.objects.get_or_create(
                         id=photo_id,
@@ -368,4 +425,8 @@ class Command(BaseCommand):
                     },
                 )
 
-        self.stdout.write(self.style.SUCCESS("Data synchronization completed!"))
+        self.stdout.write(
+            self.style.SUCCESS(
+                "Data synchronization completed!"
+            )
+        )
