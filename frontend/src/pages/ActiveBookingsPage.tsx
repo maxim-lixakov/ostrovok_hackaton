@@ -35,7 +35,7 @@ export default function ActiveBookingsPage() {
   const fetchActiveBookings = async () => {
     try {
       setLoading(true)
-      const response = await fetch(`${API_BASE}/bookings/`, {
+      const response = await fetch(`${API_BASE}/bookings`, {
         headers: { ...authHeader() }
       })
 

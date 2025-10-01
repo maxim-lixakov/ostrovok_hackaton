@@ -4,6 +4,7 @@ Management command to generate realistic data for hotel testing.
 
 import random
 from datetime import date, datetime, timedelta
+
 from django.core.management.base import BaseCommand
 from django.db import connection
 
