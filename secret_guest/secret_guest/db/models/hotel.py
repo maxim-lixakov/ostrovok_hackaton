@@ -18,4 +18,7 @@ class Hotel(Base, TimestampMixin):
     city = relationship("City", back_populates="hotels")
 
     def __repr__(self) -> str:
-        return f"Hotel(name={self.name}, country={self.country}, city={self.city}, rating={self.rating}, url={self.url})"
+        return (
+            f"Hotel(name={self.name}, country={self.country}, "
+            f"city={self.city}, rating={self.rating}, url={self.url})"
+        )

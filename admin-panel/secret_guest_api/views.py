@@ -28,7 +28,7 @@ def admin_index(request):
     <!DOCTYPE html>
     <html>
     <head>
-        <title>Django Administration</title>
+        <title>Ostrovok Secret Guest</title>
         <style>
             body {{ font-family: Arial, sans-serif; margin: 40px; }}
             .header {{
@@ -54,8 +54,8 @@ def admin_index(request):
     </head>
     <body>
         <div class="header">
-            <h1>Django Administration</h1>
-            <p>Welcome to the admin panel. Authentication has been disabled.</p>
+            <h1>Ostrovok Secret Guest</h1>
+            <p>Welcome to the admin panel.</p>
         </div>
         <div class="content">
             <div class="stats">

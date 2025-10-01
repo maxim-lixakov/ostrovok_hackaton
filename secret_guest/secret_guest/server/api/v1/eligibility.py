@@ -28,7 +28,8 @@ async def check_eligibility(_: EmptyPayload | None = None):
     reasons: list[str] = []
     if ostrovok_rating < 4.0:
         reasons.append(
-            f"Рейтинг в Островке должен быть не менее 4.0 (у вас {ostrovok_rating:.1f})",
+            f"Рейтинг в Островке должен быть не менее 4.0 "
+            f"(у вас {ostrovok_rating:.1f})",
         )
     if booking_count < 5:
         reasons.append(

@@ -39,7 +39,9 @@ async def get_hotels(
                 normalized_hotels.append({"id": getattr(h, "id", None)})
 
     has_more = end_index < len(hotels)
-    total_pages = (len(hotels) + hotels_per_page - 1) // hotels_per_page if hotels else 0
+    total_pages = (
+        (len(hotels) + hotels_per_page - 1) // hotels_per_page if hotels else 0
+    )
 
     return {
         "hotels": normalized_hotels,

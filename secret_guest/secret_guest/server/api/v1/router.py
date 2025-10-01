@@ -6,7 +6,9 @@ from secret_guest.server.api.v1.bookings import router as booking_router
 from secret_guest.server.api.v1.cities import router as city_router
 from secret_guest.server.api.v1.countries import router as country_router
 from secret_guest.server.api.v1.criteria import router as criterion_router
-from secret_guest.server.api.v1.criteria_answers import router as criterion_answer_router
+from secret_guest.server.api.v1.criteria_answers import (
+    router as criterion_answer_router,
+)
 from secret_guest.server.api.v1.estimation import router as estimation_router
 from secret_guest.server.api.v1.health import router as health_router
 from secret_guest.server.api.v1.hotels import router as hotel_router

@@ -24,4 +24,8 @@ class Booking(Base, TimestampMixin):
     user = relationship("User")
 
     def __repr__(self) -> str:
-        return f"Booking(code={self.code}, user_id={self.user_id}, hotel_id={self.hotel_id}, since={self.since}, until={self.until}, code={self.code}, status={self.status})"
+        return (
+            f"Booking(code={self.code}, user_id={self.user_id}, "
+            f"hotel_id={self.hotel_id}, since={self.since}, "
+            f"until={self.until}, status={self.status})"
+        )

@@ -1,102 +1,122 @@
 [
   {
-    "user_email": "guest@example.com",
+    "user_email": "alex.petrov@ostrovok.ru",
     "hotel_name": "Отель Вега Измайлово",
+    "booking_code": "BK000001",
     "visit_date": "2025-01-15",
     "purpose": "business",
     "duration_days": 3,
     "rating": 8.5,
     "comment": "Хороший отель для деловых поездок",
-    "created_at": "2025-01-18T10:30:00Z"
+    "created_at": "2025-01-18T10:30:00Z",
+    "status": "completed"
   },
   {
-    "user_email": "manager@example.com",
+    "user_email": "elena.smirnova@ostrovok.ru",
     "hotel_name": "Radisson Blu Olympiyskiy Hotel",
     "visit_date": "2025-01-20",
     "purpose": "business",
     "duration_days": 2,
     "rating": 9.2,
     "comment": "Отличный отель, рекомендую",
-    "created_at": "2025-01-22T14:20:00Z"
+    "created_at": "2025-01-22T14:20:00Z",
+    "booking_code": "BK000002",
+    "status": "completed"
   },
   {
-    "user_email": "user@example.com",
+    "user_email": "ivanovdm@ostrovok.ru",
     "hotel_name": "Отель Птица-Синица",
     "visit_date": "2025-02-01",
     "purpose": "leisure",
     "duration_days": 2,
     "rating": 7.8,
     "comment": "Неплохой отель для отдыха",
-    "created_at": "2025-02-03T09:15:00Z"
+    "created_at": "2025-02-03T09:15:00Z",
+    "booking_code": "BK000003",
+    "status": "completed"
   },
   {
-    "user_email": "guest@example.com",
+    "user_email": "alex.petrov@ostrovok.ru",
     "hotel_name": "Отель Измайлово Бета",
     "visit_date": "2025-02-10",
     "purpose": "business",
     "duration_days": 2,
     "rating": 8.0,
     "comment": "Удобное расположение",
-    "created_at": "2025-02-12T11:45:00Z"
+    "created_at": "2025-02-12T11:45:00Z",
+    "booking_code": "BK000004",
+    "status": "completed"
   },
   {
-    "user_email": "manager@example.com",
+    "user_email": "elena.smirnova@ostrovok.ru",
     "hotel_name": "Отель Москва Красносельская",
     "visit_date": "2025-02-15",
     "purpose": "business",
     "duration_days": 2,
     "rating": 8.7,
     "comment": "Хороший сервис и удобства",
-    "created_at": "2025-02-17T16:30:00Z"
+    "created_at": "2025-02-17T16:30:00Z",
+    "booking_code": "BK000005",
+    "status": "completed"
   },
   {
-    "user_email": "user@example.com",
+    "user_email": "ivanovdm@ostrovok.ru",
     "hotel_name": "Апарт-отель Шерстон",
     "visit_date": "2025-02-20",
     "purpose": "leisure",
     "duration_days": 2,
     "rating": 6.5,
     "comment": "Отель требует обновления",
-    "created_at": "2025-02-22T13:20:00Z"
+    "created_at": "2025-02-22T13:20:00Z",
+    "booking_code": "BK000006",
+    "status": "completed"
   },
   {
-    "user_email": "guest@example.com",
+    "user_email": "alex.petrov@ostrovok.ru",
     "hotel_name": "Отель Эрмитаж",
     "visit_date": "2025-03-01",
     "purpose": "business",
     "duration_days": 3,
     "rating": 9.0,
     "comment": "Превосходный отель",
-    "created_at": "2025-03-04T08:10:00Z"
+    "created_at": "2025-03-04T08:10:00Z",
+    "booking_code": "BK000007",
+    "status": "completed"
   },
   {
-    "user_email": "manager@example.com",
+    "user_email": "elena.smirnova@ostrovok.ru",
     "hotel_name": "Отель Palmira Art",
     "visit_date": "2025-03-05",
     "purpose": "business",
     "duration_days": 2,
     "rating": 8.3,
     "comment": "Хороший отель для бизнеса",
-    "created_at": "2025-03-07T12:35:00Z"
+    "created_at": "2025-03-07T12:35:00Z",
+    "booking_code": "BK000008",
+    "status": "completed"
   },
   {
-    "user_email": "user@example.com",
+    "user_email": "ivanovdm@ostrovok.ru",
     "hotel_name": "Отель Восход",
     "visit_date": "2025-03-10",
     "purpose": "leisure",
     "duration_days": 2,
     "rating": 5.8,
     "comment": "Отель требует серьезного ремонта",
-    "created_at": "2025-03-12T15:45:00Z"
+    "created_at": "2025-03-12T15:45:00Z",
+    "booking_code": "BK000009",
+    "status": "completed"
   },
   {
-    "user_email": "guest@example.com",
+    "user_email": "alex.petrov@ostrovok.ru",
     "hotel_name": "Plaza Garden Moscow WTC Hotel",
     "visit_date": "2025-03-15",
     "purpose": "business",
     "duration_days": 3,
     "rating": 9.5,
     "comment": "Идеальный отель для деловых поездок",
-    "created_at": "2025-03-18T10:20:00Z"
+    "created_at": "2025-03-18T10:20:00Z",
+    "booking_code": "BK000010",
+    "status": "completed"
   }
 ]

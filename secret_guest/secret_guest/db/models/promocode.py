@@ -15,7 +15,11 @@ class Promocode(Base, TimestampMixin):
     discount_rate: Mapped[int] = mapped_column(Integer)
 
     def __repr__(self) -> str:
-        return f"Promocode(code={self.code}, description={self.description}, expiration_date={self.expiration_date}, discount_rate={self.expiration_date})"
+        return (
+            f"Promocode(code={self.code}, description={self.description}, "
+            f"expiration_date={self.expiration_date}, "
+            f"discount_rate={self.discount_rate})"
+        )
 
 
 class PromocodeActivation(Base, TimestampMixin):
@@ -37,4 +41,7 @@ class PromocodeActivation(Base, TimestampMixin):
     )
 
     def __repr__(self) -> str:
-        return f"PromocodeActivation(promocode_id={self.promocode_id}, user_id={self.user_id}, activated_at={self.activated_at})"
+        return (
+            f"PromocodeActivation(promocode_id={self.promocode_id}, "
+            f"user_id={self.user_id}, activated_at={self.activated_at})"
+        )

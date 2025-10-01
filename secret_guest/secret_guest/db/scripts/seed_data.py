@@ -6,7 +6,11 @@ from pathlib import Path
 
 import bcrypt
 from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import (
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
 
 from secret_guest.db.models import (
     Booking,
@@ -131,50 +135,100 @@ async def seed_hotels(session: AsyncSession):
         )
         city = (await session.execute(city_stmt)).scalar_one()
 
-        await get_or_create(
+        _, created = await get_or_create(
             session,
             Hotel,
             name=h["name"],
             defaults=dict(rating=h["rating"], url=h["url"], city_id=city.id),
         )
+        if created:
+            logging.info("Created hotel: %s", h["name"])
 
 
 async def seed_criteria(session: AsyncSession):
     for c in load_json("criteria"):
-        _, created = await get_or_create(session, Criterion, name=c["name"], defaults=c)
+        # Extract only the fields that exist in the Criterion model
+        criterion_data = {
+            "name": c["name"],
+            "description": c.get("description"),
+            "weight": c.get("weight", 1.0),
+            "scale_min": c.get("scale_min", 1),
+            "scale_max": c.get("scale_max", 5),
+            "requires_photo": c.get("requires_photo", False),
+            "requires_measurement": c.get("requires_measurement", False),
+            "measurement_unit": c.get("measurement_unit"),
+            "is_checklist": c.get("is_checklist", False),
+            "is_active": c.get("is_active", True),
+        }
+        _, created = await get_or_create(
+            session, Criterion, name=c["name"], defaults=criterion_data
+        )
         if created:
             logging.info("Created criteria: %s", c["name"])
 
 
 async def seed_promocodes(session: AsyncSession):
     for p in load_json("promocodes"):
-        p["expiration_date"] = date.fromisoformat(p["expiration_date"])
-        _, created = await get_or_create(session, Promocode, code=p["code"], defaults=p)
+        # Map the seed data fields to the model fields
+        promocode_data = {
+            "code": p["code"],
+            "description": p.get("description", ""),
+            "expiration_date": date.fromisoformat(p["valid_until"]),
+            "discount_rate": p["discount_percent"],
+        }
+        _, created = await get_or_create(
+            session, Promocode, code=p["code"], defaults=promocode_data
+        )
         if created:
             logging.info("Created promocode: %s", p["code"])
 
 
 async def seed_bookings(session: AsyncSession):
-    for b in load_json("bookings"):
+    for i, b in enumerate(load_json("bookings")):
         user_stmt = select(User).where(User.email == b["user_email"])
-        user = (await session.execute(user_stmt)).scalar_one()
+        user_result = await session.execute(user_stmt)
+        user = user_result.scalar_one_or_none()
+        if user is None:
+            logging.error("User not found: %s", b["user_email"])
+            # List available users for debugging
+            all_users_stmt = select(User.email)
+            all_users_result = await session.execute(all_users_stmt)
+            all_users = all_users_result.scalars().all()
+            logging.error("Available users: %s", all_users[:10])
+            raise Exception(f"User not found: {b['user_email']}")
 
         hotel_stmt = select(Hotel).where(Hotel.name == b["hotel_name"])
-        hotel = (await session.execute(hotel_stmt)).scalar_one()
+        hotel_result = await session.execute(hotel_stmt)
+        hotel = hotel_result.scalar_one_or_none()
+
+        if hotel is None:
+            logging.error("Hotel not found: %s", b["hotel_name"])
+            # List available hotels for debugging
+            all_hotels_stmt = select(Hotel.name)
+            all_hotels_result = await session.execute(all_hotels_stmt)
+            all_hotels = all_hotels_result.scalars().all()
+            logging.error("Available hotels: %s", all_hotels[:10])
+            raise Exception(f"Hotel not found: {b['hotel_name']}")
+
+        hotel = hotel
+
+        # Generate a unique booking code
+        booking_code = f"BK{i+1:06d}"
 
         _, created = await get_or_create(
             session,
             Booking,
-            code=b["code"],
+            code=booking_code,
             defaults=dict(
                 user_id=user.id,
                 hotel_id=hotel.id,
-                since=date.fromisoformat(b["since"]),
-                until=date.fromisoformat(b["until"]),
+                since=date.fromisoformat(b["check_in"]),
+                until=date.fromisoformat(b["check_out"]),
+                status=b["status"],
             ),
         )
         if created:
-            logging.info("Created booking: %s", b["code"])
+            logging.info("Created booking: %s", booking_code)
 
 
 async def seed_visits(session: AsyncSession):
@@ -200,37 +254,37 @@ async def seed_visits(session: AsyncSession):
 
 async def seed_criteria_answers(session: AsyncSession):
     for r in load_json("criteria_answers"):
-        booking_stmt = select(Booking).where(Booking.code == r["booking_code"])
-        booking = (await session.execute(booking_stmt)).scalar_one()
+        # Find visit by visit_id instead of booking_code
+        visit_stmt = select(Visit).where(Visit.id == r["visit_id"])
+        visit = (await session.execute(visit_stmt)).scalar_one()
 
-        visit, visit_created = await get_or_create(
-            session,
-            Visit,
-            booking_id=booking.id,
-            defaults=dict(status="completed"),
-        )
-        if visit_created:
-            logging.info("Created visit for booking %s", r["booking_code"])
-
-        criterion_stmt = select(Criterion).where(Criterion.name == r["criterion_name"])
+        criterion_stmt = select(Criterion).where(Criterion.id == r["criterion_id"])
         criterion = (await session.execute(criterion_stmt)).scalar_one()
+
+        # Extract only the fields that exist in the CriterionAnswer model
+        answer_data = {
+            "rate": r.get("rate"),
+            "comment": r.get("comment"),
+            "measurement_value": r.get("measurement_value"),
+            "measurement_unit": r.get("measurement_unit"),
+            "time_value": r.get("time_value"),
+            "checklist_items": r.get("checklist_items"),
+            "is_positive": r.get("is_positive"),
+            "evidence_photos": r.get("evidence_photos"),
+        }
 
         criterion_answer, criterion_answer_created = await get_or_create(
             session,
             CriterionAnswer,
             visit_id=visit.id,
             criterion_id=criterion.id,
-            defaults=dict(
-                rate=r["rate"],
-                comment=r["comment"],
-            ),
+            defaults=answer_data,
         )
         if criterion_answer_created:
             logging.info(
-                "Created criterion_answer for visit %s (booking=%s, criterion=%s)",
+                "Created criterion_answer for visit %s (criterion=%s)",
                 visit.id,
-                r["booking_code"],
-                r["criterion_name"],
+                criterion.name,
             )
 
         for photo in r.get("photos", []):
@@ -261,14 +315,23 @@ async def main():
 
     async with SessionLocal() as session:
         await seed_roles(session)
+        await session.flush()
         await seed_users(session)
+        await session.flush()
         await seed_countries(session)
+        await session.flush()
         await seed_cities(session)
+        await session.flush()
         await seed_hotels(session)
+        await session.flush()
         await seed_criteria(session)
+        await session.flush()
         await seed_promocodes(session)
+        await session.flush()
         await seed_bookings(session)
+        await session.flush()
         await seed_visits(session)
+        await session.flush()
         await seed_criteria_answers(session)
         await session.commit()
 

@@ -1,44 +1,44 @@
 [
   {
-    "email": "guest@example.com",
+    "email": "alex.petrov@ostrovok.ru",
     "password": "guest123",
     "first_name": "Александр",
     "last_name": "Петров",
     "phone": "+7-900-123-45-67",
     "dob": "1985-03-15",
     "role": "secret_guest",
-    "username": "guest@example.com",
+    "username": "alex.petrov@ostrovok.ru",
     "is_superuser": true,
     "is_staff": true,
     "is_active": true,
-    "date_joined": "2025-01-01T00:00:00Z"
+    "date_joined": "2025-04-12"
   },
   {
-    "email": "manager@example.com",
+    "email": "elena.smirnova@ostrovok.ru",
     "password": "manager123",
     "first_name": "Елена",
     "last_name": "Смирнова",
     "phone": "+7-900-234-56-78",
     "dob": "1982-07-22",
     "role": "manager",
-    "username": "manager@example.com",
+    "username": "elena.smirnova@ostrovok.ru",
     "is_superuser": true,
     "is_staff": true,
     "is_active": true,
-    "date_joined": "2025-01-01T00:00:00Z"
+    "date_joined": "2025-05-02"
   },
   {
-    "email": "user@example.com",
+    "email": "ivanovdm@ostrovok.ru",
     "password": "user123",
     "first_name": "Дмитрий",
     "last_name": "Иванов",
     "phone": "+7-900-345-67-89",
     "dob": "1990-11-08",
     "role": "user",
-    "username": "user@example.com",
+    "username": "ivanovdm@ostrovok.ru",
     "is_superuser": false,
     "is_staff": false,
     "is_active": true,
-    "date_joined": "2025-01-01T00:00:00Z"
+    "date_joined": "2025-09-24"
   }
 ]
