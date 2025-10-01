@@ -165,8 +165,13 @@ def booking_analytics_view(request):
                     font-weight: bold;
                     color: #333;
                 }}
-                .chart-container {{
+                .charts-grid {{
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 20px;
                     margin: 20px 0;
+                }}
+                .chart-container {{
                     background: white;
                     padding: 20px;
                     border-radius: 5px;
@@ -233,24 +238,28 @@ def booking_analytics_view(request):
                 </div>
             </div>
 
-            <div class="chart-container">
-                <h3>Распределение по статусам</h3>
-                <canvas id="statusChart" width="400" height="200"></canvas>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Распределение по статусам</h3>
+                    <canvas id="statusChart" width="300" height="150"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Бронирования по дням (последние 30 дней)</h3>
+                    <canvas id="dailyChart" width="300" height="150"></canvas>
+                </div>
             </div>
 
-            <div class="chart-container">
-                <h3>Бронирования по дням (последние 30 дней)</h3>
-                <canvas id="dailyChart" width="400" height="200"></canvas>
-            </div>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Бронирования по неделям (последние 12 недель)</h3>
+                    <canvas id="weeklyChart" width="300" height="150"></canvas>
+                </div>
 
-            <div class="chart-container">
-                <h3>Бронирования по неделям (последние 12 недель)</h3>
-                <canvas id="weeklyChart" width="400" height="200"></canvas>
-            </div>
-
-            <div class="chart-container">
-                <h3>Бронирования по месяцам (последние 12 месяцев)</h3>
-                <canvas id="monthlyChart" width="400" height="200"></canvas>
+                <div class="chart-container">
+                    <h3>Бронирования по месяцам (последние 12 месяцев)</h3>
+                    <canvas id="monthlyChart" width="300" height="150"></canvas>
+                </div>
             </div>
 
             <div class="bookings-table">

@@ -3,6 +3,7 @@ Users analytics view for comprehensive user behavior analysis.
 """
 
 import json
+
 from django.db import connection
 from django.http import HttpResponse
 from django.views.decorators.cache import never_cache
@@ -13,17 +14,18 @@ from django.views.decorators.csrf import csrf_exempt
 @never_cache
 def users_analytics_view(request):
     """Comprehensive users analytics with booking distributions."""
-    
+
     try:
         # Get user statistics
         with connection.cursor() as cursor:
             # Total users count
             cursor.execute('SELECT COUNT(*) FROM "user"')
             total_users = cursor.fetchone()[0]
-            
+
             # Users with bookings distribution
-            cursor.execute("""
-                SELECT 
+            cursor.execute(
+                """
+                SELECT
                     u.id,
                     u.first_name,
                     u.last_name,
@@ -33,12 +35,14 @@ def users_analytics_view(request):
                 LEFT JOIN booking b ON u.id = b.user_id
                 GROUP BY u.id, u.first_name, u.last_name, u.email
                 ORDER BY booking_count DESC
-            """)
+            """
+            )
             users_with_bookings = cursor.fetchall()
-            
+
             # Users with pending bookings
-            cursor.execute("""
-                SELECT 
+            cursor.execute(
+                """
+                SELECT
                     u.id,
                     u.first_name,
                     u.last_name,
@@ -49,20 +53,23 @@ def users_analytics_view(request):
                 GROUP BY u.id, u.first_name, u.last_name, u.email
                 HAVING COUNT(b.id) > 0
                 ORDER BY pending_count DESC
-            """)
+            """
+            )
             users_with_pending = cursor.fetchall()
-            
+
             # Booking status distribution
-            cursor.execute("""
-                SELECT 
+            cursor.execute(
+                """
+                SELECT
                     b.status,
                     COUNT(*) as count
                 FROM booking b
                 GROUP BY b.status
                 ORDER BY count DESC
-            """)
+            """
+            )
             booking_status_distribution = cursor.fetchall()
-        
+
         # Build HTML response
         html = f"""
         <!DOCTYPE html>
@@ -142,7 +149,7 @@ def users_analytics_view(request):
                 <h1>👥 Аналитика пользователей</h1>
                 <p>Анализ поведения пользователей и распределения бронирований</p>
             </div>
-            
+
             <div class="stats-grid">
                 <div class="stat-card">
                     <h3>Всего пользователей</h3>
@@ -161,12 +168,12 @@ def users_analytics_view(request):
                     <div class="number">{sum(u[4] for u in users_with_bookings)}</div>
                 </div>
             </div>
-            
+
             <div class="chart-container">
                 <h3>Статусы бронирований</h3>
                 <canvas id="statusChart" width="400" height="200"></canvas>
             </div>
-            
+
             <div class="users-table">
                 <h3 style="padding: 20px; margin: 0; background: #f8f9fa;">Пользователи с бронированиями</h3>
                 <table>
@@ -179,7 +186,7 @@ def users_analytics_view(request):
                     </thead>
                     <tbody>
         """
-        
+
         for user in users_with_bookings:
             if user[4] > 0:  # Only show users with bookings
                 html += f"""
@@ -189,12 +196,12 @@ def users_analytics_view(request):
                             <td>{user[4]}</td>
                         </tr>
                 """
-        
+
         html += """
                     </tbody>
                 </table>
             </div>
-            
+
             <div class="users-table">
                 <h3 style="padding: 20px; margin: 0; background: #f8f9fa;">Пользователи с ожидающими бронированиями</h3>
                 <table>
@@ -207,7 +214,7 @@ def users_analytics_view(request):
                     </thead>
                     <tbody>
         """
-        
+
         for user in users_with_pending:
             html += f"""
                         <tr>
@@ -216,17 +223,17 @@ def users_analytics_view(request):
                             <td>{user[4]}</td>
                         </tr>
             """
-        
+
         html += f"""
                     </tbody>
                 </table>
             </div>
-            
+
             <script>
                 // Status chart
                 const statusCtx = document.getElementById('statusChart').getContext('2d');
                 const statusData = {json.dumps([{'status': s[0], 'count': s[1]} for s in booking_status_distribution])};
-                
+
                 new Chart(statusCtx, {{
                     type: 'bar',
                     data: {{
@@ -249,15 +256,17 @@ def users_analytics_view(request):
                     }}
                 }});
             </script>
-            
+
             <div class="back-link">
                 <a href="/admin/">← Назад к панели администратора</a>
             </div>
         </body>
         </html>
         """
-        
+
         return HttpResponse(html)
-        
+
     except Exception as e:
-        return HttpResponse(f"<h1>Ошибка</h1><p>Произошла ошибка при загрузке данных: {str(e)}</p>")
+        return HttpResponse(
+            f"<h1>Ошибка</h1><p>Произошла ошибка при загрузке данных: {str(e)}</p>"
+        )
