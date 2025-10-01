@@ -77,7 +77,13 @@ def booking_analytics_view(request):
             )
             monthly_bookings = cursor.fetchall()
 
-            # Bookings by hotel
+        # Calculate status counts
+        confirmed_count = sum(1 for b in bookings_by_status if b[0] == "confirmed")
+        pending_count = sum(1 for b in bookings_by_status if b[0] == "pending")
+        cancelled_count = sum(1 for b in bookings_by_status if b[0] == "cancelled")
+
+        # Bookings by hotel
+        with connection.cursor() as cursor:
             cursor.execute(
                 """
                 SELECT
@@ -223,21 +229,18 @@ def booking_analytics_view(request):
                 </div>
                 <div class="stat-card">
                     <h3>Подтвержденных</h3>
-                    <div class="number">{sum(1 for b in bookings_by_status
-                        if b[0] == 'confirmed')}</div>
+                    <div class="number">{confirmed_count}</div>
                 </div>
                 <div class="stat-card">
                     <h3>Ожидающих</h3>
-                    <div class="number">{sum(1 for b in bookings_by_status
-                        if b[0] == 'pending')}</div>
+                    <div class="number">{pending_count}</div>
                 </div>
                 <div class="stat-card">
                     <h3>Отмененных</h3>
-                    <div class="number">{sum(1 for b in bookings_by_status
-                        if b[0] == 'cancelled')}</div>
+                    <div class="number">{cancelled_count}</div>
                 </div>
             </div>
-            
+
             <div class="back-link">
                 <a href="/admin/">← Назад к панели администратора</a>
             </div>
@@ -293,7 +296,8 @@ def booking_analytics_view(request):
             </div>
 
             <div class="bookings-table">
-                <h3 style="padding: 20px; margin: 0; background: #f8f9fa;">Топ пользователей по бронированиям</h3>
+                <h3 style="padding: 20px; margin: 0; background: #f8f9fa;">
+                    Топ пользователей по бронированиям</h3>
                 <table>
                     <thead>
                         <tr>
@@ -320,7 +324,8 @@ def booking_analytics_view(request):
             </div>
 
             <div class="bookings-table">
-                <h3 style="padding: 20px; margin: 0; background: #f8f9fa;">Последние бронирования</h3>
+                <h3 style="padding: 20px; margin: 0; background: #f8f9fa;">
+                    Последние бронирования</h3>
                 <table>
                     <thead>
                         <tr>
@@ -336,11 +341,14 @@ def booking_analytics_view(request):
 
         for booking in recent_bookings:
             status_class = f"status-{booking[1]}"
+            booking_date = (
+                booking[2].strftime("%Y-%m-%d %H:%M") if booking[2] else "N/A"
+            )
             html += f"""
                         <tr>
                             <td>{booking[0]}</td>
                             <td class="{status_class}">{booking[1]}</td>
-                            <td>{booking[2].strftime('%Y-%m-%d %H:%M') if booking[2] else 'N/A'}</td>
+                            <td>{booking_date}</td>
                             <td>{booking[3]} {booking[4]}</td>
                             <td>{booking[5]}</td>
                         </tr>
@@ -353,8 +361,12 @@ def booking_analytics_view(request):
 
             <script>
                 // Status chart
-                const statusCtx = document.getElementById('statusChart').getContext('2d');
-                const statusData = {json.dumps([{'status': s[0], 'count': s[1]} for s in bookings_by_status])};
+                const statusCtx = document.getElementById('statusChart')
+                    .getContext('2d');
+                const statusData = {json.dumps([
+                    {'status': s[0], 'count': s[1]}
+                    for s in bookings_by_status
+                ])};
 
                 new Chart(statusCtx, {{
                     type: 'doughnut',
@@ -382,8 +394,12 @@ def booking_analytics_view(request):
                 }});
 
                 // Daily chart
-                const dailyCtx = document.getElementById('dailyChart').getContext('2d');
-                const dailyData = {json.dumps([{'date': str(d[0]), 'count': d[1]} for d in daily_bookings])};
+                const dailyCtx = document.getElementById('dailyChart')
+                    .getContext('2d');
+                const dailyData = {json.dumps([
+                    {'date': str(d[0]), 'count': d[1]}
+                    for d in daily_bookings
+                ])};
 
                 new Chart(dailyCtx, {{
                     type: 'line',
@@ -408,8 +424,12 @@ def booking_analytics_view(request):
                 }});
 
                 // Weekly chart
-                const weeklyCtx = document.getElementById('weeklyChart').getContext('2d');
-                const weeklyData = {json.dumps([{'week': str(w[0]), 'count': w[1]} for w in weekly_bookings])};
+                const weeklyCtx = document.getElementById('weeklyChart')
+                    .getContext('2d');
+                const weeklyData = {json.dumps([
+                    {'week': str(w[0]), 'count': w[1]}
+                    for w in weekly_bookings
+                ])};
 
                 new Chart(weeklyCtx, {{
                     type: 'bar',
@@ -434,8 +454,12 @@ def booking_analytics_view(request):
                 }});
 
                 // Monthly chart
-                const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
-                const monthlyData = {json.dumps([{'month': str(m[0]), 'count': m[1]} for m in monthly_bookings])};
+                const monthlyCtx = document.getElementById('monthlyChart')
+                    .getContext('2d');
+                const monthlyData = {json.dumps([
+                    {'month': str(m[0]), 'count': m[1]}
+                    for m in monthly_bookings
+                ])};
 
                 new Chart(monthlyCtx, {{
                     type: 'bar',
