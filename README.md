@@ -33,30 +33,39 @@ docker compose --profile production up --build
 - 4GB RAM
 - PostgreSQL 16 
 
-# Базовый URL-адрес серверного API
-- `VITE_API_BASE_URL` (по умолчанию `http://localhost:8000/api/v1`)
-# Необязательно: если вы размещаете сервер по другому пути, установите базовый для маршрутизатора, например, /app
-- `VITE_APP_BASE` (по умолчанию `/`)
-# Переключатель: отключите проверку авторизации и разрешите любому пользователю авторизоваться в UI
-# true  -> фронт НЕ вызывает /auth/login, пускает всех
-# false -> нормальная авторизация
-- `VITE_AUTH_DISABLED` (по умолчанию `true`, для разработки используйте `false`)
+Настройка UI:
+- `VITE_API_BASE_URL` (по умолчанию `http://localhost:8000/api/v1`) - Базовый URL-адрес серверного API
+- `VITE_APP_BASE` (по умолчанию `/`) - Необязательно: если вы размещаете сервер по другому пути, установите базовый для маршрутизатора, например, /app
+- `VITE_AUTH_DISABLED` (по умолчанию `true`, для разработки используйте `false`) - Переключатель: отключите проверку авторизации и разрешите любому пользователю авторизоваться в UI 
+true  -> фронт НЕ вызывает /auth/login, пускает всех, false -> нормальная авторизация
 
-# Настройка Telegram-бота
+Настройка Telegram-бота:
 - `TELEGRAM_BOT_TOKEN` (ваш токен телеграм бота, для локального запуска надо создать нового бота в телеграмме и положить сюда токен, иначе локально не заработает)
 - `WEB_APP_URL` (ссылка на развернутый сервис, по умолчанию `http://localhost:8080`)
 
-# Конфигурация базы данных
+Конфигурация базы данных:
 - `POSTGRES_DB` (по умолчанию `secret_guest`)
 - `POSTGRES_USER` (по умолчанию `secret_guest`)
 - `POSTGRES_PASSWORD` (по умолчанию `your_secure_password_here`)
 - `SECRET_GUEST__DATABASE__URL` (по умолчанию `postgresql+asyncpg://secret_guest:your_secure_password_here@db:5432/secret_guest`)
 
-# Конфигурация Django
-`TZ` (таймзона, по умолчанию `Europe/Moscow`)
-`SECRET_KEY` (секретный ключ Django, по умолчанию `your_django_secret_key_here_change_this_in_production`)
-`DEBUG` (дебаг режим для разработки, по умолчанию `False`)
-`ALLOWED_HOSTS` (разрешенный хосты для работы CORS, по умолчанию `localhost,127.0.0.1,example.com,www.example.com,your_server_ip`)
+Конфигурация Django:
+- `TZ` (таймзона, по умолчанию `Europe/Moscow`)
+- `SECRET_KEY` (секретный ключ Django, по умолчанию `your_django_secret_key_here_change_this_in_production`)
+- `DEBUG` (дебаг режим для разработки, по умолчанию `False`)
+- `ALLOWED_HOSTS` (разрешенный хосты для работы CORS, по умолчанию `localhost,127.0.0.1,example.com,www.example.com,your_server_ip`)
+
+## Сидирование
+
+Тестовые данные находятся внутри проекта `secret_guest/secret_guest/db/seeds` и заполнение базы данными происходит
+при старте контейнера с бэкендом - `secret_guest/secret_guest/db/scripts`.
+
+```bash
+# если сервис был запущен до этого
+docker compose down -v
+# стартанет контейнер и запустить процесс по заполнению тестовых данных
+docker compose up -d --build
+```
 
 ## Маршруты
 
@@ -67,7 +76,7 @@ docker compose --profile production up --build
 
 ## Важные замечания
 
-## Структура проекта
+### Структура проекта
 
 - `frontend/` - React приложение с Telegram WebApp поддержкой
 - `secret_guest/` - FastAPI сервер (основной backend)
@@ -76,13 +85,6 @@ docker compose --profile production up --build
 
 ### Telegram Bot
 Telegram бот не будет работать при локальном развертывании, так как отсутствует токен бота в переменных окружения
-
-### Порты сервисов:
-- **Frontend**: 8080 (React приложение)
-- **FastAPI Backend**: 8000 (основной API)
-- **Django Admin**: 8001 (админ панель с аналитикой)
-- **PostgreSQL**: 5432 (база данных)
-- **Nginx**: 80/443 (прокси и SSL)
 
 ### Порты сервисов:
 - **Frontend**: 8080 (React приложение)
