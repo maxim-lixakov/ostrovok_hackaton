@@ -31,7 +31,33 @@ docker compose --profile production up --build
 Рекомендованные ресурсы:
 - 2 CPU cores
 - 4GB RAM
-- PostgreSQL 16 (в docker-compose.yml как db)
+- PostgreSQL 16 
+
+# Базовый URL-адрес серверного API
+`VITE_API_BASE_URL` (по умолчанию `http://localhost:8000/api/v1`)
+# Необязательно: если вы размещаете сервер по другому пути, установите базовый для маршрутизатора, например, /app
+`VITE_APP_BASE` (по умолчанию `/`)
+
+# Dev switch: disable auth checks and allow any user to pass
+# true  -> фронт НЕ вызывает /auth/login и /auth/me, пускает всех
+# false -> нормальная авторизация
+`VITE_AUTH_DISABLED`=true
+
+# Telegram Bot Configuration
+`TELEGRAM_BOT_TOKEN`=your-telegram-bot-token-here
+`WEB_APP_URL`=https://ostrovok_secret_guest.ru
+
+# Database Configuration
+`POSTGRES_DB`=secret_guest
+`POSTGRES_USER`=secret_guest
+`POSTGRES_PASSWORD`=your_secure_password_here
+`SECRET_GUEST__DATABASE__URL`=postgresql+asyncpg://secret_guest:your_secure_password_here@db:5432/secret_guest
+
+# Django Configuration
+`TZ`=Europe/Moscow
+`SECRET_KEY`=your_django_secret_key_here_change_this_in_production
+`DEBUG`=False
+`ALLOWED_HOSTS`=localhost,127.0.0.1,example.com,www.example.com,your_server_ip
 
 ## Маршруты/доступ
 

@@ -9,6 +9,7 @@ from django.views.decorators.gzip import gzip_page
 from django.views.decorators.http import require_http_methods
 
 from secret_guest_api.views import admin_index, simple_analytics_view
+from secret_guest_api.hotel_analytics import hotel_analytics_view
 
 from .csrf import csrf_token_view
 
@@ -27,7 +28,7 @@ urlpatterns = [
     path("admin/", admin_index, name="admin_index"),
     path("admin/analytics/", simple_analytics_view, name="analytics"),
     path("admin/analytics/bookings/", simple_analytics_view, name="analytics_bookings"),
-    path("admin/analytics/hotels/", simple_analytics_view, name="analytics_hotels"),
+    path("admin/analytics/hotels/", hotel_analytics_view, name="analytics_hotels"),
     path("admin/analytics/users/", simple_analytics_view, name="analytics_users"),
     path("api/", include("secret_guest_api.urls")),
     path("health/", simple_health),
