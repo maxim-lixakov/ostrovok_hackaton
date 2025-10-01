@@ -241,7 +241,8 @@ def users_analytics_view(request):
 
             <script>
                 // Status chart
-                const statusCtx = document.getElementById('statusChart').getContext('2d');
+                const statusCtx = document.getElementById('statusChart')
+                    .getContext('2d');
                 const statusData = {json.dumps([
                     {'status': s[0], 'count': s[1]}
                     for s in booking_status_distribution
