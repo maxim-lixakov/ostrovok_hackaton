@@ -3,6 +3,7 @@ Hotel analytics view for comprehensive hotel performance analysis.
 """
 
 import json
+
 from django.db import connection
 from django.http import HttpResponse
 from django.views.decorators.cache import never_cache
@@ -14,32 +15,40 @@ from django.views.decorators.csrf import csrf_exempt
 def hotel_analytics_view(request):
     """Comprehensive hotel analytics with filtering and charts."""
     # Get filter parameters
-    country_id = request.GET.get('country_id')
-    city_id = request.GET.get('city_id')
-    hotel_id = request.GET.get('hotel_id')
-    
+    country_id = request.GET.get("country_id")
+    city_id = request.GET.get("city_id")
+    hotel_id = request.GET.get("hotel_id")
+
     # Get countries for filter
     with connection.cursor() as cursor:
         cursor.execute("SELECT id, name FROM country ORDER BY name")
         countries = cursor.fetchall()
-        
+
         # Get cities for selected country
         cities = []
         if country_id:
-            cursor.execute("SELECT id, name FROM city WHERE country_id = %s ORDER BY name", [country_id])
+            cursor.execute(
+                "SELECT id, name FROM city WHERE country_id = %s "
+                "ORDER BY name",
+                [country_id],
+            )
             cities = cursor.fetchall()
-        
+
         # Get hotels for selected city
         hotels = []
         if city_id:
-            cursor.execute("SELECT id, name FROM hotel WHERE city_id = %s ORDER BY name", [city_id])
+            cursor.execute(
+                "SELECT id, name FROM hotel WHERE city_id = %s ORDER BY name",
+                [city_id],
+            )
             hotels = cursor.fetchall()
-        
+
         # Get criteria data for selected hotel
         criteria_data = []
         if hotel_id:
-            cursor.execute("""
-                SELECT 
+            cursor.execute(
+                """
+                SELECT
                     c.id,
                     c.name,
                     c.description,
@@ -53,9 +62,11 @@ def hotel_analytics_view(request):
                 WHERE b.hotel_id = %s
                 GROUP BY c.id, c.name, c.description
                 ORDER BY c.name
-            """, [hotel_id])
+            """,
+                [hotel_id],
+            )
             criteria_data = cursor.fetchall()
-    
+
     # Build HTML response
     html = f"""
     <!DOCTYPE html>
@@ -115,79 +126,124 @@ def hotel_analytics_view(request):
     </head>
     <body>
         <div class="header">
-            <h1>🏨 Hotel Analytics Dashboard</h1>
-            <p>Comprehensive hotel performance analysis by criteria</p>
+            <h1>🏨 Аналитика отелей</h1>
+            <p>Комплексный анализ производительности отелей по критериям</p>
         </div>
-        
+
         <div class="filters">
-            <h3>Filters</h3>
+            <h3>Фильтры</h3>
             <form method="GET">
                 <div class="filter-group">
-                    <label for="country_id">Country:</label>
-                    <select name="country_id" id="country_id" onchange="this.form.submit()">
-                        <option value="">Select Country</option>
-                        {''.join([f'<option value="{c[0]}" {"selected" if str(c[0]) == str(country_id) else ""}>{c[1]}</option>' for c in countries])}
+                    <label for="country_id">Страна:</label>
+                    <select name="country_id" id="country_id"
+                            onchange="this.form.submit()">
+                        <option value="">Выберите страну</option>
+                        {''.join([
+                            '<option value="{}" {}>{}</option>'.format(
+                                c[0],
+                                'selected' if str(c[0]) == str(country_id)
+                                else '',
+                                c[1]
+                            ) for c in countries
+                        ])}
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label for="city_id">City:</label>
-                    <select name="city_id" id="city_id" onchange="this.form.submit()">
-                        <option value="">Select City</option>
-                        {''.join([f'<option value="{c[0]}" {"selected" if str(c[0]) == str(city_id) else ""}>{c[1]}</option>' for c in cities])}
+                    <label for="city_id">Город:</label>
+                    <select name="city_id" id="city_id"
+                            onchange="this.form.submit()">
+                        <option value="">Выберите город</option>
+                        {''.join([
+                            '<option value="{}" {}>{}</option>'.format(
+                                c[0],
+                                'selected' if str(c[0]) == str(city_id)
+                                else '',
+                                c[1]
+                            ) for c in cities
+                        ])}
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label for="hotel_id">Hotel:</label>
-                    <select name="hotel_id" id="hotel_id" onchange="this.form.submit()">
-                        <option value="">Select Hotel</option>
-                        {''.join([f'<option value="{h[0]}" {"selected" if str(h[0]) == str(hotel_id) else ""}>{h[1]}</option>' for h in hotels])}
+                    <label for="hotel_id">Отель:</label>
+                    <select name="hotel_id" id="hotel_id"
+                            onchange="this.form.submit()">
+                        <option value="">Выберите отель</option>
+                        {''.join([
+                            '<option value="{}" {}>{}</option>'.format(
+                                h[0],
+                                'selected' if str(h[0]) == str(hotel_id)
+                                else '',
+                                h[1]
+                            ) for h in hotels
+                        ])}
                     </select>
                 </div>
             </form>
         </div>
+
+        <div class="back-link">
+            <a href="/admin/">← Назад к панели администратора</a>
+        </div>
     """
-    
+
     if criteria_data:
-        html += f"""
+        html += """
         <div class="chart-container">
-            <h3>Criteria Performance Overview</h3>
+            <h3>Обзор производительности по критериям</h3>
             <canvas id="criteriaChart" width="400" height="200"></canvas>
         </div>
-        
+
         <div class="criteria-grid">
         """
-        
+
         for criterion in criteria_data:
-            criterion_id, name, description, avg_rating, answer_count, comments = criterion
+            (
+                criterion_id,
+                name,
+                description,
+                avg_rating,
+                answer_count,
+                comments,
+            ) = criterion
             avg_rating = float(avg_rating) if avg_rating else 0
             html += f"""
             <div class="criteria-card">
                 <h4>{name}</h4>
-                <p><strong>Average Rating:</strong> {avg_rating:.1f}/5</p>
-                <p><strong>Responses:</strong> {answer_count}</p>
-                <p><strong>Description:</strong> {description}</p>
-                {f'<p><strong>Comments:</strong> {comments[:200]}...</p>' if comments else ''}
+                <p><strong>Средняя оценка:</strong> {avg_rating:.1f}/5</p>
+                <p><strong>Ответов:</strong> {answer_count}</p>
+                <p><strong>Описание:</strong> {description}</p>
+                {f'<p><strong>Комментарии:</strong> {comments[:200]}...</p>'
+                 if comments else ''}
             </div>
             """
-        
+
         html += "</div>"
-        
+
         # Add Chart.js script
-        html += """
+        html += (
+            """
         <script>
-            const ctx = document.getElementById('criteriaChart').getContext('2d');
-            const criteriaData = """ + json.dumps([{
-                'name': c[1],
-                'rating': float(c[3]) if c[3] else 0,
-                'count': c[4]
-            } for c in criteria_data]) + """;
-            
+            const ctx = document.getElementById('criteriaChart')
+                .getContext('2d');
+            const criteriaData = """
+            + json.dumps(
+                [
+                    {
+                        "name": c[1],
+                        "rating": float(c[3]) if c[3] else 0,
+                        "count": c[4],
+                    }
+                    for c in criteria_data
+                ]
+            )
+            + """;
+
             new Chart(ctx, {
                 type: 'bar',
                 data: {
                     labels: criteriaData.map(c => c.name),
                     datasets: [{
-                        label: 'Average Rating',
+                        label: 'Средняя оценка',
                         data: criteriaData.map(c => c.rating),
                         backgroundColor: 'rgba(54, 162, 235, 0.2)',
                         borderColor: 'rgba(54, 162, 235, 1)',
@@ -206,13 +262,11 @@ def hotel_analytics_view(request):
             });
         </script>
         """
-    
+        )
+
     html += """
-        <div class="back-link">
-            <a href="/admin/">← Back to Admin Panel</a>
-        </div>
     </body>
     </html>
     """
-    
+
     return HttpResponse(html)
