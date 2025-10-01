@@ -73,7 +73,7 @@ export default function HotelSelectionPage() {
   const fetchCountries = async () => {
     try {
       setLoading(true)
-      const response = await fetch(`${API_BASE}/countries/`, {
+      const response = await fetch(`${API_BASE}/countries`, {
         headers: { ...authHeader() }
       })
 
@@ -93,7 +93,7 @@ export default function HotelSelectionPage() {
   const fetchCities = async (countryId: number) => {
     try {
       setLoading(true)
-      const response = await fetch(`${API_BASE}/cities/?country_id=${countryId}`, {
+      const response = await fetch(`${API_BASE}/cities?country_id=${countryId}`, {
         headers: { ...authHeader() }
       })
 
@@ -113,7 +113,7 @@ export default function HotelSelectionPage() {
     try {
       setHotelsLoading(true)
       console.log('Fetching hotels for:', { country, city, pageNum })
-      const response = await fetch(`${API_BASE}/hotels/?country=${encodeURIComponent(country)}&city=${encodeURIComponent(city)}&page=${pageNum}`, {
+      const response = await fetch(`${API_BASE}/hotels?country=${encodeURIComponent(country)}&city=${encodeURIComponent(city)}&page=${pageNum}`, {
         headers: { ...authHeader() }
       })
 

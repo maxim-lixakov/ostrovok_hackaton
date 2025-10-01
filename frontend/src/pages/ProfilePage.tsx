@@ -48,7 +48,7 @@ export default function ProfilePage() {
       setLoading(true)
 
       // Fetch user profile
-      const profileResponse = await fetch(`${API_BASE}/profile/`, {
+      const profileResponse = await fetch(`${API_BASE}/profile`, {
         headers: { ...authHeader() }
       })
 
@@ -60,7 +60,7 @@ export default function ProfilePage() {
       setProfile(profileData)
 
       // Fetch promocodes
-      const promoCodesResponse = await fetch(`${API_BASE}/promocodes/`, {
+      const promoCodesResponse = await fetch(`${API_BASE}/promocodes`, {
         headers: { ...authHeader() }
       })
 
