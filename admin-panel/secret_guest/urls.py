@@ -3,28 +3,15 @@ from django.conf.urls.static import static
 from django.http import JsonResponse
 from django.urls import include, path
 from django.views.decorators.cache import never_cache
-from django.views.decorators.clickjacking import (
-    xframe_options_exempt,
-)
+from django.views.decorators.clickjacking import xframe_options_exempt
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.gzip import gzip_page
-from django.views.decorators.http import (
-    require_http_methods,
-)
+from django.views.decorators.http import require_http_methods
 
-from secret_guest_api.analytics.booking_analytics import (
-    booking_analytics_view,
-)
-from secret_guest_api.analytics.hotel_analytics import (
-    hotel_analytics_view,
-)
-from secret_guest_api.analytics.users_analytics import (
-    users_analytics_view,
-)
-from secret_guest_api.views import (
-    admin_index,
-    simple_analytics_view,
-)
+from secret_guest_api.analytics.booking_analytics import booking_analytics_view
+from secret_guest_api.analytics.hotel_analytics import hotel_analytics_view
+from secret_guest_api.analytics.users_analytics import users_analytics_view
+from secret_guest_api.views import admin_index, simple_analytics_view
 
 from .csrf import csrf_token_view
 
