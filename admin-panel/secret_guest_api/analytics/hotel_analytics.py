@@ -341,7 +341,7 @@ def hotel_analytics_export_json(request):
     city_id = request.GET.get("city_id")
     hotel_id = request.GET.get("hotel_id")
 
-    # Build the base query
+    # Build the base query for hotels
     base_query = """
         SELECT
             h.id,
@@ -396,6 +396,124 @@ def hotel_analytics_export_json(request):
         columns = [col[0] for col in cursor.description]
         hotels_data = cursor.fetchall()
 
+        # Get criteria answers for all filtered hotels
+        criteria_query = """
+            SELECT
+                h.id as hotel_id,
+                h.name as hotel_name,
+                cr.id as criterion_id,
+                cr.name as criterion_name,
+                cr.description as criterion_description,
+                ca.id as answer_id,
+                ca.rate,
+                ca.comment,
+                ca.created_at as answer_created_at,
+                v.id as visit_id,
+                v.status as visit_status,
+                b.id as booking_id,
+                b.code as booking_code,
+                b.since as booking_since,
+                b.until as booking_until,
+                u.id as user_id,
+                u.first_name,
+                u.last_name,
+                u.email as user_email,
+                cap.id as photo_id,
+                cap.s3_url as photo_url
+            FROM hotel h
+            LEFT JOIN city c ON h.city_id = c.id
+            LEFT JOIN country co ON c.country_id = co.id
+            LEFT JOIN booking b ON h.id = b.hotel_id
+            LEFT JOIN visit v ON b.id = v.booking_id
+            LEFT JOIN criterion_answer ca ON v.id = ca.visit_id
+            LEFT JOIN criterion cr ON ca.criterion_id = cr.id
+            LEFT JOIN "user" u ON b.user_id = u.id
+            LEFT JOIN criterion_answer_photo cap ON ca.id = cap.criterion_answer_id
+        """
+
+        # Add WHERE conditions for criteria query
+        criteria_where_conditions = []
+        criteria_params = []
+
+        if country_id:
+            criteria_where_conditions.append("co.id = %s")
+            criteria_params.append(country_id)
+
+        if city_id:
+            criteria_where_conditions.append("c.id = %s")
+            criteria_params.append(city_id)
+
+        if hotel_id:
+            criteria_where_conditions.append("h.id = %s")
+            criteria_params.append(hotel_id)
+
+        # Only get criteria answers (not null)
+        criteria_where_conditions.append("ca.id IS NOT NULL")
+
+        if criteria_where_conditions:
+            criteria_query += " WHERE " + " AND ".join(criteria_where_conditions)
+
+        criteria_query += " ORDER BY h.id, ca.created_at DESC"
+
+        cursor.execute(criteria_query, criteria_params)
+        criteria_columns = [col[0] for col in cursor.description]
+        criteria_data = cursor.fetchall()
+
+    # Process criteria data and organize by hotel
+    criteria_by_hotel = {}
+    for criteria_row in criteria_data:
+        criteria_dict = dict(zip(criteria_columns, criteria_row))
+        hotel_id = criteria_dict["hotel_id"]
+
+        if hotel_id not in criteria_by_hotel:
+            criteria_by_hotel[hotel_id] = []
+
+        # Clean up criteria data
+        criteria_answer = {
+            "criterion_id": criteria_dict["criterion_id"],
+            "criterion_name": criteria_dict["criterion_name"],
+            "criterion_description": criteria_dict["criterion_description"],
+            "answer_id": criteria_dict["answer_id"],
+            "rate": int(criteria_dict["rate"]) if criteria_dict["rate"] else None,
+            "comment": criteria_dict["comment"],
+            "answer_created_at": (
+                criteria_dict["answer_created_at"].isoformat()
+                if criteria_dict["answer_created_at"]
+                else None
+            ),
+            "visit_id": criteria_dict["visit_id"],
+            "visit_status": criteria_dict["visit_status"],
+            "booking_id": criteria_dict["booking_id"],
+            "booking_code": criteria_dict["booking_code"],
+            "booking_since": (
+                criteria_dict["booking_since"].isoformat()
+                if criteria_dict["booking_since"]
+                else None
+            ),
+            "booking_until": (
+                criteria_dict["booking_until"].isoformat()
+                if criteria_dict["booking_until"]
+                else None
+            ),
+            "user_id": criteria_dict["user_id"],
+            "user_name": (
+                f"{criteria_dict['first_name']} {criteria_dict['last_name']}"
+            ).strip(),
+            "user_email": criteria_dict["user_email"],
+            "photos": [],
+        }
+
+        # Add photo if exists
+        if criteria_dict["photo_id"] and criteria_dict["photo_url"]:
+            criteria_answer["photos"].append(
+                {
+                    "photo_id": criteria_dict["photo_id"],
+                    "s3_url": criteria_dict["photo_url"],
+                }
+            )
+
+        criteria_by_hotel[hotel_id].append(criteria_answer)
+
     # Convert to list of dictionaries
     hotels_list = []
     for hotel in hotels_data:
@@ -430,10 +548,15 @@ def hotel_analytics_export_json(request):
             else 0
         )
 
+        # Add criteria answers for this hotel
+        hotel_id = hotel_dict["id"]
+        hotel_dict["criteria_answers"] = criteria_by_hotel.get(hotel_id, [])
+
         hotels_list.append(hotel_dict)
 
     # Create response data
     from datetime import datetime
+
     response_data = {
         "export_info": {
             "timestamp": datetime.now().isoformat(),
