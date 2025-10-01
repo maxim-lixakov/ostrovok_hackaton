@@ -234,10 +234,10 @@ def booking_analytics_view(request):
                 <div class="stat-card">
                     <h3>Отмененных</h3>
                     <div class="number">{sum(1 for b in bookings_by_status
-                        if b[0] == 'cancelled')}</div>
+                                              if b[0] == 'cancelled')}</div>
                 </div>
             </div>
-            
+
             <div class="back-link">
                 <a href="/admin/">← Назад к панели администратора</a>
             </div>
