@@ -433,9 +433,10 @@ def hotel_analytics_export_json(request):
         hotels_list.append(hotel_dict)
 
     # Create response data
+    from datetime import datetime
     response_data = {
         "export_info": {
-            "timestamp": str(connection.cursor().execute("SELECT NOW()").fetchone()[0]),
+            "timestamp": datetime.now().isoformat(),
             "filters_applied": {
                 "country_id": country_id,
                 "city_id": city_id,
