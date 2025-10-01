@@ -27,3 +27,8 @@ class UserRepository(Repository[User]):
             raise NotFoundError("User not found")
 
         return user
+
+    async def get_by_email(self, email: str) -> User | None:
+        stmt = select(User).where(User.email == email)
+        result = await self._session.scalars(stmt)
+        return result.first()

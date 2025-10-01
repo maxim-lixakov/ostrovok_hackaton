@@ -45,7 +45,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL ||
 
 function authHeader() {
   const token = localStorage.getItem('auth_token')
-  return token ? { Authorization: `Token ${token}` } : {}
+  return token ? { Authorization: `Bearer ${token}` } : {}
 }
 
 export async function login(body: LoginRequest): Promise<LoginResponse> {
