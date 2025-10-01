@@ -165,8 +165,14 @@ async def seed_criteria(session: AsyncSession):
 
 async def seed_promocodes(session: AsyncSession):
     for p in load_json("promocodes"):
-        p["expiration_date"] = date.fromisoformat(p["expiration_date"])
-        _, created = await get_or_create(session, Promocode, code=p["code"], defaults=p)
+        # Map the seed data fields to the model fields
+        promocode_data = {
+            "code": p["code"],
+            "description": p.get("description", ""),
+            "expiration_date": date.fromisoformat(p["valid_until"]),
+            "discount_rate": p["discount_percent"],
+        }
+        _, created = await get_or_create(session, Promocode, code=p["code"], defaults=promocode_data)
         if created:
             logging.info("Created promocode: %s", p["code"])
 
