@@ -49,7 +49,8 @@ def users_analytics_view(request):
                     u.email,
                     COUNT(b.id) as pending_count
                 FROM "user" u
-                LEFT JOIN booking b ON u.id = b.user_id AND b.status = 'pending'
+                LEFT JOIN booking b ON u.id = b.user_id
+                AND b.status = 'pending'
                 GROUP BY u.id, u.first_name, u.last_name, u.email
                 HAVING COUNT(b.id) > 0
                 ORDER BY pending_count DESC
@@ -87,7 +88,8 @@ def users_analytics_view(request):
                 }}
                 .stats-grid {{
                     display: grid;
-                    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                    grid-template-columns: repeat(auto-fit,
+                        minmax(250px, 1fr));
                     gap: 20px;
                     margin: 20px 0;
                 }}
@@ -147,7 +149,8 @@ def users_analytics_view(request):
         <body>
             <div class="header">
                 <h1>👥 Аналитика пользователей</h1>
-                <p>Анализ поведения пользователей и распределения бронирований</p>
+                <p>Анализ поведения пользователей и распределения
+                бронирований</p>
             </div>
 
             <div class="stats-grid">
@@ -157,7 +160,8 @@ def users_analytics_view(request):
                 </div>
                 <div class="stat-card">
                     <h3>Пользователи с бронированиями</h3>
-                    <div class="number">{len([u for u in users_with_bookings if u[4] > 0])}</div>
+                    <div class="number">{len([u for u in users_with_bookings
+                                              if u[4] > 0])}</div>
                 </div>
                 <div class="stat-card">
                     <h3>Пользователи с ожидающими бронированиями</h3>
@@ -168,7 +172,7 @@ def users_analytics_view(request):
                     <div class="number">{sum(u[4] for u in users_with_bookings)}</div>
                 </div>
             </div>
-            
+
             <div class="back-link">
                 <a href="/admin/">← Назад к панели администратора</a>
             </div>
@@ -179,7 +183,8 @@ def users_analytics_view(request):
             </div>
 
             <div class="users-table">
-                <h3 style="padding: 20px; margin: 0; background: #f8f9fa;">Пользователи с бронированиями</h3>
+                <h3 style="padding: 20px; margin: 0; background: #f8f9fa;">
+                    Пользователи с бронированиями</h3>
                 <table>
                     <thead>
                         <tr>
@@ -207,7 +212,8 @@ def users_analytics_view(request):
             </div>
 
             <div class="users-table">
-                <h3 style="padding: 20px; margin: 0; background: #f8f9fa;">Пользователи с ожидающими бронированиями</h3>
+                <h3 style="padding: 20px; margin: 0; background: #f8f9fa;">
+                    Пользователи с ожидающими бронированиями</h3>
                 <table>
                     <thead>
                         <tr>
@@ -236,7 +242,10 @@ def users_analytics_view(request):
             <script>
                 // Status chart
                 const statusCtx = document.getElementById('statusChart').getContext('2d');
-                const statusData = {json.dumps([{'status': s[0], 'count': s[1]} for s in booking_status_distribution])};
+                const statusData = {json.dumps([
+                    {'status': s[0], 'count': s[1]}
+                    for s in booking_status_distribution
+                ])};
 
                 new Chart(statusCtx, {{
                     type: 'bar',
