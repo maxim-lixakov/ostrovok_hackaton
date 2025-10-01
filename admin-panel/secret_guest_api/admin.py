@@ -38,9 +38,7 @@ class CountryAdmin(admin.ModelAdmin):
     city_count.short_description = "Cities"
 
     def hotel_count(self, obj):
-        return Hotel.objects.filter(
-            city__country=obj
-        ).count()
+        return Hotel.objects.filter(city__country=obj).count()
 
     hotel_count.short_description = "Hotels"
 
@@ -88,9 +86,9 @@ class HotelAdmin(admin.ModelAdmin):
 
     def avg_rating(self, obj):
         # Calculate average rating from criterion answers
-        avg = CriterionAnswer.objects.filter(
-            visit__booking__hotel=obj
-        ).aggregate(avg_rating=Avg("rate"))["avg_rating"]
+        avg = CriterionAnswer.objects.filter(visit__booking__hotel=obj).aggregate(
+            avg_rating=Avg("rate")
+        )["avg_rating"]
         return f"{avg:.2f}" if avg else "N/A"
 
     avg_rating.short_description = "Avg Rating"
@@ -184,9 +182,7 @@ class VisitAdmin(admin.ModelAdmin):
     criteria_count.short_description = "Criteria"
 
     def avg_rating(self, obj):
-        avg = obj.criteria_answers.aggregate(
-            avg_rating=Avg("rate")
-        )["avg_rating"]
+        avg = obj.criteria_answers.aggregate(avg_rating=Avg("rate"))["avg_rating"]
         return f"{avg:.2f}" if avg else "N/A"
 
     avg_rating.short_description = "Avg Rating"
@@ -209,9 +205,7 @@ class CriterionAdmin(admin.ModelAdmin):
     answer_count.short_description = "Answers"
 
     def avg_rating(self, obj):
-        avg = obj.answers.aggregate(avg_rating=Avg("rate"))[
-            "avg_rating"
-        ]
+        avg = obj.answers.aggregate(avg_rating=Avg("rate"))["avg_rating"]
         return f"{avg:.2f}" if avg else "N/A"
 
     avg_rating.short_description = "Avg Rating"
@@ -346,15 +340,11 @@ def analytics_view(request):
     }
 
     # Booking status distribution
-    booking_status = Booking.objects.values(
-        "status"
-    ).annotate(count=Count("id"))
+    booking_status = Booking.objects.values("status").annotate(count=Count("id"))
     context["booking_status"] = list(booking_status)
 
     # Visit status distribution
-    visit_status = Visit.objects.values("status").annotate(
-        count=Count("id")
-    )
+    visit_status = Visit.objects.values("status").annotate(count=Count("id"))
     context["visit_status"] = list(visit_status)
 
     # Average ratings by criterion
@@ -369,15 +359,15 @@ def analytics_view(request):
     context["criterion_ratings"] = criterion_ratings
 
     # Top hotels by bookings
-    top_hotels = Hotel.objects.annotate(
-        booking_count=Count("bookings")
-    ).order_by("-booking_count")[:10]
+    top_hotels = Hotel.objects.annotate(booking_count=Count("bookings")).order_by(
+        "-booking_count"
+    )[:10]
     context["top_hotels"] = top_hotels
 
     # Recent activity
-    recent_bookings = Booking.objects.select_related(
-        "user", "hotel"
-    ).order_by("-created_at")[:10]
+    recent_bookings = Booking.objects.select_related("user", "hotel").order_by(
+        "-created_at"
+    )[:10]
     context["recent_bookings"] = recent_bookings
 
     return render(request, "admin/analytics.html", context)
@@ -388,26 +378,16 @@ def booking_analytics_view(request):
     context = {
         "title": "Booking Analytics",
         "total_bookings": Booking.objects.count(),
-        "pending_bookings": Booking.objects.filter(
-            status="pending"
-        ).count(),
-        "confirmed_bookings": Booking.objects.filter(
-            status="confirmed"
-        ).count(),
-        "completed_bookings": Booking.objects.filter(
-            status="completed"
-        ).count(),
-        "cancelled_bookings": Booking.objects.filter(
-            status="cancelled"
-        ).count(),
+        "pending_bookings": Booking.objects.filter(status="pending").count(),
+        "confirmed_bookings": Booking.objects.filter(status="confirmed").count(),
+        "completed_bookings": Booking.objects.filter(status="completed").count(),
+        "cancelled_bookings": Booking.objects.filter(status="cancelled").count(),
     }
 
     # Booking trends by month
 
     monthly_bookings = (
-        Booking.objects.annotate(
-            month=TruncMonth("created_at")
-        )
+        Booking.objects.annotate(month=TruncMonth("created_at"))
         .values("month")
         .annotate(count=Count("id"))
         .order_by("month")
@@ -415,14 +395,12 @@ def booking_analytics_view(request):
     context["monthly_bookings"] = list(monthly_bookings)
 
     # Bookings by hotel
-    hotel_bookings = Hotel.objects.annotate(
-        booking_count=Count("bookings")
-    ).order_by("-booking_count")[:10]
+    hotel_bookings = Hotel.objects.annotate(booking_count=Count("bookings")).order_by(
+        "-booking_count"
+    )[:10]
     context["hotel_bookings"] = hotel_bookings
 
-    return render(
-        request, "admin/analytics_bookings.html", context
-    )
+    return render(request, "admin/analytics_bookings.html", context)
 
 
 def hotel_analytics_view(request):
@@ -435,21 +413,17 @@ def hotel_analytics_view(request):
     # Hotels with most bookings
     top_hotels = Hotel.objects.annotate(
         booking_count=Count("bookings"),
-        avg_rating=Avg(
-            "bookings__visits__criteria_answers__rate"
-        ),
+        avg_rating=Avg("bookings__visits__criteria_answers__rate"),
     ).order_by("-booking_count")[:10]
     context["top_hotels"] = top_hotels
 
     # Hotels by city
-    city_hotels = City.objects.annotate(
-        hotel_count=Count("hotels")
-    ).order_by("-hotel_count")[:10]
+    city_hotels = City.objects.annotate(hotel_count=Count("hotels")).order_by(
+        "-hotel_count"
+    )[:10]
     context["city_hotels"] = city_hotels
 
-    return render(
-        request, "admin/analytics_hotels.html", context
-    )
+    return render(request, "admin/analytics_hotels.html", context)
 
 
 def user_analytics_view(request):
@@ -457,32 +431,24 @@ def user_analytics_view(request):
     context = {
         "title": "User Statistics Analytics",
         "total_users": User.objects.count(),
-        "active_users": User.objects.filter(
-            is_active=True
-        ).count(),
-        "staff_users": User.objects.filter(
-            is_staff=True
-        ).count(),
+        "active_users": User.objects.filter(is_active=True).count(),
+        "staff_users": User.objects.filter(is_staff=True).count(),
     }
 
     # Users with most bookings
-    top_users = User.objects.annotate(
-        booking_count=Count("bookings")
-    ).order_by("-booking_count")[:10]
+    top_users = User.objects.annotate(booking_count=Count("bookings")).order_by(
+        "-booking_count"
+    )[:10]
     context["top_users"] = top_users
 
     # User registration trends
 
     monthly_users = (
-        User.objects.annotate(
-            month=TruncMonth("created_at")
-        )
+        User.objects.annotate(month=TruncMonth("created_at"))
         .values("month")
         .annotate(count=Count("id"))
         .order_by("month")
     )
     context["monthly_users"] = list(monthly_users)
 
-    return render(
-        request, "admin/analytics_users.html", context
-    )
+    return render(request, "admin/analytics_users.html", context)

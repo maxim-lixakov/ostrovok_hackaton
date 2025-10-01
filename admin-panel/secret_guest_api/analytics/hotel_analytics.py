@@ -21,17 +21,14 @@ def hotel_analytics_view(request):
 
     # Get countries for filter
     with connection.cursor() as cursor:
-        cursor.execute(
-            "SELECT id, name FROM country ORDER BY name"
-        )
+        cursor.execute("SELECT id, name FROM country ORDER BY name")
         countries = cursor.fetchall()
 
         # Get cities for selected country
         cities = []
         if country_id:
             cursor.execute(
-                "SELECT id, name FROM city WHERE country_id = %s "
-                "ORDER BY name",
+                "SELECT id, name FROM city WHERE country_id = %s " "ORDER BY name",
                 [country_id],
             )
             cities = cursor.fetchall()
@@ -207,9 +204,7 @@ def hotel_analytics_view(request):
                 answer_count,
                 comments,
             ) = criterion
-            avg_rating = (
-                float(avg_rating) if avg_rating else 0
-            )
+            avg_rating = float(avg_rating) if avg_rating else 0
             html += f"""
             <div class="criteria-card">
                 <h4>{name}</h4>
@@ -234,9 +229,7 @@ def hotel_analytics_view(request):
                 [
                     {
                         "name": c[1],
-                        "rating": (
-                            float(c[3]) if c[3] else 0
-                        ),
+                        "rating": (float(c[3]) if c[3] else 0),
                         "count": c[4],
                     }
                     for c in criteria_data
