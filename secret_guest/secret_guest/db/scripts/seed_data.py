@@ -178,26 +178,30 @@ async def seed_promocodes(session: AsyncSession):
 
 
 async def seed_bookings(session: AsyncSession):
-    for b in load_json("bookings"):
+    for i, b in enumerate(load_json("bookings")):
         user_stmt = select(User).where(User.email == b["user_email"])
         user = (await session.execute(user_stmt)).scalar_one()
 
         hotel_stmt = select(Hotel).where(Hotel.name == b["hotel_name"])
         hotel = (await session.execute(hotel_stmt)).scalar_one()
 
+        # Generate a unique booking code
+        booking_code = f"BK{i+1:06d}"
+
         _, created = await get_or_create(
             session,
             Booking,
-            code=b["code"],
+            code=booking_code,
             defaults=dict(
                 user_id=user.id,
                 hotel_id=hotel.id,
-                since=date.fromisoformat(b["since"]),
-                until=date.fromisoformat(b["until"]),
+                since=date.fromisoformat(b["check_in"]),
+                until=date.fromisoformat(b["check_out"]),
+                status=b["status"],
             ),
         )
         if created:
-            logging.info("Created booking: %s", b["code"])
+            logging.info("Created booking: %s", booking_code)
 
 
 async def seed_visits(session: AsyncSession):
