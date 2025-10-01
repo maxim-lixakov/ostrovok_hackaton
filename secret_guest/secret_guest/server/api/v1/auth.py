@@ -1,44 +1,58 @@
 import logging
+from typing import Annotated
 
-from fastapi import APIRouter
-from pydantic import BaseModel
+import bcrypt
+from async_fastapi_jwt_auth import AuthJWT
+from fastapi import APIRouter, Depends, HTTPException, status
+
+from secret_guest.schemas.v1.auth import (
+    TokenSchema,
+    UserLoginSchema,
+)
+from secret_guest.server.dependencies.stub import Stub
+from secret_guest.server.services.unit_of_work import UnitOfWork
+from secret_guest.server.settings import ServerAppSettings as Settings
 
 logger = logging.getLogger(__name__)
 
 
-router = APIRouter(tags=["Auth"])
+router = APIRouter(
+    prefix="/auth",
+    tags=["Auth"],
+)
 
 
-class LoginRequest(BaseModel):
-    email: str
-    password: str
+@router.post(
+    "/login",
+    response_model=TokenSchema,
+    status_code=status.HTTP_200_OK,
+)
+async def login(
+    settings: Annotated[Settings, Depends(Stub(Settings))],
+    user_data: UserLoginSchema,
+    unit_of_work: UnitOfWork = Depends(UnitOfWork),
+    auth: AuthJWT = Depends(),
+) -> TokenSchema:
+    async with unit_of_work:
+        user = await unit_of_work.user.get_by_email(user_data.email)
 
+    if not user or not bcrypt.checkpw(user_data.password.encode(), user.password_hash.encode()):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Wrong email or password",
+        )
 
-@router.post("/auth/login/")
-async def login(payload: LoginRequest):
-    return {
-        "token": "mocked-token",
-        "user": {
-            "id": 1,
-            "email": payload.email,
-            "first_name": "Анна",
-            "last_name": "Симонова",
-        },
-    }
+    _, user_role = await unit_of_work.user.get_with_role_by_id(user.id)
+    if not user_role:
+        raise HTTPException(status_code=403, detail="User has no role")
 
-
-@router.get("/auth/me/")
-async def me():
-    return {
-        "user": {
-            "id": 1,
-            "email": "anna.smirnova@example.com",
-            "first_name": "Анна",
-            "last_name": "Симонова",
-        },
-        "profile": {
-            "ostrovok_rating": 4.8,
-            "booking_count": 25,
-            "is_secret_guest": True,
-        },
-    }
+    access_token = await auth.create_access_token(
+        subject=str(user.id),
+        expires_time=settings.auth.authjwt_access_token_expires,
+        user_claims={"role": user_role},
+    )
+    return TokenSchema(
+        access_token=access_token,
+        token_type="bearer",
+        expires_in=settings.auth.authjwt_access_token_expires,
+    )

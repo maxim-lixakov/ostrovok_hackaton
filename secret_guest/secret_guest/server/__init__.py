@@ -1,5 +1,7 @@
 import logging
 
+from async_fastapi_jwt_auth import AuthJWT
+from async_fastapi_jwt_auth.exceptions import AuthJWTException
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.ext.asyncio import async_engine_from_config
@@ -15,6 +17,7 @@ from secret_guest.server.api.router import api_router
 from secret_guest.server.handler import (
     action_not_allowed_exception_handler,
     already_exists_exception_handler,
+    authjwt_exception_handler,
     http_exception_handler,
     not_found_exception_handler,
     secret_guest_error_handler,
@@ -44,6 +47,11 @@ def application_factory(settings: Settings) -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @AuthJWT.load_config
+    def get_jwt_settings():
+        return settings.auth
+
     application.include_router(api_router)  # TODO: think here
     application.exception_handler(ActionNotAllowedError)(
         action_not_allowed_exception_handler,
@@ -51,6 +59,7 @@ def application_factory(settings: Settings) -> FastAPI:
     application.exception_handler(AlreadyExistsError)(already_exists_exception_handler)
     application.exception_handler(NotFoundError)(not_found_exception_handler)
     application.exception_handler(SecretGuestError)(secret_guest_error_handler)
+    application.exception_handler(AuthJWTException)(authjwt_exception_handler)
     application.exception_handler(HTTPException)(http_exception_handler)
 
     engine = async_engine_from_config(settings.database.model_dump(), prefix="")

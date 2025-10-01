@@ -11,9 +11,14 @@ class VisitRepository(Repository[Visit]):
     def __init__(self, session: AsyncSession) -> None:
         super().__init__(model=Visit, session=session)
 
-    async def get_all(self) -> list[dict]:
-        stmt = select(Visit).options(
-            joinedload(Visit.booking).joinedload(Booking.hotel).joinedload(Hotel.city).joinedload(City.country),
+    async def get_user_visits(self, user_id: int) -> list[dict]:
+        stmt = (
+            select(Visit)
+            .join(Booking)
+            .where(Booking.user_id == user_id)
+            .options(
+                joinedload(Visit.booking).joinedload(Booking.hotel).joinedload(Hotel.city).joinedload(City.country),
+            )
         )
         result = await self._session.execute(stmt)
         visits = result.scalars().all()
@@ -71,11 +76,11 @@ class VisitRepository(Repository[Visit]):
             if ans_rate is not None:
                 rates.append(ans_rate)
 
-        rating = sum(rates) / len(rates)
+        rating = sum(rates) / len(rates) if rates else 0
         recommendation = "not_recommended"
         if rating > 4.5:
             recommendation = "approved"
-        elif 3.5 < rating <= 4.5:
+        elif 3 < rating <= 4.5:
             recommendation = "needs_improvement"
 
         return {

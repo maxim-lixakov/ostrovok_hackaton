@@ -1,32 +1,11 @@
 import logging
 
 from fastapi import APIRouter
-from pydantic import BaseModel
 
 logger = logging.getLogger(__name__)
 
 
 router = APIRouter(tags=["Reservations"])
-
-
-class ReserveHotelPayload(BaseModel):
-    hotelId: int
-    country: str
-    city: str
-
-
-@router.post("/reserve-hotel/")
-async def reserve_hotel(payload: ReserveHotelPayload):
-    return {
-        "success": True,
-        "message": "Отель успешно зарезервирован для проверки",
-        "reservationId": f"RES_{payload.hotelId}_1",
-        "hotelId": payload.hotelId,
-        "country": payload.country,
-        "city": payload.city,
-        "assignedDate": "2024-10-01",
-        "status": "confirmed",
-    }
 
 
 @router.get("/reservation/{reservation_id}/")

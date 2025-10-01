@@ -7,19 +7,21 @@ from secret_guest.schemas.v1.visit import (
     CreateVisitSchema,
     VisitDetailSchema,
 )
+from secret_guest.server.middlewares.auth import RoleJWTBearer
 from secret_guest.server.services.unit_of_work import UnitOfWork
 
 logger = logging.getLogger(__name__)
 
 
-router = APIRouter(tags=["Visits"])
+router = APIRouter(tags=["Visits"], dependencies=[Depends(RoleJWTBearer(allowed_roles=["manager", "secret_guest"]))])
 
 
 @router.get("/visits/")
 async def get_visits(
     unit_of_work: UnitOfWork = Depends(UnitOfWork),
+    token: dict = Depends(RoleJWTBearer(allowed_roles=["manager", "secret_guest"])),
 ):
-    visits = await unit_of_work.visit.get_all()
+    visits = await unit_of_work.visit.get_user_visits(user_id=int(token["user_id"]))
     return visits
 
 
@@ -38,6 +40,7 @@ async def get_visit(
 async def post_visit(
     visit: CreateVisitSchema,
     unit_of_work: UnitOfWork = Depends(UnitOfWork),
+    token: dict = Depends(RoleJWTBearer(allowed_roles=["manager", "secret_guest"])),
 ):
     async with unit_of_work:
         new_visit = await unit_of_work.visit._create(
@@ -58,7 +61,7 @@ async def post_visit(
                     },
                 )
 
-        await unit_of_work.promocode._create(
+        promo = await unit_of_work.promocode._create(
             {
                 "code": f"SECRET2024_{new_visit.id}",
                 "description": "Бонус за подробный отчет об отеле",
@@ -66,5 +69,6 @@ async def post_visit(
                 "discount_rate": 10,
             },
         )
+        await unit_of_work.promocode.activate(promo_id=promo.id, user_id=int(token["user_id"]))
 
     return {"success": True, "visit_id": new_visit.id}

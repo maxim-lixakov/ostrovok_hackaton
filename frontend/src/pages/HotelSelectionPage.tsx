@@ -9,7 +9,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL ||
 
 function authHeader() {
   const token = localStorage.getItem('auth_token')
-  return token ? { Authorization: `Token ${token}` } : {}
+  return token ? { Authorization: `Bearer ${token}` } : {}
 }
 
 interface Country {
@@ -149,25 +149,6 @@ export default function HotelSelectionPage() {
   const handleReserveHotel = async (hotelId: number) => {
     try {
       setReserving(hotelId)
-      const response = await fetch(`${API_BASE}/reserve-hotel/`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...authHeader()
-        },
-        body: JSON.stringify({
-          hotelId: hotelId,
-          country: selectedCountry?.name,
-          city: selectedCity?.name
-        })
-      })
-
-      if (!response.ok) {
-        throw new Error('Failed to reserve hotel')
-      }
-
-      const data = await response.json()
-      console.log('Hotel reserved:', data)
 
       // Find the reserved hotel to show in confirmation
       const hotel = hotels.find(h => h.id === hotelId)

@@ -9,7 +9,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL ||
 
 function authHeader() {
   const token = localStorage.getItem('auth_token')
-  return token ? { Authorization: `Token ${token}` } : {}
+  return token ? { Authorization: `Bearer ${token}` } : {}
 }
 
 interface VisitHistoryItem {
@@ -141,13 +141,13 @@ export default function VisitHistoryPage() {
                     {/* Visit Details */}
                     <div className="space-y-2">
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-text-secondary">Выезд:</span>
-                        <span className="text-text-primary font-medium">{visit.checkOutDate}</span>
+                        <span className="text-text-secondary">Заезд:</span>
+                        <span className="text-text-primary font-medium">{visit.checkInDate}</span>
                       </div>
 
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-text-secondary">Заезд:</span>
-                        <span className="text-text-primary font-medium">{visit.checkInDate}</span>
+                        <span className="text-text-secondary">Выезд:</span>
+                        <span className="text-text-primary font-medium">{visit.checkOutDate}</span>
                       </div>
                     </div>
 

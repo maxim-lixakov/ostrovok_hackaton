@@ -5,6 +5,7 @@ import { Input } from '../components/Input'
 import { Card } from '../components/Card'
 import { login } from '../lib/api'
 import { setDevBypassToken, setToken } from '../lib/auth'
+import { me } from '../lib/api'
 
 // @ts-expect-error - import.meta.env is not recognized by TypeScript without proper Vite types
 const AUTH_DISABLED = (import.meta.env.VITE_AUTH_DISABLED === 'true')
@@ -29,23 +30,33 @@ export default function SignInPage() {
     setError(null)
     setLoading(true)
     try {
-      // Если авторизация отключена — пропускаем любого пользователя
       if (AUTH_DISABLED) {
         setDevBypassToken()
         nav('/', { replace: true })
         return
       }
 
-      // Всегда используем реальный API для авторизации
-      const { token } = await login({ email, password })
-      setToken(token)
-      nav('/', { replace: true })
+      const response = await login({ email, password })
+      setToken(response.access_token)
+
+      try {
+        await me()
+        nav('/secret-guest', { replace: true })
+      } catch (err: unknown) {
+        const message = (err as Error).message.toLowerCase()
+        if (message.includes('forbidden')) {
+          nav('/low-rating-guest', { state: { reasons: [], message: 'Forbidden' } })
+        } else {
+          setError(message)
+        }
+      }
     } catch (err: unknown) {
       setError((err as Error)?.message || 'Ошибка авторизации')
     } finally {
       setLoading(false)
     }
   }
+
 
   return (
     <div className="app-shell bg-surface min-h-screen flex items-center justify-center px-4 py-8">
@@ -59,7 +70,7 @@ export default function SignInPage() {
           <h1 className="text-3xl font-bold text-text-primary">Островок</h1>
           <p className="text-text-secondary text-lg">Вход в программу «Секретный гость»</p>
         </div>
-        
+
         <Card variant="elevated" className="space-y-6">
           {AUTH_DISABLED && (
             <div className="bg-brand/5 border border-brand/20 rounded-xl px-4 py-3 text-sm text-brand">
@@ -71,7 +82,7 @@ export default function SignInPage() {
               </div>
             </div>
           )}
-          
+
           <form onSubmit={onSubmit} className="space-y-6">
             <div className="space-y-4">
               <Input
@@ -94,7 +105,7 @@ export default function SignInPage() {
                 required
               />
             </div>
-            
+
             {error && (
               <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-sm text-red-700 flex items-center">
                 <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
@@ -103,13 +114,13 @@ export default function SignInPage() {
                 {error}
               </div>
             )}
-            
+
             <Button full size="lg" type="submit" disabled={loading} className="text-base font-semibold">
               {loading ? 'Входим…' : AUTH_DISABLED ? 'Войти (авторизация отключена)' : 'Войти'}
             </Button>
           </form>
         </Card>
-        
+
         <div className="text-center">
           <p className="text-sm text-text-muted">
             Если у вас нет аккаунта — зарегистрируйтесь в приложении Островка.

@@ -2,13 +2,14 @@ import logging
 
 from fastapi import APIRouter, Depends, Query
 
-from secret_guest.server.services.unit_of_work import UnitOfWork
 from secret_guest.schemas.v1.hotel import ReadHotelSchema
+from secret_guest.server.middlewares.auth import RoleJWTBearer
+from secret_guest.server.services.unit_of_work import UnitOfWork
 
 logger = logging.getLogger(__name__)
 
 
-router = APIRouter(tags=["Hotels"])
+router = APIRouter(tags=["Hotels"], dependencies=[Depends(RoleJWTBearer(allowed_roles=["manager", "secret_guest"]))])
 
 
 @router.get("/hotels/")
@@ -39,9 +40,7 @@ async def get_hotels(
                 normalized_hotels.append({"id": getattr(h, "id", None)})
 
     has_more = end_index < len(hotels)
-    total_pages = (
-        (len(hotels) + hotels_per_page - 1) // hotels_per_page if hotels else 0
-    )
+    total_pages = (len(hotels) + hotels_per_page - 1) // hotels_per_page if hotels else 0
 
     return {
         "hotels": normalized_hotels,
