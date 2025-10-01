@@ -781,5 +781,104 @@
     "status": "confirmed",
     "total_amount": 27000.00,
     "created_at": "2026-04-05T12:15:00Z"
+  },
+  {
+    "user_email": "anna.petrova@mail.ru",
+    "hotel_name": "Отель Птица-Синица",
+    "check_in": "2025-08-15",
+    "check_out": "2025-08-18",
+    "status": "completed",
+    "total_amount": 12000.00,
+    "created_at": "2025-08-10T14:20:00Z"
+  },
+  {
+    "user_email": "dmitry.smirnov@gmail.com",
+    "hotel_name": "Отель Птица-Синица",
+    "check_in": "2025-08-20",
+    "check_out": "2025-08-23",
+    "status": "completed",
+    "total_amount": 13500.00,
+    "created_at": "2025-08-15T16:30:00Z"
+  },
+  {
+    "user_email": "elena.kozlova@yandex.ru",
+    "hotel_name": "Отель Птица-Синица",
+    "check_in": "2025-08-25",
+    "check_out": "2025-08-28",
+    "status": "completed",
+    "total_amount": 12800.00,
+    "created_at": "2025-08-20T11:45:00Z"
+  },
+  {
+    "user_email": "alexey.volkov@outlook.com",
+    "hotel_name": "Отель Птица-Синица",
+    "check_in": "2025-09-01",
+    "check_out": "2025-09-04",
+    "status": "completed",
+    "total_amount": 14200.00,
+    "created_at": "2025-08-28T09:15:00Z"
+  },
+  {
+    "user_email": "maria.novikova@rambler.ru",
+    "hotel_name": "Отель Птица-Синица",
+    "check_in": "2025-09-05",
+    "check_out": "2025-09-08",
+    "status": "completed",
+    "total_amount": 13800.00,
+    "created_at": "2025-09-01T13:20:00Z"
+  },
+  {
+    "user_email": "sergey.morozov@mail.ru",
+    "hotel_name": "Отель Птица-Синица",
+    "check_in": "2025-09-10",
+    "check_out": "2025-09-13",
+    "status": "completed",
+    "total_amount": 13100.00,
+    "created_at": "2025-09-05T15:40:00Z"
+  },
+  {
+    "user_email": "olga.pavlova@gmail.com",
+    "hotel_name": "Отель Птица-Синица",
+    "check_in": "2025-09-15",
+    "check_out": "2025-09-18",
+    "status": "completed",
+    "total_amount": 14400.00,
+    "created_at": "2025-09-10T12:25:00Z"
+  },
+  {
+    "user_email": "igor.sokolov@yandex.ru",
+    "hotel_name": "Отель Птица-Синица",
+    "check_in": "2025-09-20",
+    "check_out": "2025-09-23",
+    "status": "completed",
+    "total_amount": 12900.00,
+    "created_at": "2025-09-15T17:10:00Z"
+  },
+  {
+    "user_email": "natalya.lebedeva@outlook.com",
+    "hotel_name": "Отель Птица-Синица",
+    "check_in": "2025-09-25",
+    "check_out": "2025-09-28",
+    "status": "completed",
+    "total_amount": 13600.00,
+    "created_at": "2025-09-20T14:35:00Z"
+  },
+  {
+    "user_email": "vladimir.kuznetsov@mail.ru",
+    "hotel_name": "Отель Птица-Синица",
+    "check_in": "2025-09-30",
+    "check_out": "2025-10-03",
+    "status": "completed",
+    "total_amount": 13300.00,
+    "created_at": "2025-09-25T10:50:00Z"
+  },
+  {
+    "user_email": "lixakov@gmail.com",
+    "hotel_name": "Отель Птица-Синица",
+    "check_in": "2025-10-01",
+    "check_out": "2025-10-03",
+    "status": "completed",
+    "total_amount": 8500.00,
+    "created_at": "2025-09-28T16:20:00Z"
   }
 ]
