@@ -13,10 +13,15 @@ class Criterion(Base, TimestampMixin):
     scale_min: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
     scale_max: Mapped[int] = mapped_column(Integer, nullable=False, default=5)
     requires_photo: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
-    requires_measurement: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    requires_measurement: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False
+    )
     measurement_unit: Mapped[str] = mapped_column(String(50), nullable=True)
     is_checklist: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
 
     def __repr__(self) -> str:
-        return f"Criterion(name={self.name}, weight={self.weight}, scale={self.scale_min}-{self.scale_max})"
+        return (
+            f"Criterion(name={self.name}, weight={self.weight}, "
+            f"scale={self.scale_min}-{self.scale_max})"
+        )

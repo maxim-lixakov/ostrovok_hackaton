@@ -160,7 +160,9 @@ async def seed_criteria(session: AsyncSession):
             "is_checklist": c.get("is_checklist", False),
             "is_active": c.get("is_active", True),
         }
-        _, created = await get_or_create(session, Criterion, name=c["name"], defaults=criterion_data)
+        _, created = await get_or_create(
+            session, Criterion, name=c["name"], defaults=criterion_data
+        )
         if created:
             logging.info("Created criteria: %s", c["name"])
 
@@ -174,7 +176,9 @@ async def seed_promocodes(session: AsyncSession):
             "expiration_date": date.fromisoformat(p["valid_until"]),
             "discount_rate": p["discount_percent"],
         }
-        _, created = await get_or_create(session, Promocode, code=p["code"], defaults=promocode_data)
+        _, created = await get_or_create(
+            session, Promocode, code=p["code"], defaults=promocode_data
+        )
         if created:
             logging.info("Created promocode: %s", p["code"])
 
@@ -182,10 +186,31 @@ async def seed_promocodes(session: AsyncSession):
 async def seed_bookings(session: AsyncSession):
     for i, b in enumerate(load_json("bookings")):
         user_stmt = select(User).where(User.email == b["user_email"])
-        user = (await session.execute(user_stmt)).scalar_one()
+        user_result = await session.execute(user_stmt)
+        user = user_result.scalar_one_or_none()
+        if user is None:
+            logging.error("User not found: %s", b["user_email"])
+            # List available users for debugging
+            all_users_stmt = select(User.email)
+            all_users_result = await session.execute(all_users_stmt)
+            all_users = all_users_result.scalars().all()
+            logging.error("Available users: %s", all_users[:10])
+            raise Exception(f"User not found: {b['user_email']}")
 
         hotel_stmt = select(Hotel).where(Hotel.name == b["hotel_name"])
-        hotel = (await session.execute(hotel_stmt)).scalar_one()
+        hotel_result = await session.execute(hotel_stmt)
+        hotel = hotel_result.scalar_one_or_none()
+
+        if hotel is None:
+            logging.error("Hotel not found: %s", b["hotel_name"])
+            # List available hotels for debugging
+            all_hotels_stmt = select(Hotel.name)
+            all_hotels_result = await session.execute(all_hotels_stmt)
+            all_hotels = all_hotels_result.scalars().all()
+            logging.error("Available hotels: %s", all_hotels[:10])
+            raise Exception(f"Hotel not found: {b['hotel_name']}")
+
+        hotel = hotel
 
         # Generate a unique booking code
         booking_code = f"BK{i+1:06d}"
@@ -290,14 +315,23 @@ async def main():
 
     async with SessionLocal() as session:
         await seed_roles(session)
+        await session.flush()
         await seed_users(session)
+        await session.flush()
         await seed_countries(session)
+        await session.flush()
         await seed_cities(session)
+        await session.flush()
         await seed_hotels(session)
+        await session.flush()
         await seed_criteria(session)
+        await session.flush()
         await seed_promocodes(session)
+        await session.flush()
         await seed_bookings(session)
+        await session.flush()
         await seed_visits(session)
+        await session.flush()
         await seed_criteria_answers(session)
         await session.commit()
 

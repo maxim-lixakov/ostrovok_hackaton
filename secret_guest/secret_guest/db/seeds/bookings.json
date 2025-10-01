@@ -55,7 +55,7 @@
   },
   {
     "user_email": "guest@example.com",
-    "hotel_name": "Отель Эрмитаж",
+    "hotel_name": "Эрмитаж Отель",
     "check_in": "2025-03-01",
     "check_out": "2025-03-04",
     "status": "confirmed",

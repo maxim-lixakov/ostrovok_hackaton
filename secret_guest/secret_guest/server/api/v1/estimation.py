@@ -27,5 +27,3 @@ async def submit_estimation(payload: EstimationSubmitPayload):
         "submittedAt": "2024-10-15T16:30:00Z",
         "promocode": promocode,
     }
-
-

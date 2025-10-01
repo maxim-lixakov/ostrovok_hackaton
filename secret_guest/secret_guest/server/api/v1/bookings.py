@@ -42,7 +42,10 @@ async def get_bookings(
             {
                 "id": getattr(b, "id"),
                 "hotelName": hotel_info.get("name", ""),
-                "hotelLocation": f"{hotel_info.get('city', '')}, {hotel_info.get('country', '')}",
+                "hotelLocation": (
+                    f"{hotel_info.get('city', '')}, "
+                    f"{hotel_info.get('country', '')}"
+                ),
                 "checkInDate": str(getattr(b, "since")),
                 "checkOutDate": str(getattr(b, "until")),
                 "status": map_status(getattr(b, "status", "pending")),

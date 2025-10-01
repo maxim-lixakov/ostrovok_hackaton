@@ -52,5 +52,3 @@ async def check_in(reservation_id: int):
         "status": "ongoing",
         "checkInTime": "2024-10-15T14:00:00Z",
     }
-
-
