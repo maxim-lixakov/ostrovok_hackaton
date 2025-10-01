@@ -67,7 +67,7 @@ export async function login(body: LoginRequest): Promise<LoginResponse> {
 }
 
 export async function me(): Promise<MeResponse> {
-  const res = await fetch(`${API_BASE}/profile`, {
+  const res = await fetch(`${API_BASE}/profile/`, {
     headers: { ...authHeader() }
   });
 
@@ -88,7 +88,7 @@ export async function me(): Promise<MeResponse> {
 }
 
 export async function getHotels() {
-  const res = await fetch(`${API_BASE}/hotels`, {
+  const res = await fetch(`${API_BASE}/hotels/`, {
     headers: { ...authHeader() }
   })
 

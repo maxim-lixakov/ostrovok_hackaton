@@ -39,7 +39,7 @@ export default function PendingReservationPage() {
   const fetchReservation = async (reservationId: number) => {
     try {
       setLoading(true)
-      const response = await fetch(`${API_BASE}/reservation/${reservationId}`, {
+      const response = await fetch(`${API_BASE}/reservation/${reservationId}/`, {
         headers: { ...authHeader() }
       })
 
@@ -59,7 +59,7 @@ export default function PendingReservationPage() {
   const handleCheckIn = async () => {
     try {
       setCheckingIn(true)
-      const response = await fetch(`${API_BASE}/reservation/${id}/check-in`, {
+      const response = await fetch(`${API_BASE}/reservation/${id}/check-in/`, {
         method: 'POST',
         headers: { ...authHeader() }
       })

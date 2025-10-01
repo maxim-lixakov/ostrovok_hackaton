@@ -202,7 +202,7 @@ export default function OngoingReservationPage() {
   const fetchReservation = async (reservationId: number) => {
     try {
       setLoading(true)
-      const response = await fetch(`${API_BASE}/reservation/${reservationId}`, {
+      const response = await fetch(`${API_BASE}/reservation/${reservationId}/`, {
         headers: { ...authHeader() }
       })
 
@@ -267,7 +267,7 @@ export default function OngoingReservationPage() {
   const handleSubmitEstimation = async () => {
     try {
       setSubmitting(true)
-      const response = await fetch(`${API_BASE}/visits`, {
+      const response = await fetch(`${API_BASE}/visits/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -36,7 +36,7 @@ export default function VisitHistoryPage() {
     try {
       setLoading(true)
 
-      const response = await fetch(`${API_BASE}/visits`, {
+      const response = await fetch(`${API_BASE}/visits/`, {
         headers: { ...authHeader() }
       })
 
