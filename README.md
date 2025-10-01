@@ -20,7 +20,7 @@
 ### Локальная разработка (без Telegram бота)
 
 ```bash
-git clone <URL репозитория>
+git clone https://github.com/ostrovok-hackathon-2025/dorm-gophers.git
 cd dorm-gophers
 cp .env.example .env
 docker compose up --build
