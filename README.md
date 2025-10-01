@@ -26,7 +26,8 @@ cp .env.example .env
 docker compose up --build
 # открыть http://localhost:8080 (frontend)
 # открыть http://localhost:8001/admin (admin panel)
-# либо открыть http://localhost (frontend) и http://localhost/admin (admin panel), так как в проекте настроен nginx
+# либо открыть http://localhost (frontend) и http://localhost/admin (admin panel),
+# так как в проекте настроен nginx
 ```
 
 ### Production (с Telegram ботом)
