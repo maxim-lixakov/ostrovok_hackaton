@@ -34,30 +34,29 @@ docker compose --profile production up --build
 - PostgreSQL 16 
 
 # Базовый URL-адрес серверного API
-`VITE_API_BASE_URL` (по умолчанию `http://localhost:8000/api/v1`)
+- `VITE_API_BASE_URL` (по умолчанию `http://localhost:8000/api/v1`)
 # Необязательно: если вы размещаете сервер по другому пути, установите базовый для маршрутизатора, например, /app
-`VITE_APP_BASE` (по умолчанию `/`)
-
-# Dev switch: disable auth checks and allow any user to pass
-# true  -> фронт НЕ вызывает /auth/login и /auth/me, пускает всех
+- `VITE_APP_BASE` (по умолчанию `/`)
+# Переключатель: отключите проверку авторизации и разрешите любому пользователю авторизоваться в UI
+# true  -> фронт НЕ вызывает /auth/login, пускает всех
 # false -> нормальная авторизация
-`VITE_AUTH_DISABLED`=true
+- `VITE_AUTH_DISABLED` (по умолчанию `true`, для разработки используйте `false`)
 
-# Telegram Bot Configuration
-`TELEGRAM_BOT_TOKEN`=your-telegram-bot-token-here
-`WEB_APP_URL`=https://ostrovok_secret_guest.ru
+# Настройка Telegram-бота
+- `TELEGRAM_BOT_TOKEN` (ваш токен телеграм бота, для локального запуска надо создать нового бота в телеграмме и положить сюда токен, иначе локально не заработает)
+- `WEB_APP_URL` (ссылка на развернутый сервис, по умолчанию `http://localhost:8080`)
 
-# Database Configuration
-`POSTGRES_DB`=secret_guest
-`POSTGRES_USER`=secret_guest
-`POSTGRES_PASSWORD`=your_secure_password_here
-`SECRET_GUEST__DATABASE__URL`=postgresql+asyncpg://secret_guest:your_secure_password_here@db:5432/secret_guest
+# Конфигурация базы данных
+- `POSTGRES_DB` (по умолчанию `secret_guest`)
+- `POSTGRES_USER` (по умолчанию `secret_guest`)
+- `POSTGRES_PASSWORD` (по умолчанию `your_secure_password_here`)
+- `SECRET_GUEST__DATABASE__URL` (по умолчанию `postgresql+asyncpg://secret_guest:your_secure_password_here@db:5432/secret_guest`)
 
-# Django Configuration
-`TZ`=Europe/Moscow
-`SECRET_KEY`=your_django_secret_key_here_change_this_in_production
-`DEBUG`=False
-`ALLOWED_HOSTS`=localhost,127.0.0.1,example.com,www.example.com,your_server_ip
+# Конфигурация Django
+`TZ` (по умолчанию `Europe/Moscow`)
+`SECRET_KEY` (по умолчанию `your_django_secret_key_here_change_this_in_production`)
+`DEBUG` (по умолчанию `False`)
+`ALLOWED_HOSTS` (по умолчанию `localhost,127.0.0.1,example.com,www.example.com,your_server_ip`)
 
 ## Маршруты/доступ
 
