@@ -7,6 +7,7 @@ from secret_guest.db.repositories import (
     BookingRepository,
     CityRepository,
     CountryRepository,
+    CriterionAnswerPhotoRepository,
     CriterionAnswerRepository,
     CriterionRepository,
     HotelRepository,
@@ -33,6 +34,7 @@ class UnitOfWork:
         self.hotel = HotelRepository(session=session)
         self.promocode = PromocodeRepository(session=session)
         self.criterion_answer = CriterionAnswerRepository(session=session)
+        self.criterion_answer_photo = CriterionAnswerPhotoRepository(session=session)
         self.role = RoleRepository(session=session)
         self.visit = VisitRepository(session=session)
         self.user = UserRepository(session=session)

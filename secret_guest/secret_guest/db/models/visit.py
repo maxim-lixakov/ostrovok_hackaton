@@ -18,6 +18,4 @@ class Visit(Base, TimestampMixin):
     )
 
     def __repr__(self) -> str:
-        return (
-            f"Visit(id={self.id}, booking_id={self.booking_id}, status={self.status})"
-        )
+        return f"Visit(id={self.id}, booking_id={self.booking_id}, status={self.status})"

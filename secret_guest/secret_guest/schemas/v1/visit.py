@@ -25,6 +25,7 @@ class VisitFieldSchema(BaseModel):
     name: str
     rating: int
     comment: str | None = None
+    photos: list[str] | None = None  # Base64 encoded images
 
     model_config = ConfigDict(extra="allow")
 

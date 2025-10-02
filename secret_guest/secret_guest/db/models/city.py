@@ -16,9 +16,7 @@ class City(Base, TimestampMixin):
     country = relationship("Country", back_populates="cities")
     hotels = relationship("Hotel", back_populates="city", cascade="all, delete-orphan")
 
-    __table_args__ = (
-        UniqueConstraint("name", "country_id", name="uq_city_name_country"),
-    )
+    __table_args__ = (UniqueConstraint("name", "country_id", name="uq_city_name_country"),)
 
     def __repr__(self) -> str:
         return f"City(id={self.id}, name={self.name}, country_id={self.country_id})"

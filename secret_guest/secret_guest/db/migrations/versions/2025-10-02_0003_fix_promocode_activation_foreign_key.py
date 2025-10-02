@@ -5,6 +5,7 @@ Revises: 20251001_0002_add_django_compatible_fields_to_user
 Create Date: 2025-10-02 02:45:00.000000
 
 """
+
 from collections.abc import Sequence
 
 import sqlalchemy as sa
@@ -19,12 +20,8 @@ depends_on: str | Sequence[str] | None = None
 
 def upgrade() -> None:
     # Drop the incorrect foreign key constraint that references role table
-    op.drop_constraint(
-        "fk__promocode_activation__user_id__role",
-        "promocode_activation",
-        type_="foreignkey"
-    )
-    
+    op.drop_constraint("fk__promocode_activation__user_id__role", "promocode_activation", type_="foreignkey")
+
     # Add the correct foreign key constraint that references user table
     op.create_foreign_key(
         "fk__promocode_activation__user_id__user",
@@ -32,18 +29,14 @@ def upgrade() -> None:
         "user",
         ["user_id"],
         ["id"],
-        ondelete="CASCADE"
+        ondelete="CASCADE",
     )
 
 
 def downgrade() -> None:
     # Drop the correct foreign key constraint
-    op.drop_constraint(
-        "fk__promocode_activation__user_id__user",
-        "promocode_activation",
-        type_="foreignkey"
-    )
-    
+    op.drop_constraint("fk__promocode_activation__user_id__user", "promocode_activation", type_="foreignkey")
+
     # Restore the incorrect foreign key constraint (for rollback purposes)
     op.create_foreign_key(
         "fk__promocode_activation__user_id__role",
@@ -51,5 +44,5 @@ def downgrade() -> None:
         "role",
         ["user_id"],
         ["id"],
-        ondelete="CASCADE"
+        ondelete="CASCADE",
     )

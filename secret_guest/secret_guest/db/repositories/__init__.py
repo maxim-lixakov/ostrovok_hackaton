@@ -3,6 +3,7 @@ from secret_guest.db.repositories.city import CityRepository
 from secret_guest.db.repositories.country import CountryRepository
 from secret_guest.db.repositories.criterion import CriterionRepository
 from secret_guest.db.repositories.criterion_answer import CriterionAnswerRepository
+from secret_guest.db.repositories.criterion_answer_photo import CriterionAnswerPhotoRepository
 from secret_guest.db.repositories.hotel import HotelRepository
 from secret_guest.db.repositories.promocode import PromocodeRepository
 from secret_guest.db.repositories.role import RoleRepository
@@ -15,6 +16,7 @@ __all__ = [
     "CountryRepository",
     "CriterionRepository",
     "CriterionAnswerRepository",
+    "CriterionAnswerPhotoRepository",
     "HotelRepository",
     "PromocodeRepository",
     "ReportRepository",

@@ -16,6 +16,8 @@ alembic = { version = "^1.15.2", optional = true }
 asyncpg = { version = "^0.30.0", optional = true }
 bcrypt = { version = "^4.3.0", optional = true }
 async-fastapi-jwt-auth = { version = "^0.6.6", optional = true }
+boto3 = { version = "^1.35.0", optional = true }
+python-multipart = { version = "^0.0.12", optional = true }
 
 [tool.poetry.extras]
 server = [
@@ -27,6 +29,8 @@ server = [
     "asyncpg",
     "bcrypt",
     "async-fastapi-jwt-auth",
+    "boto3",
+    "python-multipart",
 ]
 
 
