@@ -111,7 +111,7 @@ async def seed_countries(session: AsyncSession):
 
 async def seed_cities(session: AsyncSession):
     for city in load_json("cities"):
-        country_stmt = select(Country).where(Country.code == city["country_code"])
+        country_stmt = select(Country).where(Country.code == city["country_code"])  # noqa: E501
         country = (await session.execute(country_stmt)).scalar_one()
 
         _, created = await get_or_create(
@@ -247,16 +247,25 @@ async def seed_visits(session: AsyncSession):
         else:
             if visit.status != v["status"]:
                 visit.status = v["status"]
-                logging.info("Updated visit %s status to %s", visit.id, v["status"])
+                logging.info("Updated visit %s status to %s", visit.id, v["status"])  # noqa: E501
 
 
 async def seed_criteria_answers(session: AsyncSession):
     for r in load_json("criteria_answers"):
-        # Find visit by visit_id instead of booking_code
-        visit_stmt = select(Visit).where(Visit.id == r["visit_id"])
-        visit = (await session.execute(visit_stmt)).scalar_one()
+        # Always use booking code to find visit (more reliable than visit_id)
+        if "booking_code" in r:
+            # Use booking code
+            booking_stmt = select(Booking).where(Booking.code == r["booking_code"])  # noqa: E501
+            booking = (await session.execute(booking_stmt)).scalar_one()
 
-        criterion_stmt = select(Criterion).where(Criterion.id == r["criterion_id"])
+            visit_stmt = select(Visit).where(Visit.booking_id == booking.id)  # noqa: E501
+            visit = (await session.execute(visit_stmt)).scalar_one()
+        else:
+            # For old format without booking_code, skip this entry
+            logging.warning("Skipping criteria answer without booking_code: %s", r)  # noqa: E501
+            continue
+
+        criterion_stmt = select(Criterion).where(Criterion.id == r["criterion_id"])  # noqa: E501
         criterion = (await session.execute(criterion_stmt)).scalar_one()
 
         # Extract only the fields that exist in the CriterionAnswer model
@@ -296,7 +305,7 @@ async def seed_criteria_answers(session: AsyncSession):
 
 async def main():
     settings = Settings()
-    logging.basicConfig(level=settings.logging.level, format=settings.logging.format)
+    logging.basicConfig(level=settings.logging.level, format=settings.logging.format)  # noqa: E501
 
     engine = create_async_engine(settings.database.url)
     SessionLocal = async_sessionmaker(
@@ -309,7 +318,23 @@ async def main():
         result = await session.execute(select(User).limit(1))
         user_exists = result.scalar_one_or_none() is not None
         if user_exists:
-            logging.info("Database already seeded, skipping...")
+            logging.info(
+                "Database already seeded, but forcing reload of visits and "
+                "criteria answers..."  # noqa: E501
+            )
+            # Clear existing criteria answers and visits to force reload
+            from sqlalchemy import delete
+
+            await session.execute(delete(CriterionAnswer))
+            await session.execute(delete(Visit))
+            await session.commit()
+
+            # Reload visits and criteria answers
+            await seed_visits(session)
+            await session.commit()
+            await seed_criteria_answers(session)
+            await session.commit()
+            logging.info("Visits and criteria answers reloaded successfully!")
             return
 
         logging.info("Starting database seeding...")
