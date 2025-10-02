@@ -115,19 +115,5 @@ services:
       retries: 3
     restart: unless-stopped
 
-  s3:
-    image: bitnami/minio:latest
-    environment:
-      TZ: UTC
-      MINIO_ROOT_USER: secret_guest
-      MINIO_ROOT_PASSWORD: secret_guest
-    healthcheck:
-      test: curl -f http://localhost:9000/minio/health/live
-      start_period: 5s
-      interval: 30s
-      timeout: 5s
-      retries: 3
-    restart: unless-stopped
-
 volumes:
   postgres_data:
