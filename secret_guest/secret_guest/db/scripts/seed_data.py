@@ -59,7 +59,7 @@ async def seed_roles(session: AsyncSession):
     for role in load_json("roles"):
         _, created = await get_or_create(session, Role, **role)
         if created:
-            logging.info("Created role: %s", role["name"])
+            logging.debug("Created role: %s", role["name"])
 
 
 async def seed_users(session: AsyncSession):
@@ -83,7 +83,7 @@ async def seed_users(session: AsyncSession):
             ),
         )
         if created:
-            logging.info("Created user: %s", u["email"])
+            logging.debug("Created user: %s", u["email"])
 
         role_stmt = select(Role).where(Role.name == u["role"])
         role = (await session.execute(role_stmt)).scalar_one()
@@ -94,7 +94,7 @@ async def seed_users(session: AsyncSession):
             role_id=role.id,
         )
         if rel_created:
-            logging.info("Assigned role %s to %s", role.name, user.email)
+            logging.debug("Assigned role %s to %s", role.name, user.email)
 
 
 async def seed_countries(session: AsyncSession):
@@ -106,7 +106,7 @@ async def seed_countries(session: AsyncSession):
             defaults={"name": c["name"]},
         )
         if created:
-            logging.info("Created country %s", c["name"])
+            logging.debug("Created country %s", c["name"])
 
 
 async def seed_cities(session: AsyncSession):
@@ -121,7 +121,7 @@ async def seed_cities(session: AsyncSession):
             country_id=country.id,
         )
         if created:
-            logging.info("Created city %s (%s)", city["name"], country.name)
+            logging.debug("Created city %s (%s)", city["name"], country.name)
 
 
 async def seed_hotels(session: AsyncSession):
@@ -142,7 +142,7 @@ async def seed_hotels(session: AsyncSession):
             defaults=dict(rating=h["rating"], url=h["url"], city_id=city.id),
         )
         if created:
-            logging.info("Created hotel: %s", h["name"])
+            logging.debug("Created hotel: %s", h["name"])
 
 
 async def seed_criteria(session: AsyncSession):
@@ -159,7 +159,7 @@ async def seed_criteria(session: AsyncSession):
             defaults=criterion_data,
         )
         if created:
-            logging.info("Created criteria: %s", c["name"])
+            logging.debug("Created criteria: %s", c["name"])
 
 
 async def seed_promocodes(session: AsyncSession):
@@ -178,7 +178,7 @@ async def seed_promocodes(session: AsyncSession):
             defaults=promocode_data,
         )
         if created:
-            logging.info("Created promocode: %s", p["code"])
+            logging.debug("Created promocode: %s", p["code"])
 
 
 async def seed_bookings(session: AsyncSession):
@@ -226,7 +226,7 @@ async def seed_bookings(session: AsyncSession):
             ),
         )
         if created:
-            logging.info("Created booking: %s", booking_code)
+            logging.debug("Created booking: %s", booking_code)
 
 
 async def seed_visits(session: AsyncSession):
@@ -243,11 +243,11 @@ async def seed_visits(session: AsyncSession):
             defaults=dict(status=v["status"]),
         )
         if created:
-            logging.info("Created visit for booking %s", v["booking_code"])
+            logging.debug("Created visit for booking %s", v["booking_code"])
         else:
             if visit.status != v["status"]:
                 visit.status = v["status"]
-                logging.info("Updated visit %s status to %s", visit.id, v["status"])  # noqa: E501
+                logging.debug("Updated visit %s status to %s", visit.id, v["status"])  # noqa: E501
 
 
 async def seed_criteria_answers(session: AsyncSession):
@@ -262,7 +262,6 @@ async def seed_criteria_answers(session: AsyncSession):
             visit = (await session.execute(visit_stmt)).scalar_one()
         else:
             # For old format without booking_code, skip this entry
-            logging.warning("Skipping criteria answer without booking_code: %s", r)  # noqa: E501
             continue
 
         criterion_stmt = select(Criterion).where(Criterion.id == r["criterion_id"])  # noqa: E501
@@ -282,7 +281,7 @@ async def seed_criteria_answers(session: AsyncSession):
             defaults=answer_data,
         )
         if criterion_answer_created:
-            logging.info(
+            logging.debug(
                 "Created criterion_answer for visit %s (criterion=%s)",
                 visit.id,
                 criterion.name,
@@ -296,7 +295,7 @@ async def seed_criteria_answers(session: AsyncSession):
                 s3_url=photo["s3_url"],
             )
             if ph_created:
-                logging.info(
+                logging.debug(
                     "Added photo %s for criterion_answer %s",
                     photo["s3_url"],
                     criterion_answer.id,
@@ -334,7 +333,7 @@ async def main():
             await session.commit()
             await seed_criteria_answers(session)
             await session.commit()
-            logging.info("Visits and criteria answers reloaded successfully!")
+            logging.debug("Visits and criteria answers reloaded successfully!")
             return
 
         logging.info("Starting database seeding...")
@@ -350,6 +349,8 @@ async def main():
         await seed_visits(session)
         await seed_criteria_answers(session)
         await session.commit()
+
+        logging.info("Database seeding completed successfully")
 
 
 if __name__ == "__main__":
