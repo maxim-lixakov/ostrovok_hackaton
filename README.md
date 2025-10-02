@@ -43,12 +43,12 @@ docker compose --profile production up --build
 Рекомендованные ресурсы:
 - 2 CPU cores
 - 4GB RAM
-- PostgreSQL 16 
+- PostgreSQL 16
 
 Настройка UI:
 - `VITE_API_BASE_URL` (по умолчанию `http://localhost:8000/api/v1`) - Базовый URL-адрес серверного API
 - `VITE_APP_BASE` (по умолчанию `/`) - Необязательно: если вы размещаете сервер по другому пути, установите базовый для маршрутизатора, например, /app
-- `VITE_AUTH_DISABLED` (по умолчанию `true`, для разработки используйте `false`) - Переключатель: отключите проверку авторизации и разрешите любому пользователю авторизоваться в UI 
+- `VITE_AUTH_DISABLED` (по умолчанию `true`, для разработки используйте `false`) - Переключатель: отключите проверку авторизации и разрешите любому пользователю авторизоваться в UI
 true  -> фронт НЕ вызывает /auth/login, пускает всех, false -> нормальная авторизация
 
 Настройка Telegram-бота:
@@ -61,11 +61,18 @@ true  -> фронт НЕ вызывает /auth/login, пускает всех, 
 - `POSTGRES_PASSWORD` (по умолчанию `your_secure_password_here`)
 - `SECRET_GUEST__DATABASE__URL` (по умолчанию `postgresql+asyncpg://secret_guest:your_secure_password_here@db:5432/secret_guest`)
 
-Конфигурация Django:
+Конфигурация Django Admin Panel:
 - `TZ` (таймзона, по умолчанию `Europe/Moscow`)
 - `SECRET_KEY` (секретный ключ Django, по умолчанию `your_django_secret_key_here_change_this_in_production`)
 - `DEBUG` (дебаг режим для разработки, по умолчанию `False`)
 - `ALLOWED_HOSTS` (разрешенный хосты для работы CORS, по умолчанию `localhost,127.0.0.1,example.com,www.example.com,your_server_ip`)
+
+Конфигурация FastAPI Backend:
+- `TZ` (таймзона, по умолчанию `Europe/Moscow`)
+- `SECRET_GUEST__DATABASE__URL` (ссылка для подключения к PostgreSQL)
+- `SECRET_GUEST__SERVER__DEBUG` (дебаг режим для разработки, по умолчанию `False`)
+- `SECRET_GUEST__AUTH__AUTHJWT_SECRET_KEY` (секрет для JWT токенов, по умолчанию `generate_another_random_string`)
+
 
 ## Сидирование
 
@@ -84,7 +91,17 @@ docker compose up -d --build
 - / — UI (React frontend) - http://localhost:8080
 - /admin — Админ панель с аналитикой - http://localhost:8001/admin
 - /api/ — FastAPI endpoints - http://localhost:8000/api/v1
-- /health — endpoint для проверки "здоровья" сервиса - (http://localhost:8080/health, http://localhost:8001/health/) 
+- /health — endpoint для проверки "здоровья" сервиса - (http://localhost:8080/health, http://localhost:8001/health/)
+
+## Доступные аккаунты
+
+### Обычный пользователь
+- **Email:** ivanovdm@ostrovok.ru
+- **Пароль:** user123
+
+### Секретный гость
+- **Email:** alex.petrov@ostrovok.ru
+- **Пароль:** guest123
 
 ## Важные замечания
 

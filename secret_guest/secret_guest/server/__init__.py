@@ -52,7 +52,7 @@ def application_factory(settings: Settings) -> FastAPI:
     def get_jwt_settings():
         return settings.auth
 
-    application.include_router(api_router)  # TODO: think here
+    application.include_router(api_router)
     application.exception_handler(ActionNotAllowedError)(
         action_not_allowed_exception_handler,
     )
