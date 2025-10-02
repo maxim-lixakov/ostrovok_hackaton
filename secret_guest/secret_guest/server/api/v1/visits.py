@@ -1,5 +1,6 @@
 import logging
 from datetime import date, timedelta
+from math import ceil
 
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -61,14 +62,26 @@ async def post_visit(
                     },
                 )
 
+        booking = await unit_of_work.booking._get_by_id(visit.reservationId)
+        if not booking:
+            raise HTTPException(status_code=404, detail="Booking not found")
+
+        hotel_score = await unit_of_work.hotel.get_score(booking.hotel_id)
+
+        base_discount = 10
+        max_bonus = 5
+        max_score = 20
+        score_factor = min(hotel_score / max_score, 1.0)
+        discount_rate = ceil(base_discount + score_factor * max_bonus)
+
         promo = await unit_of_work.promocode._create(
             {
                 "code": f"SECRET2024_{new_visit.id}",
                 "description": "Бонус за подробный отчет об отеле",
                 "expiration_date": date.today() + timedelta(days=90),
-                "discount_rate": 10,
+                "discount_rate": discount_rate,
             },
         )
         await unit_of_work.promocode.activate(promo_id=promo.id, user_id=int(token["user_id"]))
 
-    return {"success": True, "visit_id": new_visit.id}
+    return {"success": True, "visit_id": new_visit.id, "discount_rate": discount_rate}
