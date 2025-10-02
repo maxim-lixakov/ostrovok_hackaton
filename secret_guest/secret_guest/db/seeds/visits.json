@@ -238,17 +238,5 @@
     "comment": "Хороший отель для командировок",
     "created_at": "2025-10-03T14:10:00Z",
     "status": "completed"
-  },
-  {
-    "user_email": "lixakov@gmail.com",
-    "hotel_name": "Отель Птица-Синица",
-    "booking_code": "BK000098",
-    "visit_date": "2025-10-01",
-    "purpose": "leisure",
-    "duration_days": 2,
-    "rating": null,
-    "comment": null,
-    "created_at": "2025-10-03T18:00:00Z",
-    "status": "completed"
   }
 ]
