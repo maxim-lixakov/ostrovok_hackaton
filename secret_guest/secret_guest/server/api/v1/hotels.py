@@ -15,32 +15,30 @@ router = APIRouter(tags=["Hotels"], dependencies=[Depends(RoleJWTBearer(allowed_
 @router.get("/hotels/")
 async def get_hotels(
     city: str | None = Query(None),
-    page: int = Query(1),
+    page: int = Query(1, ge=1),
     unit_of_work: UnitOfWork = Depends(UnitOfWork),
 ):
-    hotels = await unit_of_work.hotel.get_all(city)
-
     hotels_per_page = 5
-    start_index = (page - 1) * hotels_per_page
-    end_index = start_index + hotels_per_page
-    page_hotels = hotels[start_index:end_index]
+    offset = (page - 1) * hotels_per_page
 
-    # Normalize to plain dicts with expected field names
-    normalized_hotels: list[dict] = []
-    for h in page_hotels:
-        try:
-            schema = ReadHotelSchema.model_validate(h)
-            normalized_hotels.append(schema.model_dump(by_alias=True))
-        except Exception:
-            # Fallback: if already a dict-like
-            if isinstance(h, dict):
-                normalized_hotels.append(h)
-            else:
-                # Last resort: use repr to avoid crashing
-                normalized_hotels.append({"id": getattr(h, "id", None)})
+    hotels, total_count = await unit_of_work.hotel.get_paginated(city, limit=hotels_per_page, offset=offset)
 
-    has_more = end_index < len(hotels)
-    total_pages = (len(hotels) + hotels_per_page - 1) // hotels_per_page if hotels else 0
+    normalized_hotels = [
+        ReadHotelSchema.model_validate(
+            {
+                "id": h.id,
+                "name": h.name,
+                "rating": float(h.rating) if h.rating else None,
+                "url": h.url,
+                "city": h.city.name if h.city else None,
+                "country": h.city.country.name if h.city and h.city.country else None,
+            },
+        ).model_dump(by_alias=True)
+        for h in hotels
+    ]
+
+    total_pages = (total_count + hotels_per_page - 1) // hotels_per_page
+    has_more = page < total_pages
 
     return {
         "hotels": normalized_hotels,
