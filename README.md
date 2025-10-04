@@ -2,10 +2,6 @@
 
 Прототип функционала "Секретного гостя" для Островка, позволяющий пользователям участвовать в программе контроля качества отелей.
 
-- [Демо-видео](https://drive.google.com/file/d/1yJp4-rJleG6Vv30E_1gkxWPJyO7DKm7W/view?usp=sharing)
-- [Развернутый сервис](https://mtsetl.ru/)
-- [Telegram App](https://t.me/ostrovok_secret_guest_bot)
-
 <table>
   <tr>
     <td><img src="https://drive.google.com/uc?export=view&id=1lXbRDUYrha2EhF1LVX1b_u5hgBTkUopi" height="400"></td>
